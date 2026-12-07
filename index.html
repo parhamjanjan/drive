@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>Parham | Private Gateway</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #08090d;
+    --panel: rgba(255,255,255,.045);
+    --border: rgba(255,255,255,.09);
+    --text: #f3f4f6;
+    --muted: #777e8d;
+    --accent: #a78bfa;
+    --accent2: #6366f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(99,102,241,.13), transparent 40%),
+        radial-gradient(ellipse at 85% 80%, rgba(167,139,250,.10), transparent 40%);
+    z-index: -1;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    opacity: .025;
+    pointer-events: none;
+    z-index: 10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+button, input {
+    font: inherit;
+}
+
+/* LOGIN */
+
+#loginScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    transition: opacity .6s, transform .6s;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 48px 38px;
+    background: rgba(17,19,29,.82);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: 0 30px 100px rgba(0,0,0,.4);
+    animation: appear .8s ease;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#a78bfa,#6366f1);
+    color: white;
+    font-weight: 800;
+    font-size: 24px;
+    border-radius: 17px;
+    box-shadow: 0 8px 35px rgba(139,92,246,.3);
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font: 11px 'Space Mono', monospace;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.login-card h1 {
+    font-size: 29px;
+    letter-spacing: -1.3px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    width: 100%;
+    height: 57px;
+    padding: 0 17px;
+    color: white;
+    outline: none;
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.input-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(167,139,250,.08);
+}
+
+.input-wrap input::placeholder {
+    color: #555b69;
+}
+
+#loginButton {
+    width: 100%;
+    height: 55px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(110deg,#8b5cf6,#6366f1);
+    transition: .3s;
+}
+
+#loginButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(99,102,241,.3);
+}
+
+#loginError {
+    color: #fb7185;
+    font-size: 12px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+.login-footer {
+    margin-top: 38px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: #555b69;
+    font: 10px 'Space Mono', monospace;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 30px 70px;
+    animation: appear .8s ease;
+}
+
+header {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#a78bfa,#6366f1);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 10px 'Space Mono', monospace;
+    color: #a1a1aa;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 12px #4ade80;
+}
+
+.logout {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #a1a1aa;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.logout:hover {
+    border-color: #fb7185;
+    color: #fb7185;
+}
+
+.hero {
+    padding: 85px 0 60px;
+}
+
+.hero-label {
+    color: var(--accent);
+    font: 11px 'Space Mono', monospace;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px,6vw,65px);
+    letter-spacing: -3px;
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg,#c4b5fd,#818cf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.stat {
+    min-width: 130px;
+    padding: 15px 19px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat strong {
+    display: block;
+    font: 700 22px 'Space Mono', monospace;
+    margin-bottom: 6px;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.section-head h2 {
+    font-size: 19px;
+}
+
+.section-head span {
+    font: 10px 'Space Mono', monospace;
+    color: var(--muted);
+}
+
+#folderGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+    gap: 17px;
+}
+
+.folder {
+    position: relative;
+    min-height: 175px;
+    padding: 24px;
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    transition: .3s;
+    animation: appear .5s ease backwards;
+}
+
+.folder::after {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    right: -65px;
+    bottom: -75px;
+    background: rgba(139,92,246,.12);
+    filter: blur(25px);
+    transition: .3s;
+}
+
+.folder:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167,139,250,.55);
+    background: rgba(139,92,246,.07);
+}
+
+.folder:hover::after {
+    background: rgba(139,92,246,.3);
+}
+
+.folder-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(167,139,250,.12);
+    font-size: 21px;
+    margin-bottom: 23px;
+}
+
+.folder h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.folder p {
+    color: var(--muted);
+    font: 10px 'Space Mono', monospace;
+}
+
+.folder-arrow {
+    position: absolute;
+    right: 23px;
+    top: 28px;
+    color: #777e8d;
+    transition: .3s;
+}
+
+.folder:hover .folder-arrow {
+    color: var(--accent);
+    transform: translate(3px,-3px);
+}
+
+#loading {
+    text-align: center;
+    padding: 65px 20px;
+    color: var(--muted);
+    font: 12px 'Space Mono', monospace;
+}
+
+.loader {
+    width: 27px;
+    height: 27px;
+    border: 2px solid rgba(255,255,255,.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 17px;
+    animation: spin .8s linear infinite;
+}
+
+#empty {
+    display: none;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+footer {
+    margin-top: 80px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: #555b69;
+    font: 10px 'Space Mono', monospace;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+    #dashboard { padding: 20px 17px 45px; }
+    .hero { padding: 65px 0 45px; }
+    .hero h1 { letter-spacing: -2px; }
+    .stats { flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 100px; }
+    #folderGrid { grid-template-columns: 1fr; }
+    .header-right { gap: 10px; }
+    .status { font-size: 9px; }
+    footer { gap: 15px; flex-wrap: wrap; }
+}
+</style>
+</head>
+
+<body>
+<div class="noise"></div>
+
+<!-- LOGIN SCREEN -->
+<section id="loginScreen">
+    <div class="login-card">
+        <div class="logo">P.</div>
+
+        <div class="eyebrow">PRIVATE ACCESS / 001</div>
+
+        <h1>Welcome back.</h1>
+
+        <p class="subtitle">
+            This is a private gateway to your personal projects.
+            Enter your access key to continue.
+        </p>
+
+        <form id="loginForm">
+            <div class="input-wrap">
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter access key"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button id="loginButton" type="submit">
+                Unlock Workspace →
+            </button>
+        </form>
+
+        <div id="loginError"></div>
+
+        <div class="login-footer">
+            <span>PARHAM.J</span>
+            <span>ENCRYPTED INTERFACE</span>
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<main id="dashboard">
+
+    <header>
+        <div class="brand">
+            <div class="brand-icon">P.</div>
+            <span>PARHAM<span style="color:#a78bfa">.SPACE</span></span>
+        </div>
+
+        <div class="header-right">
+            <div class="status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <button class="logout" onclick="logout()">
+                Lock ↗
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-label">PERSONAL PROJECT DIRECTORY</div>
+
+        <h1>
+            Your space.<br>
+            <span>Your creations.</span>
+        </h1>
+
+        <p>
+            A central gateway to all your personal projects,
+            experiments and digital creations.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="folderCount">--</strong>
+                <small>PROJECTS FOUND</small>
+            </div>
+
+            <div class="stat">
+                <strong>GITHUB</strong>
+                <small>REPOSITORY SOURCE</small>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-head">
+            <h2>Explore Projects</h2>
+            <span>ROOT DIRECTORY / 01</span>
+        </div>
+
+        <div id="loading">
+            <div class="loader"></div>
+            SCANNING REPOSITORY...
+        </div>
+
+        <div id="folderGrid"></div>
+
+        <div id="empty">
+            No project folders were found.
+        </div>
+    </section>
+
+    <footer>
+        <span>© 2026 PARHAM JANJAN</span>
+        <span>BUILT WITH PRECISION.</span>
+    </footer>
+</main>
+
+<script>
+/* =========================================
+   CONFIGURATION
+========================================= */
+
+// GitHub account username
+const GITHUB_USER = "YOUR_GITHUB_USERNAME";
+
+// Repository name
+const REPO_NAME = "YOUR_REPOSITORY_NAME";
+
+// Main branch
+const BRANCH = "main";
+
+// Access password
+const ACCESS_PASSWORD = "Parham13871387@";
+
+// Session duration is limited to this browser tab.
+const SESSION_KEY = "parham_gateway_unlocked";
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+const passwordInput = document.getElementById("password");
+const loginError = document.getElementById("loginError");
+const folderGrid = document.getElementById("folderGrid");
+const loading = document.getElementById("loading");
+const empty = document.getElementById("empty");
+
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (passwordInput.value === ACCESS_PASSWORD) {
+        sessionStorage.setItem(SESSION_KEY, "true");
+        unlock();
+    } else {
+        loginError.textContent = "Incorrect access key. Try again.";
+        passwordInput.value = "";
+        passwordInput.focus();
+    }
+});
+
+function unlock() {
+    loginScreen.style.opacity = "0";
+    loginScreen.style.transform = "scale(.97)";
+
+    setTimeout(() => {
+        loginScreen.style.display = "none";
+        dashboard.style.display = "block";
+        loadFolders();
+    }, 500);
+}
+
+function logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    location.reload();
+}
+
+
+/* =========================================
+   GITHUB API
+========================================= */
+
+async function loadFolders() {
+
+    loading.style.display = "block";
+    folderGrid.innerHTML = "";
+    empty.style.display = "none";
+
+    const apiURL =
+        `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/contents/?ref=${BRANCH}`;
+
+    try {
+        const response = await fetch(apiURL, {
+            headers: {
+                "Accept": "application/vnd.github+json"
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                response.status === 404
+                ? "Repository not found. Check your configuration."
+                : `GitHub API error: ${response.status}`
+            );
+        }
+
+        const contents = await response.json();
+
+        // Only folders in repository root
+        const folders = contents.filter(item => item.type === "dir");
+
+        // Ignore system folders if necessary
+        const ignoredFolders = [".github", ".git"];
+
+        const projects = folders.filter(
+            folder => !ignoredFolders.includes(folder.name)
+        );
+
+        // Load all project folders
+        const results = await Promise.all(
+            projects.map(async (folder) => {
+                try {
+                    const folderResponse = await fetch(folder.url, {
+                        headers: {
+                            "Accept": "application/vnd.github+json"
+                        }
+                    });
+
+                    if (!folderResponse.ok) {
+                        throw new Error("Cannot read folder");
+                    }
+
+                    const files = await folderResponse.json();
+
+                    // Prefer index.html, otherwise use first HTML file.
+                    const htmlFile =
+                        files.find(file =>
+                            file.type === "file" &&
+                            file.name.toLowerCase() === "index.html"
+                        ) ||
+                        files.find(file =>
+                            file.type === "file" &&
+                            file.name.toLowerCase().endsWith(".html")
+                        );
+
+                    return {
+                        name: folder.name,
+                        path: folder.path,
+                        url: htmlFile
+                            ? createPageURL(folder.path, htmlFile.name)
+                            : null
+                    };
+
+                } catch (error) {
+                    console.error(folder.name, error);
+                    return {
+                        name: folder.name,
+                        path: folder.path,
+                        url: null
+                    };
+                }
+            })
+        );
+
+        renderFolders(results);
+
+    } catch (error) {
+        console.error(error);
+        loading.innerHTML = `
+            <div style="color:#fb7185">
+                ${escapeHTML(error.message)}
+            </div>
+            <button onclick="loadFolders()"
+                style="margin-top:20px;padding:12px 20px;
+                background:#6366f1;color:white;border:0;
+                border-radius:9px;cursor:pointer">
+                Retry
+            </button>
+        `;
+    }
+}
+
+
+/* =========================================
+   GITHUB PAGES URL
+========================================= */
+
+function createPageURL(folderPath, fileName) {
+
+    return `https://${GITHUB_USER}.github.io/${REPO_NAME}/` +
+        folderPath.split("/").map(encodeURIComponent).join("/") +
+        "/" + encodeURIComponent(fileName);
+}
+
+
+/* =========================================
+   RENDER PROJECTS
+========================================= */
+
+function renderFolders(projects) {
+
+    loading.style.display = "none";
+
+    document.getElementById("folderCount").textContent =
+        projects.length.toString().padStart(2, "0");
+
+    if (!projects.length) {
+        empty.style.display = "block";
+        return;
+    }
+
+    projects.forEach((project, index) => {
+
+        const card = document.createElement("article");
+        card.className = "folder";
+        card.style.animationDelay = `${index * 70}ms`;
+
+        const available = !!project.url;
+
+        card.innerHTML = `
+            <div class="folder-arrow">↗</div>
+
+            <div class="folder-icon">▰</div>
+
+            <h3>${escapeHTML(project.name)}</h3>
+
+            <p>
+                ${available ? "HTML PAGE AVAILABLE" : "NO HTML FILE FOUND"}
+            </p>
+        `;
+
+        if (available) {
+            card.addEventListener("click", () => {
+                window.location.href = project.url;
+            });
+        } else {
+            card.style.cursor = "default";
+            card.title = "Add an HTML file to this folder.";
+        }
+
+        folderGrid.appendChild(card);
+    });
+}
+
+
+/* =========================================
+   SECURITY / UTILITIES
+========================================= */
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+if (sessionStorage.getItem(SESSION_KEY) === "true") {
+    loginScreen.style.display = "none";
+    dashboard.style.display = "block";
+    loadFolders();
+}
+
+</script>
+</body>
+</html>
