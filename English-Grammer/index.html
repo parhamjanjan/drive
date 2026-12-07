@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانشنامه جامع گرامر انگلیسی | هفتم تا دوازدهم</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#172b4d;
+ --blue:#2563eb;
+ --cyan:#0e7490;
+ --gold:#d69e36;
+ --bg:#f3f6fb;
+ --paper:#ffffff;
+ --text:#263449;
+ --muted:#718096;
+ --border:#dce4ef;
+ --green:#16845b;
+ --red:#c34444;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:"Vazirmatn",Tahoma,sans-serif;
+ line-height:2.15;
+}
+a{color:var(--blue);text-decoration:none}
+button,input{font:inherit}
+.layout{
+ display:grid;
+ grid-template-columns:270px minmax(0,1fr);
+ max-width:1450px;
+ margin:auto;
+ min-height:100vh;
+}
+.sidebar{
+ background:var(--navy);
+ color:white;
+ padding:25px 18px;
+ position:sticky;
+ top:0;
+ height:100vh;
+ overflow:auto;
+}
+.brand{
+ font-size:20px;
+ font-weight:800;
+ text-align:center;
+ padding:15px 5px 25px;
+ border-bottom:1px solid #ffffff25;
+}
+.brand small{
+ display:block;
+ font-size:11px;
+ color:#b9c9e2;
+ font-weight:400;
+}
+.sidebar input{
+ width:100%;
+ padding:10px 12px;
+ border:0;
+ border-radius:9px;
+ margin:18px 0;
+ background:#ffffff15;
+ color:white;
+ outline:none;
+}
+.sidebar input::placeholder{color:#d6e0ef}
+.nav-title{
+ color:#a9bdd9;
+ font-size:12px;
+ margin:20px 8px 8px;
+}
+.sidebar a{
+ display:block;
+ padding:7px 10px;
+ color:#e7edf7;
+ border-radius:7px;
+ font-size:13px;
+}
+.sidebar a:hover{background:#ffffff18}
+.main{padding:35px;min-width:0}
+.cover{
+ min-height:440px;
+ padding:55px 45px;
+ border-radius:22px;
+ color:white;
+ background:
+ radial-gradient(circle at 85% 15%,#4c82d8 0,transparent 30%),
+ linear-gradient(135deg,#102344,#214d80);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ box-shadow:0 15px 40px #172b4d22;
+}
+.cover .eyebrow{color:#d7e5ff}
+.cover h1{
+ font-size:clamp(32px,5vw,55px);
+ line-height:1.5;
+ margin:15px 0;
+}
+.cover p{color:#d9e7fa;max-width:650px}
+.cover .line{
+ width:90px;height:5px;background:var(--gold);
+ border-radius:8px;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{
+ border:1px solid #ffffff55;
+ border-radius:30px;
+ padding:4px 13px;
+ font-size:12px;
+}
+.toolbar{
+ display:flex;flex-wrap:wrap;gap:10px;
+ margin:22px 0;
+}
+.btn{
+ border:0;border-radius:9px;
+ background:var(--blue);color:white;
+ padding:9px 16px;cursor:pointer;
+}
+.btn.secondary{background:#e2eaf7;color:var(--navy)}
+.chapter{
+ background:var(--paper);
+ padding:30px;
+ margin:22px 0;
+ border:1px solid var(--border);
+ border-radius:15px;
+ box-shadow:0 5px 18px #172b4d08;
+}
+.chapter h2{
+ color:var(--navy);
+ font-size:25px;
+ border-right:5px solid var(--blue);
+ padding-right:14px;
+ margin-top:0;
+}
+.chapter h3{color:var(--cyan);font-size:19px}
+.chapter h4{color:#344f78}
+.english{
+ direction:ltr;
+ text-align:left;
+ font-family:Arial,sans-serif;
+ line-height:1.8;
+}
+.example{
+ background:#f0f5fc;
+ border-right:4px solid var(--blue);
+ padding:13px 17px;
+ margin:13px 0;
+ border-radius:8px;
+}
+.example .english{font-size:15px}
+.translation{font-size:13px;color:var(--muted)}
+.formula{
+ background:#e9f7f4;
+ border:1px solid #c3e9dc;
+ border-radius:9px;
+ padding:12px 16px;
+ margin:12px 0;
+}
+.formula .english{font-weight:bold;color:#11634e}
+.note,.warning,.tip{
+ padding:13px 16px;
+ border-radius:9px;
+ margin:15px 0;
+}
+.note{background:#fff7e6;border-right:4px solid var(--gold)}
+.warning{background:#fff0f0;border-right:4px solid var(--red)}
+.tip{background:#eaf7ef;border-right:4px solid var(--green)}
+table{
+ width:100%;border-collapse:collapse;margin:18px 0;
+ font-size:14px;
+}
+th,td{
+ border:1px solid var(--border);
+ padding:9px 11px;
+ text-align:right;
+}
+th{background:#edf3fb;color:var(--navy)}
+tr:nth-child(even){background:#fafbfd}
+.exercise{
+ background:#f8faff;
+ border:1px dashed #9bb6df;
+ padding:17px;
+ border-radius:10px;
+ margin-top:20px;
+}
+.answer{
+ display:none;
+ margin-top:12px;
+ background:#eaf7ef;
+ padding:12px;
+ border-radius:8px;
+}
+.answer.show{display:block}
+.show-answer{
+ border:0;background:#e4edfc;color:#174b8d;
+ border-radius:7px;padding:7px 12px;
+ cursor:pointer;margin-top:10px;
+}
+ul,ol{padding-right:25px}
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:12px;
+ padding:30px;
+}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .layout{display:block}
+ .sidebar{position:relative;height:auto}
+ .main{padding:15px}
+ .chapter{padding:20px}
+}
+@media print{
+ body{background:white}
+ .layout{display:block}
+ .sidebar,.toolbar,.show-answer,.btn{display:none!important}
+ .main{padding:0}
+ .chapter{box-shadow:none;break-inside:avoid}
+ .cover{min-height:250px;print-color-adjust:exact}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="brand">
+  ENGLISH MASTER
+  <small>دانشنامه جامع زبان انگلیسی</small>
+ </div>
+ <input id="search" type="search" placeholder="جست‌وجوی مبحث..." oninput="searchChapters()">
+
+ <div class="nav-title">فهرست مطالب</div>
+ <a href="#intro">راهنمای استفاده</a>
+ <a href="#grade7">پایه هفتم</a>
+ <a href="#grade8">پایه هشتم</a>
+ <a href="#grade9">پایه نهم</a>
+ <a href="#grade10">پایه دهم</a>
+ <a href="#grade11">پایه یازدهم</a>
+ <a href="#grade12">پایه دوازدهم</a>
+ <a href="#nouns">اسم‌ها</a>
+ <a href="#articles">حروف تعریف</a>
+ <a href="#pronouns">ضمیرها</a>
+ <a href="#present">زمان حال</a>
+ <a href="#past">زمان گذشته</a>
+ <a href="#future">زمان آینده</a>
+ <a href="#perfect">زمان‌های کامل</a>
+ <a href="#modals">افعال وجهی</a>
+ <a href="#passive">مجهول</a>
+ <a href="#conditional">شرطی‌ها</a>
+ <a href="#reported">نقل قول</a>
+ <a href="#relative">جملات موصولی</a>
+ <a href="#writing">Writing</a>
+ <a href="#punctuation">نشانه‌گذاری</a>
+ <a href="#irregular">افعال بی‌قاعده</a>
+ <a href="#exam">آزمون جامع</a>
+</aside>
+
+<main class="main">
+
+<section class="cover">
+ <div class="eyebrow">راهنمای جامع یادگیری زبان انگلیسی</div>
+ <h1>گرامر و مهارت نوشتاری انگلیسی</h1>
+ <div class="line"></div>
+ <p>
+ آموزش مفهومی، مرحله‌به‌مرحله و کاربردی از سطح مقدماتی تا پیشرفته؛
+ همراه با فرمول‌ها، مثال‌های ترجمه‌شده، نکات مهم و تمرین.
+ </p>
+ <div class="pills">
+  <span class="pill">پایه هفتم تا دوازدهم</span>
+  <span class="pill">Grammar</span>
+  <span class="pill">Writing</span>
+  <span class="pill">Exercises</span>
+ </div>
+</section>
+
+<div class="toolbar">
+ <button class="btn" onclick="window.print()">چاپ / ذخیره PDF</button>
+ <button class="btn secondary" onclick="document.getElementById('search').value='';searchChapters()">نمایش همه فصل‌ها</button>
+</div>
+
+<section class="chapter" id="intro">
+<h2>راهنمای استفاده از جزوه</h2>
+<p>
+یادگیری گرامر فقط حفظ کردن فرمول‌ها نیست. برای تسلط بر هر مبحث باید سه موضوع را یاد بگیریم:
+ساختار جمله، کاربرد آن در موقعیت واقعی و تفاوت آن با ساختارهای مشابه.
+</p>
+<ol>
+<li>ابتدا توضیح فارسی هر مبحث را بخوان.</li>
+<li>فرمول را یاد بگیر و به مثال‌های انگلیسی توجه کن.</li>
+<li>مثال‌ها را بدون نگاه کردن به ترجمه، معنی کن.</li>
+<li>تمرین‌ها را حل کن و سپس پاسخ را ببین.</li>
+<li>با هر قاعده چند جمله درباره زندگی خودت بساز.</li>
+</ol>
+<div class="note">نکته: در مثال‌ها، شکل انگلیسی جمله با جهت چپ‌به‌راست نمایش داده می‌شود تا خواندن آن آسان باشد.</div>
+</section>
+
+<section class="chapter" id="grade7">
+<h2>بخش اول: مبانی زبان انگلیسی – سطح مقدماتی</h2>
+<h3>۱. ترتیب کلمات در جمله</h3>
+<p>
+در جمله ساده انگلیسی معمولاً ابتدا فاعل، سپس فعل و بعد مفعول یا اطلاعات تکمیلی می‌آید.
+برخلاف فارسی، جایگاه فاعل و فعل در جمله خبری انگلیسی اهمیت زیادی دارد.
+</p>
+<div class="formula"><div class="english">Subject + Verb + Object</div></div>
+<div class="example">
+<div class="english">Ali reads a book.</div>
+<div class="translation">علی یک کتاب می‌خواند.</div>
+</div>
+<div class="example">
+<div class="english">My mother cooks dinner.</div>
+<div class="translation">مادر من شام می‌پزد.</div>
+</div>
+<div class="example">
+<div class="english">They play football every day.</div>
+<div class="translation">آن‌ها هر روز فوتبال بازی می‌کنند.</div>
+</div>
+
+<h3>۲. فعل To Be</h3>
+<p>
+فعل To Be در زمان حال سه شکل am، is و are دارد. این فعل برای معرفی، بیان سن، شغل، ویژگی، مکان و وضعیت به کار می‌رود.
+</p>
+<table>
+<tr><th>فاعل</th><th>فعل</th><th>مثال</th></tr>
+<tr><td>I</td><td>am</td><td class="english">I am happy.</td></tr>
+<tr><td>He / She / It</td><td>is</td><td class="english">She is a teacher.</td></tr>
+<tr><td>You / We / They</td><td>are</td><td class="english">They are students.</td></tr>
+</table>
+<h4>منفی کردن</h4>
+<div class="formula"><div class="english">Subject + am/is/are + not</div></div>
+<div class="example"><div class="english">He is not tired.</div><div class="translation">او خسته نیست.</div></div>
+<h4>سؤالی کردن</h4>
+<div class="formula"><div class="english">Am/Is/Are + Subject ...?</div></div>
+<div class="example"><div class="english">Are you ready?</div><div class="translation">آیا آماده‌ای؟</div></div>
+<div class="note">برای سؤال ساختن با فعل To Be، فعل را به ابتدای جمله می‌بریم.</div>
+
+<h3>۳. ضمایر فاعلی</h3>
+<table>
+<tr><th>ضمیر</th><th>معنی</th><th>مثال</th></tr>
+<tr><td>I</td><td>من</td><td class="english">I am a student.</td></tr>
+<tr><td>You</td><td>تو / شما</td><td class="english">You are kind.</td></tr>
+<tr><td>He</td><td>او مذکر</td><td class="english">He is tall.</td></tr>
+<tr><td>She</td><td>او مؤنث</td><td class="english">She is happy.</td></tr>
+<tr><td>It</td><td>آن</td><td class="english">It is small.</td></tr>
+<tr><td>We</td><td>ما</td><td class="english">We are friends.</td></tr>
+<tr><td>They</td><td>آن‌ها</td><td class="english">They are here.</td></tr>
+</table>
+
+<h3>۴. مالکیت با صفت‌های ملکی</h3>
+<table>
+<tr><th>فاعل</th><th>صفت ملکی</th><th>مثال</th></tr>
+<tr><td>I</td><td>my</td><td class="english">My book</td></tr>
+<tr><td>You</td><td>your</td><td class="english">Your bag</td></tr>
+<tr><td>He</td><td>his</td><td class="english">His car</td></tr>
+<tr><td>She</td><td>her</td><td class="english">Her sister</td></tr>
+<tr><td>It</td><td>its</td><td class="english">Its color</td></tr>
+<tr><td>We</td><td>our</td><td class="english">Our school</td></tr>
+<tr><td>They</td><td>their</td><td class="english">Their house</td></tr>
+</table>
+
+<h3>۵. There is و There are</h3>
+<p>
+برای گفتن اینکه چیزی در مکانی وجود دارد از این دو ساختار استفاده می‌کنیم.
+There is برای اسم مفرد و غیرقابل شمارش و There are برای اسم جمع به کار می‌رود.
+</p>
+<div class="example">
+<div class="english">There is a book on the table.</div>
+<div class="translation">یک کتاب روی میز وجود دارد.</div>
+</div>
+<div class="example">
+<div class="english">There are three students in the class.</div>
+<div class="translation">سه دانش‌آموز در کلاس هستند.</div>
+</div>
+<div class="example">
+<div class="english">There isn't any milk in the fridge.</div>
+<div class="translation">هیچ شیری در یخچال نیست.</div>
+</div>
+</section>
+
+<section class="chapter" id="grade8">
+<h2>بخش دوم: زمان حال و ساختارهای روزمره</h2>
+<h3>۱. حال ساده – Present Simple</h3>
+<p>
+حال ساده برای بیان عادت‌ها، برنامه‌های ثابت، واقعیت‌های علمی و کارهایی استفاده می‌شود که مرتب تکرار می‌شوند.
+</p>
+<div class="formula"><div class="english">I / You / We / They + V1</div></div>
+<div class="formula"><div class="english">He / She / It + V1 + s/es</div></div>
+<p>برای سوم‌شخص مفرد معمولاً به فعل s اضافه می‌کنیم؛ در برخی افعال es یا تغییر املایی لازم است.</p>
+<div class="example">
+<div class="english">I study English every night.</div>
+<div class="translation">من هر شب انگلیسی می‌خوانم.</div>
+</div>
+<div class="example">
+<div class="english">She watches TV after dinner.</div>
+<div class="translation">او بعد از شام تلویزیون تماشا می‌کند.</div>
+</div>
+<div class="example">
+<div class="english">My father goes to work at eight.</div>
+<div class="translation">پدرم ساعت هشت به سر کار می‌رود.</div>
+</div>
+<h4>منفی و سؤالی</h4>
+<div class="formula"><div class="english">Subject + do/does + not + V1</div></div>
+<div class="formula"><div class="english">Do/Does + Subject + V1?</div></div>
+<div class="example">
+<div class="english">He doesn't like coffee.</div>
+<div class="translation">او قهوه دوست ندارد.</div>
+</div>
+<div class="example">
+<div class="english">Does your sister speak French?</div>
+<div class="translation">آیا خواهرت فرانسوی صحبت می‌کند؟</div>
+</div>
+<div class="warning">بعد از does و doesn't، فعل اصلی بدون s می‌آید: Does she play? نه Does she plays?</div>
+<h4>قیدهای تکرار</h4>
+<table>
+<tr><th>قید</th><th>معنی</th><th>میزان تقریبی تکرار</th></tr>
+<tr><td>Always</td><td>همیشه</td><td>۱۰۰٪</td></tr>
+<tr><td>Usually</td><td>معمولاً</td><td>بسیار زیاد</td></tr>
+<tr><td>Often</td><td>اغلب</td><td>زیاد</td></tr>
+<tr><td>Sometimes</td><td>گاهی</td><td>متوسط</td></tr>
+<tr><td>Rarely</td><td>به‌ندرت</td><td>کم</td></tr>
+<tr><td>Never</td><td>هرگز</td><td>۰٪</td></tr>
+</table>
+<div class="example">
+<div class="english">I usually walk to school.</div>
+<div class="translation">من معمولاً پیاده به مدرسه می‌روم.</div>
+</div>
+
+<h3>۲. حال استمراری – Present Continuous</h3>
+<p>
+این زمان برای کاری استفاده می‌شود که همین حالا در جریان است یا در یک دوره موقت اتفاق می‌افتد.
+</p>
+<div class="formula"><div class="english">Subject + am/is/are + V-ing</div></div>
+<div class="example"><div class="english">I am doing my homework now.</div><div class="translation">الان دارم تکالیفم را انجام می‌دهم.</div></div>
+<div class="example"><div class="english">They are staying with their uncle this week.</div><div class="translation">آن‌ها این هفته پیش عمویشان اقامت دارند.</div></div>
+<h4>قواعد افزودن ing</h4>
+<ul>
+<li>بیشتر افعال: work → working</li>
+<li>حذف e پایانی: make → making</li>
+<li>تبدیل ie به y: lie → lying</li>
+<li>دو برابر شدن حرف پایانی در برخی افعال کوتاه: sit → sitting</li>
+</ul>
+<div class="warning">افعالی مانند know، believe، understand و love معمولاً در حالت استمراری استفاده نمی‌شوند؛ البته کاربرد آن‌ها به معنی و موقعیت جمله بستگی دارد.</div>
+
+<h3>۳. تفاوت حال ساده و حال استمراری</h3>
+<table>
+<tr><th>حال ساده</th><th>حال استمراری</th></tr>
+<tr><td>عادت و تکرار</td><td>عمل در حال انجام</td></tr>
+<tr><td class="english">I work every day.</td><td class="english">I am working now.</td></tr>
+<tr><td>برنامه ثابت</td><td>وضعیت موقت</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="grade9">
+<h2>بخش سوم: گذشته و آینده</h2>
+<h3>۱. گذشته ساده – Past Simple</h3>
+<p>
+برای بیان عملی که در گذشته شروع شده و پایان یافته است، از گذشته ساده استفاده می‌کنیم.
+</p>
+<div class="formula"><div class="english">Subject + V2</div></div>
+<p>افعال باقاعده معمولاً با افزودن ed ساخته می‌شوند، اما افعال بی‌قاعده شکل مخصوص دارند.</p>
+<div class="example"><div class="english">We visited our grandparents yesterday.</div><div class="translation">دیروز به دیدن پدربزرگ و مادربزرگمان رفتیم.</div></div>
+<div class="example"><div class="english">She bought a new phone last week.</div><div class="translation">او هفته گذشته یک تلفن جدید خرید.</div></div>
+<h4>منفی و سؤالی</h4>
+<div class="formula"><div class="english">Subject + did not + V1</div></div>
+<div class="formula"><div class="english">Did + Subject + V1?</div></div>
+<div class="example"><div class="english">I didn't see him.</div><div class="translation">من او را ندیدم.</div></div>
+<div class="example"><div class="english">Did they arrive on time?</div><div class="translation">آیا آن‌ها به‌موقع رسیدند؟</div></div>
+<div class="warning">پس از did و didn't فعل به شکل ساده برمی‌گردد: Did you go? نه Did you went?</div>
+
+<h3>۲. گذشته استمراری – Past Continuous</h3>
+<p>
+برای عملی که در زمان مشخصی در گذشته در حال انجام بوده است از گذشته استمراری استفاده می‌کنیم.
+</p>
+<div class="formula"><div class="english">Subject + was/were + V-ing</div></div>
+<div class="example"><div class="english">I was reading at 9 p.m.</div><div class="translation">ساعت ۹ شب مشغول مطالعه بودم.</div></div>
+<div class="example"><div class="english">They were playing when it started to rain.</div><div class="translation">وقتی باران شروع شد، آن‌ها مشغول بازی بودند.</div></div>
+<h4>When و While</h4>
+<p>معمولاً when برای معرفی رویدادی که اتفاق می‌افتد و while برای کاری که در جریان است استفاده می‌شود؛ ولی این دو کلمه محدود به یک الگوی ثابت نیستند.</p>
+<div class="example"><div class="english">While I was cooking, the phone rang.</div><div class="translation">وقتی مشغول آشپزی بودم، تلفن زنگ زد.</div></div>
+
+<h3>۳. آینده با Will</h3>
+<div class="formula"><div class="english">Subject + will + V1</div></div>
+<div class="example"><div class="english">I will call you tomorrow.</div><div class="translation">فردا با تو تماس خواهم گرفت.</div></div>
+<p>Will برای پیش‌بینی، تصمیم لحظه‌ای، وعده و پیشنهاد به کار می‌رود.</p>
+<h3>۴. آینده با Going to</h3>
+<div class="formula"><div class="english">Subject + am/is/are + going to + V1</div></div>
+<div class="example"><div class="english">We are going to travel next summer.</div><div class="translation">قرار است تابستان آینده سفر کنیم.</div></div>
+<div class="example"><div class="english">Look at those clouds! It is going to rain.</div><div class="translation">به آن ابرها نگاه کن! قرار است باران ببارد.</div></div>
+<div class="note">Going to معمولاً برای برنامه قبلی یا پیش‌بینی مبتنی بر شواهد فعلی به کار می‌رود؛ Will بیشتر در تصمیم‌های لحظه‌ای و پیش‌بینی‌های عمومی دیده می‌شود.</div>
+</section>
+
+<section class="chapter" id="grade10">
+<h2>بخش چهارم: ساختارهای پیشرفته‌تر</h2>
+<h3>۱. حال کامل – Present Perfect</h3>
+<p>
+حال کامل عملی را توصیف می‌کند که در گذشته رخ داده ولی ارتباطی با زمان حال دارد؛ مثلاً نتیجه آن اکنون مهم است یا تجربه‌ای در زندگی بیان می‌شود.
+</p>
+<div class="formula"><div class="english">Subject + have/has + V3</div></div>
+<div class="example"><div class="english">I have finished my homework.</div><div class="translation">تکالیفم را تمام کرده‌ام.</div></div>
+<div class="example"><div class="english">She has visited London twice.</div><div class="translation">او دو بار از لندن دیدن کرده است.</div></div>
+<h4>کلمات رایج</h4>
+<ul>
+<li>Already: قبلاً / تا الان</li>
+<li>Yet: هنوز / تا این لحظه</li>
+<li>Just: همین الان</li>
+<li>Ever: تاکنون</li>
+<li>Never: هرگز</li>
+<li>Since: از یک نقطه زمانی</li>
+<li>For: به مدت یک بازه زمانی</li>
+</ul>
+<div class="example"><div class="english">Have you ever eaten sushi?</div><div class="translation">آیا تا به حال سوشی خورده‌ای؟</div></div>
+<div class="example"><div class="english">I have lived here for five years.</div><div class="translation">پنج سال است که اینجا زندگی می‌کنم.</div></div>
+<div class="example"><div class="english">She has worked here since 2020.</div><div class="translation">او از سال ۲۰۲۰ اینجا کار کرده است.</div></div>
+<div class="warning">اگر زمان پایان‌یافته و مشخصی مانند yesterday یا last year ذکر شود، معمولاً گذشته ساده لازم است، نه حال کامل.</div>
+
+<h3>۲. حال کامل استمراری – Present Perfect Continuous</h3>
+<div class="formula"><div class="english">Subject + have/has been + V-ing</div></div>
+<p>این زمان بر ادامه داشتن یا مدت انجام یک فعالیت از گذشته تا اکنون تأکید می‌کند.</p>
+<div class="example"><div class="english">I have been studying for three hours.</div><div class="translation">سه ساعت است که مشغول درس خواندن هستم.</div></div>
+<div class="example"><div class="english">It has been raining since morning.</div><div class="translation">از صبح باران می‌بارد.</div></div>
+
+<h3>۳. گذشته کامل – Past Perfect</h3>
+<div class="formula"><div class="english">Subject + had + V3</div></div>
+<p>برای عملی که پیش از یک زمان یا رویداد دیگر در گذشته انجام شده است استفاده می‌شود.</p>
+<div class="example"><div class="english">When I arrived, the train had left.</div><div class="translation">وقتی رسیدم، قطار حرکت کرده بود.</div></div>
+<div class="example"><div class="english">She had finished dinner before I called.</div><div class="translation">او قبل از تماس من شام را تمام کرده بود.</div></div>
+
+<h3>۴. گذشته کامل استمراری</h3>
+<div class="formula"><div class="english">Subject + had been + V-ing</div></div>
+<div class="example"><div class="english">He had been working for hours before he rested.</div><div class="translation">او پیش از استراحت، ساعت‌ها مشغول کار بوده بود.</div></div>
+</section>
+
+<section class="chapter" id="grade11">
+<h2>بخش پنجم: گسترش ساختارهای جمله</h2>
+<h3>۱. صفت‌ها – Adjectives</h3>
+<p>
+صفت ویژگی اسم را بیان می‌کند و معمولاً قبل از اسم یا بعد از افعال ربطی مانند be قرار می‌گیرد.
+</p>
+<div class="example"><div class="english">She bought a beautiful dress.</div><div class="translation">او یک لباس زیبا خرید.</div></div>
+<div class="example"><div class="english">The weather is cold.</div><div class="translation">هوا سرد است.</div></div>
+<h3>۲. مقایسه صفات</h3>
+<table>
+<tr><th>حالت ساده</th><th>تفضیلی</th><th>عالی</th></tr>
+<tr><td>small</td><td>smaller</td><td>smallest</td></tr>
+<tr><td>large</td><td>larger</td><td>largest</td></tr>
+<tr><td>beautiful</td><td>more beautiful</td><td>most beautiful</td></tr>
+<tr><td>good</td><td>better</td><td>best</td></tr>
+<tr><td>bad</td><td>worse</td><td>worst</td></tr>
+</table>
+<div class="example"><div class="english">My house is bigger than yours.</div><div class="translation">خانه من از خانه تو بزرگ‌تر است.</div></div>
+<div class="example"><div class="english">This is the most interesting book I have read.</div><div class="translation">این جالب‌ترین کتابی است که خوانده‌ام.</div></div>
+
+<h3>۳. قیدها – Adverbs</h3>
+<p>قید درباره فعل، صفت یا قید دیگری اطلاعات می‌دهد؛ مثلاً چگونگی، زمان، مکان یا میزان را مشخص می‌کند.</p>
+<div class="example"><div class="english">She speaks slowly.</div><div class="translation">او آهسته صحبت می‌کند.</div></div>
+<div class="example"><div class="english">He is extremely intelligent.</div><div class="translation">او بسیار باهوش است.</div></div>
+<div class="note">بسیاری از قیدهای حالت با ly ساخته می‌شوند: careful → carefully؛ اما استثناهایی مانند fast و well وجود دارند.</div>
+
+<h3>۴. کمیت‌نماها – Quantifiers</h3>
+<table>
+<tr><th>کلمه</th><th>کاربرد</th><th>مثال</th></tr>
+<tr><td>Many</td><td>اسم قابل شمارش جمع</td><td class="english">many books</td></tr>
+<tr><td>Much</td><td>اسم غیرقابل شمارش</td><td class="english">much water</td></tr>
+<tr><td>Some</td><td>مقداری / تعدادی</td><td class="english">some apples</td></tr>
+<tr><td>Any</td><td>بیشتر در سؤال و منفی</td><td class="english">any money</td></tr>
+<tr><td>A few</td><td>تعداد کم ولی مثبت</td><td class="english">a few friends</td></tr>
+<tr><td>A little</td><td>مقدار کم ولی مثبت</td><td class="english">a little sugar</td></tr>
+<tr><td>Few</td><td>تقریباً هیچ، برای شمارش‌پذیر</td><td class="english">few opportunities</td></tr>
+<tr><td>Little</td><td>تقریباً هیچ، برای غیرقابل شمارش</td><td class="english">little time</td></tr>
+</table>
+
+<h3>۵. Gerund و Infinitive</h3>
+<p>Gerund شکل ing فعل است که مانند اسم عمل می‌کند. Infinitive معمولاً با to و شکل ساده فعل ساخته می‌شود.</p>
+<div class="example"><div class="english">I enjoy reading books.</div><div class="translation">من از کتاب خواندن لذت می‌برم.</div></div>
+<div class="example"><div class="english">She wants to learn English.</div><div class="translation">او می‌خواهد انگلیسی یاد بگیرد.</div></div>
+<p>برخی افعال پس از خود gerund می‌گیرند و برخی infinitive؛ بعضی نیز هر دو را می‌پذیرند، گاهی با تفاوت معنی.</p>
+<div class="example"><div class="english">I stopped smoking.</div><div class="translation">سیگار کشیدن را ترک کردم.</div></div>
+<div class="example"><div class="english">I stopped to smoke.</div><div class="translation">ایستادم تا سیگار بکشم.</div></div>
+</section>
+
+<section class="chapter" id="grade12">
+<h2>بخش ششم: ساختارهای پیشرفته</h2>
+<h3>۱. افعال دوکلمه‌ای – Phrasal Verbs</h3>
+<p>
+این افعال از یک فعل و یک جزء دیگر مانند حرف اضافه یا قید ساخته می‌شوند و گاهی معنایی متفاوت از فعل اصلی دارند.
+</p>
+<table>
+<tr><th>عبارت</th><th>معنی</th><th>مثال</th></tr>
+<tr><td>Wake up</td><td>بیدار شدن</td><td class="english">I wake up early.</td></tr>
+<tr><td>Give up</td><td>تسلیم شدن</td><td class="english">Never give up.</td></tr>
+<tr><td>Look after</td><td>مراقبت کردن</td><td class="english">She looks after her brother.</td></tr>
+<tr><td>Find out</td><td>متوجه شدن</td><td class="english">I found out the truth.</td></tr>
+<tr><td>Turn off</td><td>خاموش کردن</td><td class="english">Turn off the light.</td></tr>
+</table>
+
+<h3>۲. افعال وجهی – Modal Verbs</h3>
+<table>
+<tr><th>فعل</th><th>کاربرد</th><th>مثال</th></tr>
+<tr><td>Can</td><td>توانایی / اجازه</td><td class="english">I can swim.</td></tr>
+<tr><td>Could</td><td>توانایی گذشته / درخواست مؤدبانه</td><td class="english">Could you help me?</td></tr>
+<tr><td>May</td><td>اجازه / احتمال</td><td class="english">May I come in?</td></tr>
+<tr><td>Might</td><td>احتمال</td><td class="english">It might rain.</td></tr>
+<tr><td>Must</td><td>الزام قوی / نتیجه‌گیری</td><td class="english">You must study.</td></tr>
+<tr><td>Should</td><td>توصیه</td><td class="english">You should rest.</td></tr>
+<tr><td>Would</td><td>شرطی / درخواست مؤدبانه</td><td class="english">Would you like tea?</td></tr>
+</table>
+<div class="note">پس از modal معمولاً شکل ساده فعل می‌آید: She can swim. نه She can swims.</div>
+
+<h3>۳. جملات شرطی – Conditionals</h3>
+<p>جملات شرطی رابطه میان یک شرط و نتیجه آن را بیان می‌کنند.</p>
+<table>
+<tr><th>نوع</th><th>ساختار</th><th>کاربرد</th></tr>
+<tr><td>Zero</td><td class="english">If + Present, Present</td><td>حقیقت عمومی</td></tr>
+<tr><td>First</td><td class="english">If + Present, will + V1</td><td>احتمال واقعی آینده</td></tr>
+<tr><td>Second</td><td class="english">If + Past, would + V1</td><td>فرض غیرواقعی حال یا آینده</td></tr>
+<tr><td>Third</td><td class="english">If + Past Perfect, would have + V3</td><td>فرض خلاف واقع در گذشته</td></tr>
+</table>
+<div class="example"><div class="english">If you heat ice, it melts.</div><div class="translation">اگر یخ را گرم کنی، آب می‌شود.</div></div>
+<div class="example"><div class="english">If it rains, we will stay home.</div><div class="translation">اگر باران ببارد، خانه می‌مانیم.</div></div>
+<div class="example"><div class="english">If I had more time, I would learn Spanish.</div><div class="translation">اگر وقت بیشتری داشتم، اسپانیایی یاد می‌گرفتم.</div></div>
+<div class="example"><div class="english">If she had studied, she would have passed.</div><div class="translation">اگر درس خوانده بود، قبول می‌شد.</div></div>
+
+<h3 id="passive">۴. جملات مجهول – Passive Voice</h3>
+<p>
+در جمله مجهول تمرکز بر عمل یا دریافت‌کننده عمل است، نه انجام‌دهنده آن.
+</p>
+<div class="formula"><div class="english">Object + be + Past Participle (V3)</div></div>
+<table>
+<tr><th>زمان</th><th>ساختار مجهول</th></tr>
+<tr><td>حال ساده</td><td class="english">am/is/are + V3</td></tr>
+<tr><td>گذشته ساده</td><td class="english">was/were + V3</td></tr>
+<tr><td>آینده</td><td class="english">will be + V3</td></tr>
+<tr><td>حال کامل</td><td class="english">have/has been + V3</td></tr>
+<tr><td>حال استمراری</td><td class="english">am/is/are being + V3</td></tr>
+</table>
+<div class="example"><div class="english">People speak English worldwide.</div><div class="translation">مردم در سراسر جهان انگلیسی صحبت می‌کنند.</div></div>
+<div class="example"><div class="english">English is spoken worldwide.</div><div class="translation">انگلیسی در سراسر جهان صحبت می‌شود.</div></div>
+<div class="example"><div class="english">The window was broken yesterday.</div><div class="translation">پنجره دیروز شکسته شد.</div></div>
+
+<h3 id="reported">۵. نقل قول غیرمستقیم – Reported Speech</h3>
+<p>وقتی سخن فردی را بدون نقل مستقیم کلمات او گزارش می‌کنیم، از reported speech استفاده می‌کنیم.</p>
+<div class="example"><div class="english">Direct: He said, "I am tired."</div><div class="english">Reported: He said that he was tired.</div><div class="translation">او گفت که خسته است.</div></div>
+<table>
+<tr><th>زمان مستقیم</th><th>تبدیل رایج در نقل غیرمستقیم</th></tr>
+<tr><td>Present Simple</td><td>Past Simple</td></tr>
+<tr><td>Present Continuous</td><td>Past Continuous</td></tr>
+<tr><td>Past Simple</td><td>Past Perfect</td></tr>
+<tr><td>Will</td><td>Would</td></tr>
+<tr><td>Can</td><td>Could</td></tr>
+<tr><td>May</td><td>Might</td></tr>
+</table>
+<div class="note">تغییر زمان همیشه اجباری نیست؛ اگر حقیقت همچنان برقرار باشد یا فعل گزارش در زمان حال باشد، ممکن است زمان اصلی حفظ شود.</div>
+
+<h3 id="relative">۶. جملات موصولی – Relative Clauses</h3>
+<table>
+<tr><th>کلمه</th><th>کاربرد</th></tr>
+<tr><td>Who</td><td>برای انسان</td></tr>
+<tr><td>Which</td><td>برای اشیا و حیوانات</td></tr>
+<tr><td>That</td><td>برای انسان یا شیء در جمله موصولی محدودکننده</td></tr>
+<tr><td>Whose</td><td>مالکیت</td></tr>
+<tr><td>Where</td><td>مکان</td></tr>
+<tr><td>When</td><td>زمان</td></tr>
+</table>
+<div class="example"><div class="english">The woman who lives next door is a doctor.</div><div class="translation">زنی که خانه کناری زندگی می‌کند پزشک است.</div></div>
+<div class="example"><div class="english">This is the book that I bought yesterday.</div><div class="translation">این همان کتابی است که دیروز خریدم.</div></div>
+</section>
+
+<section class="chapter" id="nouns">
+<h2>اسم‌ها – Nouns</h2>
+<h3>اسم قابل شمارش و غیرقابل شمارش</h3>
+<p>اسم قابل شمارش را می‌توان شمرد و معمولاً شکل مفرد و جمع دارد. اسم غیرقابل شمارش معمولاً واحد شمارش مستقیم ندارد.</p>
+<table>
+<tr><th>قابل شمارش</th><th>غیرقابل شمارش</th></tr>
+<tr><td class="english">book, chair, apple</td><td class="english">water, rice, information</td></tr>
+<tr><td class="english">many books</td><td class="english">much water</td></tr>
+<tr><td class="english">a few apples</td><td class="english">a little rice</td></tr>
+</table>
+<h3>جمع بستن اسم‌ها</h3>
+<ul>
+<li>cat → cats</li>
+<li>box → boxes</li>
+<li>city → cities</li>
+<li>boy → boys</li>
+<li>knife → knives</li>
+<li>child → children</li>
+<li>man → men</li>
+<li>tooth → teeth</li>
+</ul>
+<div class="note">بعضی اسم‌ها مانند information، advice و furniture در انگلیسی معمولاً غیرقابل شمارش‌اند و جمع معمولی نمی‌گیرند.</div>
+</section>
+
+<section class="chapter" id="articles">
+<h2>حروف تعریف – Articles</h2>
+<h3>A و An</h3>
+<p>برای معرفی یک اسم مفرد قابل شمارش و غیرمشخص استفاده می‌شوند. انتخاب آن‌ها بر اساس صدای آغازین کلمه است، نه صرفاً حرف اول آن.</p>
+<div class="example"><div class="english">a university / an umbrella / an hour</div></div>
+<h3>The</h3>
+<p>وقتی شنونده می‌داند درباره کدام فرد یا چیز صحبت می‌کنیم، یا آن اسم مشخص و یکتا است، از the استفاده می‌کنیم.</p>
+<div class="example"><div class="english">I saw a dog. The dog was black.</div><div class="translation">سگی دیدم. آن سگ سیاه بود.</div></div>
+<h3>بدون حرف تعریف</h3>
+<p>برای صحبت کلی درباره جمع‌ها و بسیاری از اسم‌های غیرقابل شمارش از حرف تعریف استفاده نمی‌کنیم.</p>
+<div class="example"><div class="english">Books are useful.</div><div class="english">Water is important.</div></div>
+</section>
+
+<section class="chapter" id="pronouns">
+<h2>ضمیرها – Pronouns</h2>
+<table>
+<tr><th>فاعل</th><th>مفعولی</th><th>صفت ملکی</th><th>ضمیر ملکی</th><th>انعکاسی</th></tr>
+<tr><td>I</td><td>me</td><td>my</td><td>mine</td><td>myself</td></tr>
+<tr><td>You</td><td>you</td><td>your</td><td>yours</td><td>yourself</td></tr>
+<tr><td>He</td><td>him</td><td>his</td><td>his</td><td>himself</td></tr>
+<tr><td>She</td><td>her</td><td>her</td><td>hers</td><td>herself</td></tr>
+<tr><td>It</td><td>it</td><td>its</td><td>—</td><td>itself</td></tr>
+<tr><td>We</td><td>us</td><td>our</td><td>ours</td><td>ourselves</td></tr>
+<tr><td>They</td><td>them</td><td>their</td><td>theirs</td><td>themselves</td></tr>
+</table>
+<div class="example"><div class="english">This is my book. It is mine.</div><div class="translation">این کتاب من است. مال من است.</div></div>
+<div class="example"><div class="english">She introduced herself.</div><div class="translation">او خودش را معرفی کرد.</div></div>
+</section>
+
+<section class="chapter" id="present">
+<h2>مرجع زمان حال</h2>
+<table>
+<tr><th>زمان</th><th>ساختار مثبت</th><th>کاربرد</th></tr>
+<tr><td>Present Simple</td><td class="english">V1 / V1+s</td><td>عادت و حقیقت</td></tr>
+<tr><td>Present Continuous</td><td class="english">am/is/are + ing</td><td>عمل در جریان</td></tr>
+<tr><td>Present Perfect</td><td class="english">have/has + V3</td><td>تجربه یا نتیجه مرتبط با حال</td></tr>
+<tr><td>Present Perfect Continuous</td><td class="english">have/has been + ing</td><td>تداوم فعالیت</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="past">
+<h2>مرجع زمان گذشته</h2>
+<table>
+<tr><th>زمان</th><th>ساختار مثبت</th><th>کاربرد</th></tr>
+<tr><td>Past Simple</td><td class="english">V2</td><td>عمل پایان‌یافته</td></tr>
+<tr><td>Past Continuous</td><td class="english">was/were + ing</td><td>عمل در جریان در گذشته</td></tr>
+<tr><td>Past Perfect</td><td class="english">had + V3</td><td>عمل پیش از عمل دیگر</td></tr>
+<tr><td>Past Perfect Continuous</td><td class="english">had been + ing</td><td>تداوم تا نقطه‌ای در گذشته</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="future">
+<h2>مرجع زمان آینده</h2>
+<table>
+<tr><th>ساختار</th><th>کاربرد</th><th>مثال</th></tr>
+<tr><td class="english">will + V1</td><td>تصمیم لحظه‌ای / پیش‌بینی</td><td class="english">I will help you.</td></tr>
+<tr><td class="english">be going to + V1</td><td>برنامه / شواهد</td><td class="english">It is going to rain.</td></tr>
+<tr><td class="english">will be + ing</td><td>عمل در جریان در آینده</td><td class="english">I will be studying.</td></tr>
+<tr><td class="english">will have + V3</td><td>تکمیل تا زمان آینده</td><td class="english">I will have finished.</td></tr>
+<tr><td class="english">will have been + ing</td><td>مدت فعالیت تا زمان آینده</td><td class="english">I will have been working.</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="perfect">
+<h2>مقایسه زمان‌های کامل</h2>
+<p>برای انتخاب زمان مناسب، به رابطه عمل با زمان حال، گذشته یا آینده توجه کن.</p>
+<table>
+<tr><th>زمان</th><th>فرمول</th><th>نمونه</th></tr>
+<tr><td>حال کامل</td><td class="english">have/has + V3</td><td class="english">I have eaten.</td></tr>
+<tr><td>گذشته کامل</td><td class="english">had + V3</td><td class="english">I had eaten.</td></tr>
+<tr><td>آینده کامل</td><td class="english">will have + V3</td><td class="english">I will have eaten.</td></tr>
+<tr><td>حال کامل استمراری</td><td class="english">have/has been + ing</td><td class="english">I have been eating.</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="modals">
+<h2>مرجع افعال وجهی</h2>
+<p>افعال وجهی معمولاً برای بیان توانایی، احتمال، الزام، توصیه، اجازه و درخواست به کار می‌روند.</p>
+<div class="example"><div class="english">You must wear a seat belt.</div><div class="translation">باید کمربند ایمنی ببندی.</div></div>
+<div class="example"><div class="english">You should drink more water.</div><div class="translation">بهتر است آب بیشتری بنوشی.</div></div>
+<div class="example"><div class="english">She might be at home.</div><div class="translation">شاید او در خانه باشد.</div></div>
+</section>
+
+<section class="chapter" id="writing">
+<h2>مهارت نوشتاری – Writing</h2>
+<h3>۱. ساختار پاراگراف</h3>
+<ol>
+<li><b>Topic Sentence:</b> معرفی موضوع اصلی پاراگراف.</li>
+<li><b>Supporting Sentences:</b> توضیح، دلیل و مثال.</li>
+<li><b>Concluding Sentence:</b> جمع‌بندی و نتیجه‌گیری.</li>
+</ol>
+<h3>۲. نمونه پاراگراف درباره مطالعه</h3>
+<div class="example">
+<div class="english">
+Reading books is one of the best habits a student can develop.
+Books help us learn new information and improve our vocabulary.
+They also develop our imagination and critical thinking.
+For these reasons, students should spend some time reading every day.
+</div>
+</div>
+<p>ترجمه: کتاب خواندن یکی از بهترین عادت‌هایی است که یک دانش‌آموز می‌تواند در خود ایجاد کند. کتاب‌ها به ما کمک می‌کنند اطلاعات تازه یاد بگیریم و دایره واژگان خود را گسترش دهیم. آن‌ها همچنین تخیل و تفکر انتقادی ما را تقویت می‌کنند. به همین دلایل، دانش‌آموزان بهتر است هر روز زمانی را به مطالعه اختصاص دهند.</p>
+
+<h3>۳. کلمات ربط در Writing</h3>
+<table>
+<tr><th>کلمه</th><th>معنی</th><th>کاربرد</th></tr>
+<tr><td>First</td><td>اول</td><td>شروع ترتیب</td></tr>
+<tr><td>Moreover</td><td>علاوه بر این</td><td>افزودن مطلب</td></tr>
+<tr><td>However</td><td>با این حال</td><td>تضاد</td></tr>
+<tr><td>Because</td><td>زیرا</td><td>دلیل</td></tr>
+<tr><td>Therefore</td><td>بنابراین</td><td>نتیجه</td></tr>
+<tr><td>For example</td><td>برای مثال</td><td>نمونه</td></tr>
+<tr><td>Finally</td><td>در نهایت</td><td>پایان</td></tr>
+</table>
+
+<h3>۴. نوشتن نامه و ایمیل</h3>
+<div class="example">
+<div class="english">
+Dear Sara,<br><br>
+How are you? I hope you are doing well.
+I am writing to tell you about my new school.
+It is a friendly place, and I have made many new friends.<br><br>
+Best wishes,<br>
+Ali
+</div>
+</div>
+<h3>۵. نکات مهم نوشتاری</h3>
+<ul>
+<li>جمله انگلیسی باید با حرف بزرگ شروع شود.</li>
+<li>نام افراد، کشورها و روزهای هفته با حرف بزرگ نوشته می‌شوند.</li>
+<li>از تکرار بی‌دلیل یک کلمه در یک پاراگراف پرهیز کن.</li>
+<li>از نقطه، ویرگول و علامت سؤال درست استفاده کن.</li>
+<li>زمان فعل‌ها را در یک متن بدون دلیل تغییر نده.</li>
+<li>هر پاراگراف بهتر است یک ایده اصلی داشته باشد.</li>
+</ul>
+</section>
+
+<section class="chapter" id="punctuation">
+<h2>نشانه‌گذاری و املا</h2>
+<table>
+<tr><th>علامت</th><th>نام</th><th>کاربرد</th></tr>
+<tr><td class="english">.</td><td>Full stop</td><td>پایان جمله خبری</td></tr>
+<tr><td class="english">,</td><td>Comma</td><td>جدا کردن بخش‌های جمله</td></tr>
+<tr><td class="english">?</td><td>Question mark</td><td>پایان سؤال</td></tr>
+<tr><td class="english">!</td><td>Exclamation mark</td><td>تعجب یا تأکید</td></tr>
+<tr><td class="english">'</td><td>Apostrophe</td><td>مالکیت و شکل کوتاه</td></tr>
+<tr><td class="english">"</td><td>Quotation marks</td><td>نقل قول مستقیم</td></tr>
+</table>
+<h3>اشتباهات رایج</h3>
+<div class="example"><div class="english">Incorrect: She go to school.</div><div class="english">Correct: She goes to school.</div></div>
+<div class="example"><div class="english">Incorrect: He doesn't likes tea.</div><div class="english">Correct: He doesn't like tea.</div></div>
+<div class="example"><div class="english">Incorrect: I am agree.</div><div class="english">Correct: I agree.</div></div>
+<div class="example"><div class="english">Incorrect: I have 15 years.</div><div class="english">Correct: I am 15 years old.</div></div>
+</section>
+
+<section class="chapter" id="irregular">
+<h2>فهرست افعال بی‌قاعده مهم</h2>
+<table>
+<tr><th>شکل ساده</th><th>گذشته</th><th>قسمت سوم</th><th>معنی</th></tr>
+<tr><td>be</td><td>was/were</td><td>been</td><td>بودن</td></tr>
+<tr><td>become</td><td>became</td><td>become</td><td>شدن</td></tr>
+<tr><td>begin</td><td>began</td><td>begun</td><td>شروع کردن</td></tr>
+<tr><td>break</td><td>broke</td><td>broken</td><td>شکستن</td></tr>
+<tr><td>bring</td><td>brought</td><td>brought</td><td>آوردن</td></tr>
+<tr><td>buy</td><td>bought</td><td>bought</td><td>خریدن</td></tr>
+<tr><td>come</td><td>came</td><td>come</td><td>آمدن</td></tr>
+<tr><td>do</td><td>did</td><td>done</td><td>انجام دادن</td></tr>
+<tr><td>drink</td><td>drank</td><td>drunk</td><td>نوشیدن</td></tr>
+<tr><td>drive</td><td>drove</td><td>driven</td><td>رانندگی کردن</td></tr>
+<tr><td>eat</td><td>ate</td><td>eaten</td><td>خوردن</td></tr>
+<tr><td>feel</td><td>felt</td><td>felt</td><td>احساس کردن</td></tr>
+<tr><td>find</td><td>found</td><td>found</td><td>پیدا کردن</td></tr>
+<tr><td>get</td><td>got</td><td>got/gotten</td><td>گرفتن</td></tr>
+<tr><td>give</td><td>gave</td><td>given</td><td>دادن</td></tr>
+<tr><td>go</td><td>went</td><td>gone</td><td>رفتن</td></tr>
+<tr><td>have</td><td>had</td><td>had</td><td>داشتن</td></tr>
+<tr><td>know</td><td>knew</td><td>known</td><td>دانستن</td></tr>
+<tr><td>make</td><td>made</td><td>made</td><td>ساختن</td></tr>
+<tr><td>read</td><td>read</td><td>read</td><td>خواندن</td></tr>
+<tr><td>see</td><td>saw</td><td>seen</td><td>دیدن</td></tr>
+<tr><td>take</td><td>took</td><td>taken</td><td>گرفتن</td></tr>
+<tr><td>write</td><td>wrote</td><td>written</td><td>نوشتن</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="exam">
+<h2>آزمون جمع‌بندی</h2>
+<p>گزینه یا پاسخ صحیح را انتخاب کن. پس از حل هر سؤال، پاسخ را نمایش بده.</p>
+
+<div class="exercise">
+<b>۱. She _____ to school every day.</b>
+<p class="english">a) go &nbsp; b) goes &nbsp; c) going</p>
+<button class="show-answer" onclick="toggleAnswer('a1')">نمایش پاسخ</button>
+<div class="answer" id="a1">پاسخ: b) goes. چون فاعل سوم‌شخص مفرد است و جمله حال ساده است.</div>
+</div>
+
+<div class="exercise">
+<b>۲. They _____ football now.</b>
+<p class="english">a) play &nbsp; b) played &nbsp; c) are playing</p>
+<button class="show-answer" onclick="toggleAnswer('a2')">نمایش پاسخ</button>
+<div class="answer" id="a2">پاسخ: c) are playing. کلمه now نشان‌دهنده حال استمراری است.</div>
+</div>
+
+<div class="exercise">
+<b>۳. I _____ my homework yesterday.</b>
+<p class="english">a) do &nbsp; b) did &nbsp; c) have done</p>
+<button class="show-answer" onclick="toggleAnswer('a3')">نمایش پاسخ</button>
+<div class="answer" id="a3">پاسخ: b) did. Yesterday زمان گذشته مشخص را نشان می‌دهد.</div>
+</div>
+
+<div class="exercise">
+<b>۴. If I had money, I _____ a new car.</b>
+<p class="english">a) buy &nbsp; b) will buy &nbsp; c) would buy</p>
+<button class="show-answer" onclick="toggleAnswer('a4')">نمایش پاسخ</button>
+<div class="answer" id="a4">پاسخ: c) would buy. این جمله شرطی نوع دوم است.</div>
+</div>
+
+<div class="exercise">
+<b>۵. English _____ in many countries.</b>
+<p class="english">a) speaks &nbsp; b) is spoken &nbsp; c) speaking</p>
+<button class="show-answer" onclick="toggleAnswer('a5')">نمایش پاسخ</button>
+<div class="answer" id="a5">پاسخ: b) is spoken. جمله مجهول حال ساده است.</div>
+</div>
+
+<div class="exercise">
+<b>۶. She has _____ her work.</b>
+<p class="english">a) finish &nbsp; b) finished &nbsp; c) finishing</p>
+<button class="show-answer" onclick="toggleAnswer('a6')">نمایش پاسخ</button>
+<div class="answer" id="a6">پاسخ: b) finished. بعد از have/has در زمان حال کامل، قسمت سوم فعل می‌آید.</div>
+</div>
+
+</section>
+
+<div class="footer">
+دانشنامه آموزشی گرامر و Writing انگلیسی<br>
+نسخه آموزشی مستقل – قابل چاپ و ذخیره به PDF
+</div>
+
+</main>
+</div>
+
+<script>
+function toggleAnswer(id){
+ const el=document.getElementById(id);
+ el.classList.toggle("show");
+}
+function searchChapters(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ document.querySelectorAll(".chapter").forEach(ch=>{
+  ch.classList.toggle("hidden",q!=="" && !ch.innerText.toLowerCase().includes(q));
+ });
+}
+</script>
+</body>
+</html>
