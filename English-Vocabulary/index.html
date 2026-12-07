@@ -1,0 +1,1455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b14">
+<title>LEXICON — English Vocabulary Lab</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#090b14;
+ --panel:#111522;
+ --panel2:#171d2d;
+ --border:rgba(255,255,255,.08);
+ --text:#edf1ff;
+ --muted:#8993ad;
+ --accent:#8b7bff;
+ --cyan:#47d9e8;
+ --green:#51d6a0;
+ --red:#ff6c88;
+ --radius:20px;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Vazirmatn,sans-serif;
+ min-height:100vh;
+ background-image:
+ radial-gradient(ellipse at 10% 0%,rgba(106,83,255,.14),transparent 40%),
+ radial-gradient(ellipse at 90% 60%,rgba(36,183,204,.08),transparent 40%);
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+ padding:25px 6%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10;
+ background:rgba(9,11,20,.85);backdrop-filter:blur(20px);
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--accent)}
+.header-right{color:var(--muted);font-size:12px}
+.container{max-width:1450px;margin:auto;padding:35px 5%}
+.hero{margin:25px 0 35px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:800}
+h1{font-size:clamp(35px,5vw,62px);margin:14px 0;font-weight:900;letter-spacing:-2px}
+h1 span{color:var(--accent)}
+.subtitle{color:var(--muted);line-height:1.8;font-size:14px}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin:30px 0;
+}
+.stat,.panel,.word-card{
+ background:rgba(20,25,40,.8);
+ border:1px solid var(--border);border-radius:var(--radius);
+}
+.stat{padding:20px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.stat .purple{color:var(--accent)}
+.stat .cyan{color:var(--cyan)}
+.stat .green{color:var(--green)}
+.toolbar{
+ display:flex;gap:12px;flex-wrap:wrap;margin:25px 0;
+}
+.search{
+ flex:1;min-width:220px;background:var(--panel);
+ border:1px solid var(--border);border-radius:13px;
+ padding:15px;color:white;outline:none;
+}
+.search:focus{border-color:var(--accent)}
+select{
+ background:var(--panel);color:white;
+ border:1px solid var(--border);border-radius:13px;
+ padding:13px;outline:none;
+}
+button.action{
+ background:var(--accent);border:0;color:white;
+ padding:13px 20px;border-radius:12px;font-weight:700;
+ transition:.2s;
+}
+button.action:hover{transform:translateY(-2px);filter:brightness(1.15)}
+button.secondary{
+ background:var(--panel2);color:var(--text);
+ border:1px solid var(--border);
+ padding:12px 17px;border-radius:12px;
+}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0}
+.tab{
+ padding:10px 17px;border:1px solid var(--border);
+ border-radius:30px;background:var(--panel);
+ color:var(--muted);font-size:12px;
+}
+.tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+.section-heading{
+ display:flex;align-items:center;justify-content:space-between;
+ margin:35px 0 18px;gap:10px;
+}
+.section-heading h2{font-size:19px}
+.section-heading span{font-size:12px;color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+}
+.word-card{
+ padding:20px;position:relative;transition:.25s;
+ animation:appear .35s ease both;
+}
+.word-card:hover{
+ transform:translateY(-4px);
+ border-color:rgba(139,123,255,.55);
+ box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.word{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.level{
+ font-size:9px;padding:5px 9px;border-radius:20px;
+ background:rgba(139,123,255,.15);color:#b4a9ff;
+}
+.translation{
+ font-family:Vazirmatn,sans-serif;font-size:16px;
+ margin:10px 0;color:var(--cyan);font-weight:600;
+ direction:rtl;text-align:left;
+}
+.pos{font-size:10px;color:var(--muted);margin-bottom:13px}
+.example{
+ padding:13px;background:rgba(255,255,255,.035);
+ border-radius:12px;font-size:12px;line-height:1.8;
+ color:#d5dcf2;
+}
+.example .fa{
+ font-family:Vazirmatn,sans-serif;
+ color:var(--muted);direction:rtl;text-align:left;
+ margin-top:7px;
+}
+.card-actions{display:flex;gap:8px;margin-top:15px}
+.card-actions button{
+ flex:1;background:transparent;border:1px solid var(--border);
+ color:var(--muted);padding:9px;border-radius:9px;font-size:11px;
+}
+.card-actions button:hover{border-color:var(--accent);color:white}
+.card-actions button.learned{color:var(--green);border-color:var(--green)}
+.favorite{color:var(--red)!important}
+.empty{text-align:center;padding:70px;color:var(--muted)}
+.pagination{display:flex;justify-content:center;gap:8px;margin:30px}
+.pagination button{
+ background:var(--panel);color:white;border:1px solid var(--border);
+ border-radius:9px;padding:10px 15px;
+}
+.overlay{
+ position:fixed;inset:0;background:rgba(0,0,0,.8);
+ display:none;align-items:center;justify-content:center;
+ z-index:30;padding:20px;backdrop-filter:blur(10px);
+}
+.modal{
+ background:#151b2a;border:1px solid var(--border);
+ border-radius:24px;padding:30px;width:100%;max-width:550px;
+}
+.modal h2{margin-top:0}
+.modal .close{float:right;background:none;border:0;color:white;font-size:23px}
+.flash-word{font-size:38px;text-align:center;margin:35px 0;font-weight:900}
+.flash-answer{
+ text-align:center;font-family:Vazirmatn,sans-serif;
+ font-size:22px;color:var(--cyan);direction:rtl;
+}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:45px}
+.progress{
+ height:7px;background:#272e40;border-radius:20px;overflow:hidden;margin-top:12px
+}
+.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));width:0}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+ header{padding:18px 5%}
+ .container{padding:20px 4%}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:1fr}
+ h1{font-size:37px}
+ .header-right{display:none}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">LEXI<span>CON</span></div>
+ <div class="header-right">YOUR PERSONAL ENGLISH & SCIENCE VOCABULARY LAB</div>
+</header>
+
+<main class="container">
+
+ <section class="hero">
+  <div class="eyebrow">KNOW MORE. THINK DEEPER.</div>
+  <h1>Master the <span>Language.</span></h1>
+  <p class="subtitle">
+   A comprehensive vocabulary laboratory for everyday English,
+   advanced academic language, biology, medicine and neuroscience.
+  </p>
+ </section>
+
+ <section class="stats">
+  <div class="stat"><small>TOTAL VOCABULARY</small><strong class="purple" id="total">0</strong></div>
+  <div class="stat"><small>LEARNED WORDS</small><strong class="green" id="learnedCount">0</strong></div>
+  <div class="stat"><small>FAVORITES</small><strong class="cyan" id="favoriteCount">0</strong></div>
+  <div class="stat"><small>YOUR PROGRESS</small><strong id="percent">0%</strong></div>
+ </section>
+
+ <div class="progress"><div id="progressBar"></div></div>
+
+ <div class="section-heading">
+  <h2>Vocabulary Explorer</h2>
+  <span id="resultsCount">0 words</span>
+ </div>
+
+ <div class="toolbar">
+  <input id="search" class="search" placeholder="Search English, Persian, examples, or medical terms...">
+  <select id="level">
+   <option value="all">All Levels</option>
+   <option value="Basic">Basic</option>
+   <option value="Intermediate">Intermediate</option>
+   <option value="Advanced">Advanced</option>
+   <option value="Expert">Expert</option>
+  </select>
+  <select id="sort">
+   <option value="default">Default Order</option>
+   <option value="az">A - Z</option>
+   <option value="za">Z - A</option>
+  </select>
+ </div>
+
+ <div class="tabs" id="tabs"></div>
+
+ <div class="section-heading">
+  <h2 id="categoryTitle">All Vocabulary</h2>
+  <span>Explore and learn</span>
+ </div>
+
+ <div class="grid" id="wordGrid"></div>
+ <div class="pagination" id="pagination"></div>
+
+ <div class="section-heading">
+  <h2>Learning Tools</h2>
+  <span>Practice your vocabulary</span>
+ </div>
+
+ <div class="toolbar">
+  <button class="action" onclick="openFlash()">Flashcards</button>
+  <button class="secondary" onclick="startQuiz()">Vocabulary Quiz</button>
+  <button class="secondary" onclick="showLearned()">Learned Words</button>
+  <button class="secondary" onclick="showFavorites()">Favorites</button>
+  <button class="secondary" onclick="resetProgress()">Reset Progress</button>
+ </div>
+
+</main>
+
+<div class="overlay" id="overlay">
+ <div class="modal">
+  <button class="close" onclick="closeModal()">×</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<footer>
+ LEXICON VOCABULARY LAB · BUILT FOR CURIOUS MINDS
+</footer>
+
+<script>
+/*
+FORMAT:
+English | Persian | Part of speech | English example | Persian example
+*/
+
+const raw = {
+
+"Everyday English": `
+abandon|رها کردن|verb|He decided to abandon the plan.|او تصمیم گرفت برنامه را رها کند.
+ability|توانایی|noun|She has the ability to learn quickly.|او توانایی یادگیری سریع را دارد.
+able|قادر|adjective|I am able to solve this problem.|من قادر به حل این مسئله هستم.
+abroad|خارج از کشور|adverb|She wants to study abroad.|او می‌خواهد در خارج از کشور تحصیل کند.
+absence|غیبت|noun|His absence was noticed.|غیبت او مورد توجه قرار گرفت.
+absolute|مطلق|adjective|We need absolute accuracy.|ما به دقت مطلق نیاز داریم.
+absorb|جذب کردن|verb|Plants absorb water through their roots.|گیاهان آب را از طریق ریشه جذب می‌کنند.
+abstract|انتزاعی|adjective|This is an abstract concept.|این یک مفهوم انتزاعی است.
+abuse|سوءاستفاده|noun|We must prevent the abuse of power.|باید از سوءاستفاده از قدرت جلوگیری کنیم.
+academic|دانشگاهی|adjective|She has an excellent academic record.|او سابقه تحصیلی بسیار خوبی دارد.
+accept|پذیرفتن|verb|You should accept the truth.|باید حقیقت را بپذیری.
+access|دسترسی|noun|Students have access to the library.|دانشجویان به کتابخانه دسترسی دارند.
+accident|تصادف|noun|The accident happened yesterday.|تصادف دیروز اتفاق افتاد.
+accompany|همراهی کردن|verb|I will accompany you to the hospital.|من تو را تا بیمارستان همراهی می‌کنم.
+accomplish|به انجام رساندن|verb|She accomplished her goal.|او به هدفش رسید.
+account|حساب|noun|I opened a new bank account.|من یک حساب بانکی جدید باز کردم.
+accurate|دقیق|adjective|The information must be accurate.|اطلاعات باید دقیق باشد.
+achieve|دستیابی یافتن|verb|Hard work helps you achieve success.|تلاش زیاد به تو کمک می‌کند به موفقیت برسی.
+acknowledge|تصدیق کردن|verb|He acknowledged his mistake.|او اشتباهش را پذیرفت.
+acquire|به دست آوردن|verb|Children acquire language naturally.|کودکان زبان را به‌طور طبیعی فرا می‌گیرند.
+adapt|سازگار شدن|verb|Humans adapt to different environments.|انسان‌ها با محیط‌های مختلف سازگار می‌شوند.
+additional|اضافی|adjective|We need additional information.|ما به اطلاعات بیشتری نیاز داریم.
+adequate|کافی|adjective|The room has adequate space.|اتاق فضای کافی دارد.
+adjust|تنظیم کردن|verb|Adjust the temperature carefully.|دما را با دقت تنظیم کن.
+admire|تحسین کردن|verb|I admire her determination.|من پشتکار او را تحسین می‌کنم.
+admit|اعتراف کردن|verb|He admitted his error.|او به اشتباهش اعتراف کرد.
+adopt|پذیرفتن|verb|They adopted a new strategy.|آن‌ها راهبرد جدیدی پذیرفتند.
+advance|پیشرفت|noun|Science continues to advance.|علم همچنان پیشرفت می‌کند.
+advantage|مزیت|noun|Experience gives you an advantage.|تجربه به تو مزیت می‌دهد.
+adventure|ماجراجویی|noun|Traveling is a great adventure.|سفر کردن یک ماجراجویی بزرگ است.
+advice|توصیه|noun|I need your advice.|من به توصیه تو نیاز دارم.
+affect|تأثیر گذاشتن|verb|Sleep affects concentration.|خواب بر تمرکز تأثیر می‌گذارد.
+afford|از عهده هزینه برآمدن|verb|I cannot afford this car.|من توان مالی خرید این خودرو را ندارم.
+aggressive|پرخاشگر|adjective|His aggressive behavior worried us.|رفتار پرخاشگرانه او ما را نگران کرد.
+agriculture|کشاورزی|noun|Agriculture is important for society.|کشاورزی برای جامعه مهم است.
+aim|هدف|noun|My aim is to become a scientist.|هدف من دانشمند شدن است.
+allow|اجازه دادن|verb|My parents allow me to travel.|والدینم به من اجازه سفر می‌دهند.
+amazing|شگفت‌انگیز|adjective|The discovery was amazing.|این کشف شگفت‌انگیز بود.
+ambition|جاه‌طلبی|noun|Ambition drives personal growth.|جاه‌طلبی باعث رشد فردی می‌شود.
+analyze|تحلیل کردن|verb|We need to analyze the results.|باید نتایج را تحلیل کنیم.
+ancient|باستانی|adjective|Ancient civilizations built great cities.|تمدن‌های باستانی شهرهای بزرگی ساختند.
+announce|اعلام کردن|verb|They announced the results.|آن‌ها نتایج را اعلام کردند.
+annual|سالانه|adjective|The annual meeting starts tomorrow.|جلسه سالانه فردا آغاز می‌شود.
+anxiety|اضطراب|noun|Anxiety can affect performance.|اضطراب می‌تواند بر عملکرد تأثیر بگذارد.
+apparent|آشکار|adjective|The difference is apparent.|تفاوت آشکار است.
+approach|رویکرد|noun|We need a different approach.|ما به رویکرد متفاوتی نیاز داریم.
+appropriate|مناسب|adjective|Choose an appropriate response.|یک پاسخ مناسب انتخاب کن.
+approval|تأیید|noun|The project received approval.|پروژه تأیید شد.
+argue|بحث کردن|verb|They often argue about money.|آن‌ها اغلب درباره پول بحث می‌کنند.
+arrange|ترتیب دادن|verb|We arranged a meeting.|ما جلسه‌ای ترتیب دادیم.
+artificial|مصنوعی|adjective|Artificial intelligence is developing rapidly.|هوش مصنوعی به‌سرعت در حال پیشرفت است.
+aspect|جنبه|noun|We should consider every aspect.|باید تمام جنبه‌ها را در نظر بگیریم.
+assess|ارزیابی کردن|verb|Doctors assess the patient's condition.|پزشکان وضعیت بیمار را ارزیابی می‌کنند.
+assume|فرض کردن|verb|Do not assume anything without evidence.|بدون مدرک چیزی را فرض نکن.
+attempt|تلاش|noun|His first attempt failed.|اولین تلاش او شکست خورد.
+attention|توجه|noun|Pay attention to the details.|به جزئیات توجه کن.
+attitude|نگرش|noun|A positive attitude helps learning.|نگرش مثبت به یادگیری کمک می‌کند.
+available|در دسترس|adjective|The information is available online.|اطلاعات به‌صورت آنلاین در دسترس است.
+avoid|اجتناب کردن|verb|Avoid unnecessary risks.|از خطرات غیرضروری اجتناب کن.
+aware|آگاه|adjective|She is aware of the problem.|او از مشکل آگاه است.
+balance|تعادل|noun|Maintain a healthy balance.|تعادل سالمی را حفظ کن.
+benefit|فایده|noun|Exercise has many benefits.|ورزش فواید زیادی دارد.
+challenge|چالش|noun|Learning a new language is challenging.|یادگیری یک زبان جدید چالش‌برانگیز است.
+choice|انتخاب|noun|You have a choice.|تو حق انتخاب داری.
+circumstance|شرایط|noun|We must consider the circumstances.|باید شرایط را در نظر بگیریم.
+combine|ترکیب کردن|verb|Combine theory with practice.|نظریه را با عمل ترکیب کن.
+communicate|ارتباط برقرار کردن|verb|Humans communicate through language.|انسان‌ها از طریق زبان ارتباط برقرار می‌کنند.
+compare|مقایسه کردن|verb|Compare these two methods.|این دو روش را مقایسه کن.
+complex|پیچیده|adjective|The human brain is complex.|مغز انسان پیچیده است.
+concentrate|تمرکز کردن|verb|Concentrate on your studies.|روی درس‌هایت تمرکز کن.
+concept|مفهوم|noun|This concept is difficult to understand.|درک این مفهوم دشوار است.
+conclude|نتیجه‌گیری کردن|verb|We can conclude that the method works.|می‌توانیم نتیجه بگیریم که روش کار می‌کند.
+confidence|اعتمادبه‌نفس|noun|Confidence improves communication.|اعتمادبه‌نفس ارتباط را بهبود می‌دهد.
+consequence|پیامد|noun|Every action has consequences.|هر عملی پیامدهایی دارد.
+consider|در نظر گرفتن|verb|Consider all available options.|تمام گزینه‌های موجود را در نظر بگیر.
+consistent|باثبات|adjective|Consistent practice improves skills.|تمرین مداوم مهارت‌ها را بهبود می‌دهد.
+constant|ثابت|adjective|The temperature remained constant.|دما ثابت باقی ماند.
+construct|ساختن|verb|They constructed a new building.|آن‌ها ساختمان جدیدی ساختند.
+consume|مصرف کردن|verb|The body consumes energy.|بدن انرژی مصرف می‌کند.
+contribute|مشارکت کردن|verb|Everyone can contribute to the project.|همه می‌توانند در پروژه مشارکت کنند.
+control|کنترل کردن|verb|You should control your emotions.|باید احساساتت را کنترل کنی.
+convenient|راحت|adjective|Online shopping is convenient.|خرید آنلاین راحت است.
+create|ایجاد کردن|verb|Scientists create new technologies.|دانشمندان فناوری‌های جدید ایجاد می‌کنند.
+curious|کنجکاو|adjective|Children are naturally curious.|کودکان به‌طور طبیعی کنجکاو هستند.
+decision|تصمیم|noun|This is an important decision.|این تصمیم مهمی است.
+define|تعریف کردن|verb|Define the main concept.|مفهوم اصلی را تعریف کن.
+demonstrate|نشان دادن|verb|The experiment demonstrates the theory.|آزمایش نظریه را نشان می‌دهد.
+depend|وابسته بودن|verb|Success depends on preparation.|موفقیت به آمادگی بستگی دارد.
+develop|توسعه دادن|verb|Children develop different abilities.|کودکان توانایی‌های مختلفی را پرورش می‌دهند.
+difference|تفاوت|noun|There is a major difference.|تفاوت بزرگی وجود دارد.
+difficult|دشوار|adjective|The examination was difficult.|امتحان دشوار بود.
+discuss|بحث کردن|verb|We discussed the results.|ما درباره نتایج بحث کردیم.
+discover|کشف کردن|verb|Scientists discover new species.|دانشمندان گونه‌های جدیدی کشف می‌کنند.
+effective|مؤثر|adjective|This is an effective method.|این روش مؤثری است.
+efficient|کارآمد|adjective|We need an efficient system.|ما به یک سیستم کارآمد نیاز داریم.
+effort|تلاش|noun|Your effort will produce results.|تلاش تو نتیجه خواهد داد.
+encourage|تشویق کردن|verb|Teachers encourage critical thinking.|معلمان تفکر انتقادی را تشویق می‌کنند.
+environment|محیط|noun|Protect the natural environment.|از محیط طبیعی محافظت کن.
+essential|ضروری|adjective|Water is essential for life.|آب برای زندگی ضروری است.
+establish|بنیان‌گذاری کردن|verb|They established a new company.|آن‌ها شرکت جدیدی تأسیس کردند.
+evaluate|ارزیابی کردن|verb|Evaluate the quality of the data.|کیفیت داده‌ها را ارزیابی کن.
+evidence|شواهد|noun|There is no evidence of infection.|هیچ شواهدی از عفونت وجود ندارد.
+experience|تجربه|noun|Experience is valuable.|تجربه ارزشمند است.
+explain|توضیح دادن|verb|Please explain your answer.|لطفاً پاسخت را توضیح بده.
+familiar|آشنا|adjective|This word looks familiar.|این کلمه آشنا به نظر می‌رسد.
+feature|ویژگی|noun|This device has useful features.|این دستگاه ویژگی‌های مفیدی دارد.
+focus|تمرکز|noun|Focus is important for learning.|تمرکز برای یادگیری مهم است.
+frequent|مکرر|adjective|Frequent exercise improves health.|ورزش مکرر سلامت را بهبود می‌دهد.
+function|عملکرد|noun|The heart has an essential function.|قلب عملکردی ضروری دارد.
+future|آینده|noun|The future depends on today's decisions.|آینده به تصمیمات امروز وابسته است.
+generate|تولید کردن|verb|The machine generates electricity.|دستگاه برق تولید می‌کند.
+goal|هدف|noun|Set a realistic goal.|یک هدف واقع‌بینانه تعیین کن.
+gradually|به‌تدریج|adverb|The situation gradually improved.|وضعیت به‌تدریج بهتر شد.
+growth|رشد|noun|Growth requires time.|رشد به زمان نیاز دارد.
+habit|عادت|noun|Reading is a useful habit.|مطالعه عادت مفیدی است.
+identify|شناسایی کردن|verb|We identified the main problem.|ما مشکل اصلی را شناسایی کردیم.
+ignore|نادیده گرفتن|verb|Never ignore important evidence.|هرگز شواهد مهم را نادیده نگیر.
+improve|بهبود دادن|verb|Practice improves your English.|تمرین زبان انگلیسی تو را بهتر می‌کند.
+include|شامل بودن|verb|The course includes practical exercises.|این دوره شامل تمرین‌های عملی است.
+increase|افزایش یافتن|verb|Prices continue to increase.|قیمت‌ها همچنان افزایش می‌یابند.
+independent|مستقل|adjective|She is an independent researcher.|او پژوهشگری مستقل است.
+individual|فرد|noun|Every individual is different.|هر فردی متفاوت است.
+influence|تأثیر|noun|Social media has a strong influence.|رسانه‌های اجتماعی تأثیر زیادی دارند.
+information|اطلاعات|noun|We need more information.|ما به اطلاعات بیشتری نیاز داریم.
+intelligence|هوش|noun|Human intelligence is remarkable.|هوش انسان شگفت‌انگیز است.
+interpret|تفسیر کردن|verb|Scientists interpret experimental results.|دانشمندان نتایج آزمایش را تفسیر می‌کنند.
+knowledge|دانش|noun|Knowledge comes from learning.|دانش از یادگیری حاصل می‌شود.
+maintain|حفظ کردن|verb|Maintain a healthy lifestyle.|سبک زندگی سالمی را حفظ کن.
+major|اصلی|adjective|This is a major discovery.|این کشف مهمی است.
+method|روش|noun|This method is reliable.|این روش قابل اعتماد است.
+necessary|ضروری|adjective|Sleep is necessary for health.|خواب برای سلامتی ضروری است.
+obtain|به دست آوردن|verb|We obtained useful results.|ما نتایج مفیدی به دست آوردیم.
+opportunity|فرصت|noun|This is a great opportunity.|این فرصت بزرگی است.
+particular|خاص|adjective|Pay attention to this particular detail.|به این جزئیات خاص توجه کن.
+perform|انجام دادن|verb|The students performed the experiment.|دانش‌آموزان آزمایش را انجام دادند.
+possible|ممکن|adjective|Anything is possible with effort.|با تلاش همه‌چیز ممکن است.
+potential|پتانسیل|noun|The project has great potential.|این پروژه پتانسیل زیادی دارد.
+prevent|جلوگیری کردن|verb|Vaccines prevent certain diseases.|واکسن‌ها از برخی بیماری‌ها جلوگیری می‌کنند.
+process|فرایند|noun|Learning is a gradual process.|یادگیری فرایندی تدریجی است.
+provide|فراهم کردن|verb|The study provides useful evidence.|این مطالعه شواهد مفیدی فراهم می‌کند.
+purpose|هدف|noun|What is the purpose of this experiment?|هدف این آزمایش چیست؟
+require|نیاز داشتن|verb|This task requires concentration.|این کار به تمرکز نیاز دارد.
+research|پژوهش|noun|Research improves scientific knowledge.|پژوهش دانش علمی را بهبود می‌دهد.
+result|نتیجه|noun|The results were surprising.|نتایج شگفت‌انگیز بودند.
+significant|قابل‌توجه|adjective|The difference was significant.|تفاوت قابل‌توجه بود.
+similar|مشابه|adjective|These two structures are similar.|این دو ساختار مشابه هستند.
+specific|مشخص|adjective|Give me a specific example.|یک مثال مشخص به من بده.
+suggest|پیشنهاد دادن|verb|The results suggest a relationship.|نتایج وجود یک رابطه را نشان می‌دهند.
+support|حمایت کردن|verb|Evidence supports the hypothesis.|شواهد از فرضیه پشتیبانی می‌کنند.
+theory|نظریه|noun|The theory explains the observation.|نظریه مشاهده را توضیح می‌دهد.
+therefore|بنابراین|adverb|The data are incomplete; therefore, we need more research.|داده‌ها ناقص هستند؛ بنابراین به پژوهش بیشتری نیاز داریم.
+understand|درک کردن|verb|I understand the concept.|من مفهوم را درک می‌کنم.
+unique|منحصربه‌فرد|adjective|Every brain is unique.|هر مغزی منحصربه‌فرد است.
+various|گوناگون|adjective|We studied various methods.|ما روش‌های گوناگونی را بررسی کردیم.
+`};
+
+const bio = `
+Biology & Cell Biology:cell|سلول|noun|Every living organism consists of cells.|هر موجود زنده‌ای از سلول تشکیل شده است.
+Biology & Cell Biology:organelle|اندامک|noun|Each organelle has a specific function.|هر اندامک عملکرد مشخصی دارد.
+Biology & Cell Biology:nucleus|هسته سلول|noun|The nucleus contains genetic material.|هسته حاوی ماده ژنتیکی است.
+Biology & Cell Biology:cytoplasm|سیتوپلاسم|noun|Many reactions occur in the cytoplasm.|واکنش‌های زیادی در سیتوپلاسم رخ می‌دهند.
+Biology & Cell Biology:membrane|غشا|noun|The cell membrane regulates transport.|غشای سلولی انتقال مواد را تنظیم می‌کند.
+Biology & Cell Biology:mitochondrion|میتوکندری|noun|Mitochondria produce most cellular ATP.|میتوکندری‌ها بیشتر ATP سلولی را تولید می‌کنند.
+Biology & Cell Biology:ribosome|ریبوزوم|noun|Ribosomes synthesize proteins.|ریبوزوم‌ها پروتئین می‌سازند.
+Biology & Cell Biology:endoplasmic reticulum|شبکه آندوپلاسمی|noun|The endoplasmic reticulum processes proteins and lipids.|شبکه آندوپلاسمی پروتئین‌ها و لیپیدها را پردازش می‌کند.
+Biology & Cell Biology:Golgi apparatus|دستگاه گلژی|noun|The Golgi apparatus modifies and packages proteins.|دستگاه گلژی پروتئین‌ها را تغییر داده و بسته‌بندی می‌کند.
+Biology & Cell Biology:lysosome|لیزوزوم|noun|Lysosomes digest cellular waste.|لیزوزوم‌ها مواد زائد سلولی را هضم می‌کنند.
+Biology & Cell Biology:peroxisome|پراکسی‌زوم|noun|Peroxisomes participate in fatty acid metabolism.|پراکسی‌زوم‌ها در متابولیسم اسیدهای چرب نقش دارند.
+Biology & Cell Biology:cytoskeleton|اسکلت سلولی|noun|The cytoskeleton maintains cell shape.|اسکلت سلولی شکل سلول را حفظ می‌کند.
+Biology & Cell Biology:chromosome|کروموزوم|noun|Chromosomes contain DNA.|کروموزوم‌ها حاوی DNA هستند.
+Biology & Cell Biology:chromatin|کروماتین|noun|Chromatin consists of DNA and proteins.|کروماتین از DNA و پروتئین تشکیل شده است.
+Biology & Cell Biology:gene|ژن|noun|A gene contains hereditary information.|ژن حاوی اطلاعات وراثتی است.
+Biology & Cell Biology:genome|ژنوم|noun|The human genome contains billions of DNA bases.|ژنوم انسان حاوی میلیاردها باز DNA است.
+Biology & Cell Biology:DNA|دی‌ان‌ای|noun|DNA stores genetic information.|DNA اطلاعات ژنتیکی را ذخیره می‌کند.
+Biology & Cell Biology:RNA|آران‌ای|noun|RNA plays several roles in gene expression.|RNA نقش‌های مختلفی در بیان ژن دارد.
+Biology & Cell Biology:transcription|رونویسی|noun|Transcription produces RNA from DNA.|رونویسی از روی DNA، RNA تولید می‌کند.
+Biology & Cell Biology:translation|ترجمه ژنتیکی|noun|Translation occurs on ribosomes.|ترجمه ژنتیکی روی ریبوزوم‌ها رخ می‌دهد.
+Biology & Cell Biology:replication|همانندسازی|noun|DNA replication precedes cell division.|همانندسازی DNA پیش از تقسیم سلولی رخ می‌دهد.
+Biology & Cell Biology:mutation|جهش|noun|A mutation can alter protein function.|جهش می‌تواند عملکرد پروتئین را تغییر دهد.
+Biology & Cell Biology:allele|الل|noun|Different alleles may produce different traits.|الل‌های متفاوت ممکن است صفات مختلفی ایجاد کنند.
+Biology & Cell Biology:genotype|ژنوتیپ|noun|Genotype refers to genetic composition.|ژنوتیپ به ترکیب ژنتیکی اشاره دارد.
+Biology & Cell Biology:phenotype|فنوتیپ|noun|Phenotype includes observable characteristics.|فنوتیپ شامل ویژگی‌های قابل مشاهده است.
+Biology & Cell Biology:mitosis|میتوز|noun|Mitosis produces two daughter cells.|میتوز دو سلول دختر تولید می‌کند.
+Biology & Cell Biology:meiosis|میوز|noun|Meiosis produces haploid cells.|میوز سلول‌های هاپلوئید تولید می‌کند.
+Biology & Cell Biology:apoptosis|آپوپتوز|noun|Apoptosis is programmed cell death.|آپوپتوز مرگ برنامه‌ریزی‌شده سلول است.
+Biology & Cell Biology:necrosis|نکروز|noun|Necrosis involves uncontrolled cell death.|نکروز شامل مرگ کنترل‌نشده سلول است.
+Biology & Cell Biology:differentiation|تمایز سلولی|noun|Stem cells undergo differentiation.|سلول‌های بنیادی دچار تمایز می‌شوند.
+Biology & Cell Biology:stem cell|سلول بنیادی|noun|Stem cells can develop into specialized cells.|سلول‌های بنیادی می‌توانند به سلول‌های تخصص‌یافته تبدیل شوند.
+Biology & Cell Biology:homeostasis|هم‌ایستایی|noun|Homeostasis maintains internal stability.|هم‌ایستایی ثبات محیط داخلی را حفظ می‌کند.
+Biology & Cell Biology:metabolism|سوخت‌وساز|noun|Metabolism includes all chemical reactions in the body.|متابولیسم شامل تمام واکنش‌های شیمیایی بدن است.
+Biology & Cell Biology:enzyme|آنزیم|noun|Enzymes accelerate biochemical reactions.|آنزیم‌ها واکنش‌های زیست‌شیمیایی را سرعت می‌بخشند.
+Biology & Cell Biology:substrate|بستر آنزیم|noun|An enzyme binds to its substrate.|آنزیم به سوبسترای خود متصل می‌شود.
+Biology & Cell Biology:protein|پروتئین|noun|Proteins perform essential cellular functions.|پروتئین‌ها عملکردهای ضروری سلولی را انجام می‌دهند.
+Biology & Cell Biology:amino acid|اسید آمینه|noun|Amino acids are the building blocks of proteins.|اسیدهای آمینه واحدهای سازنده پروتئین‌ها هستند.
+Biology & Cell Biology:lipid|لیپید|noun|Lipids are important components of membranes.|لیپیدها اجزای مهم غشاها هستند.
+Biology & Cell Biology:carbohydrate|کربوهیدرات|noun|Glucose is an important carbohydrate.|گلوکز یک کربوهیدرات مهم است.
+Biology & Cell Biology:ATP|آدنوزین تری‌فسفات|noun|ATP provides usable energy for cells.|ATP انرژی قابل استفاده سلول‌ها را فراهم می‌کند.
+Biology & Cell Biology:diffusion|انتشار|noun|Diffusion moves particles down a concentration gradient.|انتشار ذرات را در جهت شیب غلظت جابه‌جا می‌کند.
+Biology & Cell Biology:osmosis|اسمز|noun|Osmosis is the movement of water across a membrane.|اسمز حرکت آب از میان غشا است.
+Biology & Cell Biology:active transport|انتقال فعال|noun|Active transport requires energy.|انتقال فعال به انرژی نیاز دارد.
+Biology & Cell Biology:receptor|گیرنده|noun|A receptor recognizes a specific signal.|گیرنده یک پیام مشخص را شناسایی می‌کند.
+Biology & Cell Biology:ligand|لیگاند|noun|A ligand binds to a receptor.|لیگاند به گیرنده متصل می‌شود.
+Biology & Cell Biology:signaling pathway|مسیر پیام‌رسانی|noun|Signaling pathways regulate cellular responses.|مسیرهای پیام‌رسانی پاسخ‌های سلولی را تنظیم می‌کنند.
+Biology & Cell Biology:gene expression|بیان ژن|noun|Gene expression controls protein production.|بیان ژن تولید پروتئین را کنترل می‌کند.
+Biology & Cell Biology:epigenetics|اپی‌ژنتیک|noun|Epigenetics studies changes in gene regulation.|اپی‌ژنتیک تغییرات تنظیم ژن را مطالعه می‌کند.
+
+Anatomy & Histology:tissue|بافت|noun|The human body contains four primary tissue types.|بدن انسان چهار نوع بافت اصلی دارد.
+Anatomy & Histology:epithelium|اپی‌تلیوم|noun|Epithelium covers body surfaces.|اپی‌تلیوم سطوح بدن را می‌پوشاند.
+Anatomy & Histology:connective tissue|بافت همبند|noun|Connective tissue supports other tissues.|بافت همبند از سایر بافت‌ها حمایت می‌کند.
+Anatomy & Histology:muscle tissue|بافت عضلانی|noun|Muscle tissue generates force.|بافت عضلانی نیرو تولید می‌کند.
+Anatomy & Histology:nervous tissue|بافت عصبی|noun|Nervous tissue transmits electrical signals.|بافت عصبی پیام‌های الکتریکی را منتقل می‌کند.
+Anatomy & Histology:neuron|نورون|noun|Neurons transmit information.|نورون‌ها اطلاعات را منتقل می‌کنند.
+Anatomy & Histology:glial cell|سلول گلیال|noun|Glial cells support neuronal function.|سلول‌های گلیال از عملکرد نورون‌ها پشتیبانی می‌کنند.
+Anatomy & Histology:extracellular matrix|ماتریکس خارج سلولی|noun|The extracellular matrix supports tissue structure.|ماتریکس خارج سلولی از ساختار بافت حمایت می‌کند.
+Anatomy & Histology:collagen|کلاژن|noun|Collagen provides structural strength.|کلاژن استحکام ساختاری ایجاد می‌کند.
+Anatomy & Histology:elastic fiber|فیبر الاستیک|noun|Elastic fibers allow tissues to stretch.|فیبرهای الاستیک به بافت‌ها اجازه کشیده شدن می‌دهند.
+Anatomy & Histology:basement membrane|غشای پایه|noun|The basement membrane supports epithelium.|غشای پایه از اپی‌تلیوم حمایت می‌کند.
+Anatomy & Histology:lumen|لومن|noun|Blood flows through the lumen of a vessel.|خون از مجرای داخلی رگ عبور می‌کند.
+Anatomy & Histology:capillary|مویرگ|noun|Capillaries allow exchange between blood and tissues.|مویرگ‌ها تبادل میان خون و بافت‌ها را ممکن می‌کنند.
+Anatomy & Histology:artery|سرخرگ|noun|An artery carries blood away from the heart.|سرخرگ خون را از قلب دور می‌کند.
+Anatomy & Histology:vein|سیاهرگ|noun|A vein returns blood to the heart.|سیاهرگ خون را به قلب بازمی‌گرداند.
+Anatomy & Histology:arteriole|سرخرگچه|noun|Arterioles regulate blood flow into capillaries.|سرخرگچه‌ها جریان خون ورودی به مویرگ‌ها را تنظیم می‌کنند.
+Anatomy & Histology:venule|سیاهرگچه|noun|Venules collect blood from capillaries.|سیاهرگچه‌ها خون را از مویرگ‌ها جمع‌آوری می‌کنند.
+Anatomy & Histology:cartilage|غضروف|noun|Cartilage provides flexible support.|غضروف حمایت انعطاف‌پذیر ایجاد می‌کند.
+Anatomy & Histology:bone|استخوان|noun|Bone provides structural support.|استخوان حمایت ساختاری ایجاد می‌کند.
+Anatomy & Histology:tendon|تاندون|noun|A tendon connects muscle to bone.|تاندون عضله را به استخوان متصل می‌کند.
+Anatomy & Histology:ligament|رباط|noun|A ligament connects bone to bone.|رباط استخوان را به استخوان متصل می‌کند.
+Anatomy & Histology:fascia|فاشیا|noun|Fascia surrounds muscles and other structures.|فاشیا عضلات و ساختارهای دیگر را احاطه می‌کند.
+Anatomy & Histology:adipose tissue|بافت چربی|noun|Adipose tissue stores energy.|بافت چربی انرژی ذخیره می‌کند.
+Anatomy & Histology:osteocyte|استئوسیت|noun|Osteocytes maintain bone tissue.|استئوسیت‌ها بافت استخوانی را حفظ می‌کنند.
+Anatomy & Histology:osteoblast|استئوبلاست|noun|Osteoblasts form new bone.|استئوبلاست‌ها استخوان جدید می‌سازند.
+Anatomy & Histology:osteoclast|استئوکلاست|noun|Osteoclasts resorb bone tissue.|استئوکلاست‌ها بافت استخوانی را تجزیه می‌کنند.
+Anatomy & Histology:epidermis|اپیدرم|noun|The epidermis is the outer layer of skin.|اپیدرم لایه بیرونی پوست است.
+Anatomy & Histology:dermis|درم|noun|The dermis contains blood vessels and nerves.|درم حاوی رگ‌های خونی و اعصاب است.
+Anatomy & Histology:subcutaneous tissue|بافت زیرجلدی|noun|Subcutaneous tissue lies beneath the skin.|بافت زیرجلدی زیر پوست قرار دارد.
+Anatomy & Histology:basal lamina|لامینای پایه|noun|The basal lamina is part of the basement membrane.|لامینای پایه بخشی از غشای پایه است.
+Anatomy & Histology:microvilli|میکروویلی|noun|Microvilli increase absorptive surface area.|میکروویلی سطح جذب را افزایش می‌دهند.
+
+Human Physiology:physiology|فیزیولوژی|noun|Physiology studies how the body functions.|فیزیولوژی عملکرد بدن را مطالعه می‌کند.
+Human Physiology:cardiac output|برون‌ده قلبی|noun|Cardiac output is the volume of blood pumped per minute.|برون‌ده قلبی حجم خون پمپ‌شده در هر دقیقه است.
+Human Physiology:stroke volume|حجم ضربه‌ای|noun|Stroke volume is the blood ejected in one heartbeat.|حجم ضربه‌ای مقدار خون خارج‌شده در هر ضربان است.
+Human Physiology:heart rate|ضربان قلب|noun|Heart rate is measured in beats per minute.|ضربان قلب بر حسب تعداد ضربان در دقیقه اندازه‌گیری می‌شود.
+Human Physiology:blood pressure|فشار خون|noun|Blood pressure reflects arterial pressure.|فشار خون نشان‌دهنده فشار شریانی است.
+Human Physiology:systole|سیستول|noun|Systole is the contraction phase of the heart.|سیستول مرحله انقباض قلب است.
+Human Physiology:diastole|دیاستول|noun|Diastole is the relaxation phase of the heart.|دیاستول مرحله استراحت قلب است.
+Human Physiology:preload|پیش‌بار|noun|Preload relates to ventricular filling before contraction.|پیش‌بار به پرشدن بطن پیش از انقباض مربوط است.
+Human Physiology:afterload|پس‌بار|noun|Afterload is the load against which the heart pumps.|پس‌بار مقاومتی است که قلب در برابر آن خون پمپ می‌کند.
+Human Physiology:contractility|قدرت انقباضی|noun|Contractility affects cardiac pumping performance.|قدرت انقباضی بر عملکرد پمپاژ قلب تأثیر می‌گذارد.
+Human Physiology:vasoconstriction|انقباض عروقی|noun|Vasoconstriction narrows blood vessels.|انقباض عروقی قطر رگ‌ها را کاهش می‌دهد.
+Human Physiology:vasodilation|اتساع عروقی|noun|Vasodilation widens blood vessels.|اتساع عروقی قطر رگ‌ها را افزایش می‌دهد.
+Human Physiology:perfusion|خون‌رسانی بافتی|noun|Adequate perfusion is essential for organs.|خون‌رسانی کافی برای اندام‌ها ضروری است.
+Human Physiology:oxygen saturation|اشباع اکسیژن|noun|Oxygen saturation indicates hemoglobin oxygenation.|اشباع اکسیژن میزان اکسیژن‌دار بودن هموگلوبین را نشان می‌دهد.
+Human Physiology:hemoglobin|هموگلوبین|noun|Hemoglobin transports oxygen in blood.|هموگلوبین اکسیژن را در خون حمل می‌کند.
+Human Physiology:hematocrit|هماتوکریت|noun|Hematocrit represents the proportion of blood volume occupied by red cells.|هماتوکریت نسبت حجم گلبول‌های قرمز به حجم کل خون است.
+Human Physiology:erythrocyte|گلبول قرمز|noun|Erythrocytes transport oxygen.|گلبول‌های قرمز اکسیژن حمل می‌کنند.
+Human Physiology:leukocyte|گلبول سفید|noun|Leukocytes participate in immune defense.|گلبول‌های سفید در دفاع ایمنی نقش دارند.
+Human Physiology:platelet|پلاکت|noun|Platelets help blood clotting.|پلاکت‌ها به انعقاد خون کمک می‌کنند.
+Human Physiology:coagulation|انعقاد|noun|Coagulation prevents excessive bleeding.|انعقاد از خونریزی بیش از حد جلوگیری می‌کند.
+Human Physiology:ventilation|تهویه ریوی|noun|Ventilation moves air into and out of the lungs.|تهویه، هوا را به داخل و خارج ریه‌ها جابه‌جا می‌کند.
+Human Physiology:gas exchange|تبادل گازها|noun|Gas exchange occurs in the alveoli.|تبادل گازها در آلوئول‌ها رخ می‌دهد.
+Human Physiology:alveolus|آلوئول|noun|An alveolus is a tiny air sac in the lung.|آلوئول کیسه هوایی کوچکی در ریه است.
+Human Physiology:tidal volume|حجم جاری|noun|Tidal volume is the amount of air moved during normal breathing.|حجم جاری مقدار هوای جابه‌جا شده در تنفس طبیعی است.
+Human Physiology:respiratory rate|تعداد تنفس|noun|Respiratory rate measures breaths per minute.|تعداد تنفس، تعداد نفس‌ها در هر دقیقه است.
+Human Physiology:diffusion capacity|ظرفیت انتشار|noun|Diffusion capacity reflects gas transfer across the respiratory membrane.|ظرفیت انتشار انتقال گاز از غشای تنفسی را نشان می‌دهد.
+Human Physiology:glomerulus|گلومرول|noun|The glomerulus filters blood in the kidney.|گلومرول در کلیه خون را تصفیه می‌کند.
+Human Physiology:nephron|نفرون|noun|The nephron is the functional unit of the kidney.|نفرون واحد عملکردی کلیه است.
+Human Physiology:filtration|تصفیه|noun|Glomerular filtration begins urine formation.|تصفیه گلومرولی تشکیل ادرار را آغاز می‌کند.
+Human Physiology:reabsorption|بازجذب|noun|Tubular reabsorption returns useful substances to blood.|بازجذب توبولی مواد مفید را به خون بازمی‌گرداند.
+Human Physiology:secretion|ترشح|noun|Tubular secretion moves substances into the urine.|ترشح توبولی مواد را وارد ادرار می‌کند.
+Human Physiology:glomerular filtration rate|نرخ فیلتراسیون گلومرولی|noun|GFR estimates kidney filtration function.|GFR عملکرد تصفیه کلیه را تخمین می‌زند.
+Human Physiology:electrolyte|الکترولیت|noun|Electrolytes help regulate cellular function.|الکترولیت‌ها به تنظیم عملکرد سلولی کمک می‌کنند.
+Human Physiology:osmolarity|اسمولاریته|noun|Osmolarity measures solute concentration.|اسمولاریته غلظت مواد حل‌شده را اندازه می‌گیرد.
+Human Physiology:acid-base balance|تعادل اسید و باز|noun|The lungs and kidneys regulate acid-base balance.|ریه‌ها و کلیه‌ها تعادل اسید و باز را تنظیم می‌کنند.
+Human Physiology:pH|پی‌اچ|noun|Blood pH is tightly regulated.|پی‌اچ خون به‌شدت تنظیم می‌شود.
+Human Physiology:buffer|بافر|noun|Buffers resist changes in pH.|بافرها در برابر تغییرات پی‌اچ مقاومت می‌کنند.
+Human Physiology:insulin|انسولین|noun|Insulin lowers blood glucose levels.|انسولین سطح گلوکز خون را کاهش می‌دهد.
+Human Physiology:glucagon|گلوکاگون|noun|Glucagon increases blood glucose levels.|گلوکاگون سطح گلوکز خون را افزایش می‌دهد.
+Human Physiology:thyroxine|تیروکسین|noun|Thyroxine influences metabolic activity.|تیروکسین بر فعالیت متابولیکی تأثیر می‌گذارد.
+Human Physiology:cortisol|کورتیزول|noun|Cortisol participates in the stress response.|کورتیزول در پاسخ به استرس نقش دارد.
+Human Physiology:aldosterone|آلدوسترون|noun|Aldosterone regulates sodium and potassium balance.|آلدوسترون تعادل سدیم و پتاسیم را تنظیم می‌کند.
+Human Physiology:antidiuretic hormone|هورمون ضدادراری|noun|ADH increases water reabsorption in the kidneys.|هورمون ضدادراری بازجذب آب در کلیه‌ها را افزایش می‌دهد.
+Human Physiology:negative feedback|بازخورد منفی|noun|Negative feedback stabilizes physiological variables.|بازخورد منفی متغیرهای فیزیولوژیک را پایدار می‌کند.
+Human Physiology:positive feedback|بازخورد مثبت|noun|Positive feedback amplifies a physiological response.|بازخورد مثبت پاسخ فیزیولوژیک را تقویت می‌کند.
+Human Physiology:thermoregulation|تنظیم دمای بدن|noun|Thermoregulation maintains body temperature.|تنظیم دما، دمای بدن را حفظ می‌کند.
+Human Physiology:metabolic rate|نرخ متابولیسم|noun|Metabolic rate reflects energy expenditure.|نرخ متابولیسم میزان مصرف انرژی را نشان می‌دهد.
+Human Physiology:basal metabolic rate|نرخ متابولیسم پایه|noun|Basal metabolic rate measures energy use at rest.|نرخ متابولیسم پایه مصرف انرژی در حالت استراحت را اندازه می‌گیرد.
+Human Physiology:homeostatic set point|نقطه تنظیم هم‌ایستایی|noun|A set point helps regulate body temperature.|نقطه تنظیم به کنترل دمای بدن کمک می‌کند.
+
+Neuroscience & Snell:central nervous system|دستگاه عصبی مرکزی|noun|The central nervous system consists of the brain and spinal cord.|دستگاه عصبی مرکزی از مغز و نخاع تشکیل شده است.
+Neuroscience & Snell:peripheral nervous system|دستگاه عصبی محیطی|noun|The peripheral nervous system connects the CNS to the body.|دستگاه عصبی محیطی دستگاه عصبی مرکزی را به بدن متصل می‌کند.
+Neuroscience & Snell:cerebrum|مخ|noun|The cerebrum supports complex cognitive functions.|مخ از عملکردهای شناختی پیچیده پشتیبانی می‌کند.
+Neuroscience & Snell:cerebellum|مخچه|noun|The cerebellum contributes to coordination and balance.|مخچه در هماهنگی و تعادل نقش دارد.
+Neuroscience & Snell:brainstem|ساقه مغز|noun|The brainstem contains vital regulatory centers.|ساقه مغز حاوی مراکز تنظیمی حیاتی است.
+Neuroscience & Snell:medulla oblongata|بصل‌النخاع|noun|The medulla contains important autonomic centers.|بصل‌النخاع حاوی مراکز مهم خودمختار است.
+Neuroscience & Snell:pons|پل مغزی|noun|The pons connects several brain regions.|پل مغزی چندین ناحیه مغزی را به هم متصل می‌کند.
+Neuroscience & Snell:midbrain|مغز میانی|noun|The midbrain participates in sensory and motor functions.|مغز میانی در عملکردهای حسی و حرکتی نقش دارد.
+Neuroscience & Snell:thalamus|تالاموس|noun|The thalamus relays much sensory information.|تالاموس بسیاری از اطلاعات حسی را منتقل می‌کند.
+Neuroscience & Snell:hypothalamus|هیپوتالاموس|noun|The hypothalamus regulates homeostasis.|هیپوتالاموس هم‌ایستایی را تنظیم می‌کند.
+Neuroscience & Snell:hippocampus|هیپوکامپ|noun|The hippocampus is important for memory formation.|هیپوکامپ برای شکل‌گیری حافظه اهمیت دارد.
+Neuroscience & Snell:amygdala|آمیگدال|noun|The amygdala participates in emotional processing.|آمیگدال در پردازش هیجانی نقش دارد.
+Neuroscience & Snell:basal ganglia|عقده‌های قاعده‌ای|noun|The basal ganglia contribute to movement control.|عقده‌های قاعده‌ای در کنترل حرکت نقش دارند.
+Neuroscience & Snell:cerebral cortex|قشر مخ|noun|The cerebral cortex supports perception and cognition.|قشر مخ از ادراک و شناخت پشتیبانی می‌کند.
+Neuroscience & Snell:prefrontal cortex|قشر پیش‌پیشانی|noun|The prefrontal cortex supports executive functions.|قشر پیش‌پیشانی از عملکردهای اجرایی پشتیبانی می‌کند.
+Neuroscience & Snell:occipital lobe|لوب پس‌سری|noun|The occipital lobe processes visual information.|لوب پس‌سری اطلاعات بینایی را پردازش می‌کند.
+Neuroscience & Snell:temporal lobe|لوب گیجگاهی|noun|The temporal lobe participates in auditory processing and memory.|لوب گیجگاهی در پردازش شنوایی و حافظه نقش دارد.
+Neuroscience & Snell:parietal lobe|لوب آهیانه‌ای|noun|The parietal lobe processes somatosensory information.|لوب آهیانه‌ای اطلاعات حسی پیکری را پردازش می‌کند.
+Neuroscience & Snell:frontal lobe|لوب پیشانی|noun|The frontal lobe contributes to planning and movement.|لوب پیشانی در برنامه‌ریزی و حرکت نقش دارد.
+Neuroscience & Snell:gyrus|شکنج|noun|A gyrus is a ridge on the cerebral cortex.|شکنج برجستگی روی قشر مخ است.
+Neuroscience & Snell:sulcus|شیار|noun|A sulcus is a groove in the brain surface.|شیار فرورفتگی سطح مغز است.
+Neuroscience & Snell:corpus callosum|جسم پینه‌ای|noun|The corpus callosum connects the two cerebral hemispheres.|جسم پینه‌ای دو نیمکره مغز را به هم متصل می‌کند.
+Neuroscience & Snell:ventricle|بطن مغزی|noun|The ventricles contain cerebrospinal fluid.|بطن‌های مغزی حاوی مایع مغزی‌نخاعی هستند.
+Neuroscience & Snell:cerebrospinal fluid|مایع مغزی‌نخاعی|noun|Cerebrospinal fluid cushions the central nervous system.|مایع مغزی‌نخاعی از دستگاه عصبی مرکزی محافظت می‌کند.
+Neuroscience & Snell:meninges|مننژها|noun|The meninges surround the brain and spinal cord.|مننژها مغز و نخاع را احاطه می‌کنند.
+Neuroscience & Snell:dura mater|سخت‌شامه|noun|The dura mater is the outer meningeal layer.|سخت‌شامه لایه خارجی مننژ است.
+Neuroscience & Snell:arachnoid mater|عنکبوتیه|noun|The arachnoid mater lies beneath the dura mater.|عنکبوتیه زیر سخت‌شامه قرار دارد.
+Neuroscience & Snell:pia mater|نرم‌شامه|noun|The pia mater closely covers the brain.|نرم‌شامه به‌طور نزدیک سطح مغز را می‌پوشاند.
+Neuroscience & Snell:spinal cord|نخاع|noun|The spinal cord carries signals between brain and body.|نخاع پیام‌ها را میان مغز و بدن منتقل می‌کند.
+Neuroscience & Snell:gray matter|ماده خاکستری|noun|Gray matter contains neuronal cell bodies and synapses.|ماده خاکستری حاوی جسم سلولی نورون‌ها و سیناپس‌ها است.
+Neuroscience & Snell:white matter|ماده سفید|noun|White matter contains many myelinated axons.|ماده سفید حاوی آکسون‌های میلین‌دار فراوان است.
+Neuroscience & Snell:axon|آکسون|noun|An axon conducts impulses away from the cell body.|آکسون پیام‌ها را از جسم سلولی دور می‌کند.
+Neuroscience & Snell:dendrite|دندریت|noun|Dendrites receive signals from other neurons.|دندریت‌ها پیام‌ها را از نورون‌های دیگر دریافت می‌کنند.
+Neuroscience & Snell:synapse|سیناپس|noun|A synapse is a junction between neurons.|سیناپس محل ارتباط میان نورون‌ها است.
+Neuroscience & Snell:myelin sheath|غلاف میلین|noun|Myelin increases conduction speed in many axons.|میلین سرعت هدایت را در بسیاری از آکسون‌ها افزایش می‌دهد.
+Neuroscience & Snell:node of Ranvier|گره رانویه|noun|Nodes of Ranvier enable saltatory conduction.|گره‌های رانویه هدایت جهشی را ممکن می‌کنند.
+Neuroscience & Snell:action potential|پتانسیل عمل|noun|An action potential is a rapid electrical signal.|پتانسیل عمل یک پیام الکتریکی سریع است.
+Neuroscience & Snell:resting membrane potential|پتانسیل غشایی استراحت|noun|Neurons maintain a resting membrane potential.|نورون‌ها پتانسیل غشایی استراحت را حفظ می‌کنند.
+Neuroscience & Snell:depolarization|دپلاریزاسیون|noun|Depolarization makes the membrane potential less negative.|دپلاریزاسیون پتانسیل غشا را کمتر منفی می‌کند.
+Neuroscience & Snell:repolarization|رپلاریزاسیون|noun|Repolarization restores the membrane potential toward its resting level.|رپلاریزاسیون پتانسیل غشا را به سطح استراحت بازمی‌گرداند.
+Neuroscience & Snell:hyperpolarization|هایپرپلاریزاسیون|noun|Hyperpolarization makes the membrane potential more negative.|هایپرپلاریزاسیون پتانسیل غشا را منفی‌تر می‌کند.
+Neuroscience & Snell:neurotransmitter|انتقال‌دهنده عصبی|noun|Neurotransmitters transmit signals across many synapses.|انتقال‌دهنده‌های عصبی پیام‌ها را از بسیاری از سیناپس‌ها عبور می‌دهند.
+Neuroscience & Snell:acetylcholine|استیل‌کولین|noun|Acetylcholine acts at the neuromuscular junction.|استیل‌کولین در محل اتصال عصب و عضله عمل می‌کند.
+Neuroscience & Snell:dopamine|دوپامین|noun|Dopamine participates in movement and reward processing.|دوپامین در حرکت و پردازش پاداش نقش دارد.
+Neuroscience & Snell:serotonin|سروتونین|noun|Serotonin participates in mood and other functions.|سروتونین در خلق‌وخو و عملکردهای دیگر نقش دارد.
+Neuroscience & Snell:norepinephrine|نوراپی‌نفرین|noun|Norepinephrine contributes to arousal and attention.|نوراپی‌نفرین در برانگیختگی و توجه نقش دارد.
+Neuroscience & Snell:GABA|گابا|noun|GABA is a major inhibitory neurotransmitter in the brain.|گابا یکی از انتقال‌دهنده‌های عصبی مهاری اصلی مغز است.
+Neuroscience & Snell:glutamate|گلوتامات|noun|Glutamate is a major excitatory neurotransmitter.|گلوتامات انتقال‌دهنده عصبی تحریکی اصلی است.
+Neuroscience & Snell:neuroplasticity|انعطاف‌پذیری عصبی|noun|Neuroplasticity allows neural circuits to change with experience.|انعطاف‌پذیری عصبی به مدارهای عصبی اجازه می‌دهد با تجربه تغییر کنند.
+Neuroscience & Snell:long-term potentiation|تقویت طولانی‌مدت|noun|Long-term potentiation is associated with synaptic strengthening.|تقویت طولانی‌مدت با تقویت سیناپسی مرتبط است.
+Neuroscience & Snell:reflex arc|قوس رفلکسی|noun|A reflex arc produces a rapid automatic response.|قوس رفلکسی پاسخ خودکار سریعی ایجاد می‌کند.
+Neuroscience & Snell:afferent|آوران|adjective|Afferent fibers carry sensory information toward the CNS.|رشته‌های آوران اطلاعات حسی را به سمت دستگاه عصبی مرکزی می‌برند.
+Neuroscience & Snell:efferent|وابران|adjective|Efferent fibers carry commands away from the CNS.|رشته‌های وابران فرمان‌ها را از دستگاه عصبی مرکزی دور می‌کنند.
+Neuroscience & Snell:dermatome|درماتوم|noun|A dermatome is an area of skin supplied by a spinal nerve root.|درماتوم ناحیه‌ای از پوست است که توسط یک ریشه عصب نخاعی عصب‌دهی می‌شود.
+Neuroscience & Snell:myotome|میوتوم|noun|A myotome represents muscles supplied by a spinal nerve root.|میوتوم نشان‌دهنده عضلات مرتبط با یک ریشه عصب نخاعی است.
+Neuroscience & Snell:cranial nerve|عصب جمجمه‌ای|noun|There are twelve pairs of cranial nerves.|دوازده جفت عصب جمجمه‌ای وجود دارد.
+Neuroscience & Snell:spinal nerve|عصب نخاعی|noun|Spinal nerves contain sensory and motor fibers.|اعصاب نخاعی حاوی رشته‌های حسی و حرکتی هستند.
+Neuroscience & Snell:somatic nervous system|دستگاه عصبی پیکری|noun|The somatic nervous system controls voluntary skeletal muscle activity.|دستگاه عصبی پیکری فعالیت ارادی عضلات اسکلتی را کنترل می‌کند.
+Neuroscience & Snell:autonomic nervous system|دستگاه عصبی خودمختار|noun|The autonomic nervous system regulates involuntary functions.|دستگاه عصبی خودمختار عملکردهای غیرارادی را تنظیم می‌کند.
+Neuroscience & Snell:sympathetic nervous system|دستگاه عصبی سمپاتیک|noun|The sympathetic system supports fight-or-flight responses.|دستگاه سمپاتیک از پاسخ جنگ یا گریز پشتیبانی می‌کند.
+Neuroscience & Snell:parasympathetic nervous system|دستگاه عصبی پاراسمپاتیک|noun|The parasympathetic system supports rest-and-digest functions.|دستگاه پاراسمپاتیک از عملکردهای استراحت و گوارش پشتیبانی می‌کند.
+Neuroscience & Snell:neuroglia|نوروگلیا|noun|Neuroglia perform supportive functions in nervous tissue.|نوروگلیا عملکردهای حمایتی در بافت عصبی انجام می‌دهد.
+Neuroscience & Snell:oligodendrocyte|الیگودندروسیت|noun|Oligodendrocytes form myelin in the CNS.|الیگودندروسیت‌ها در دستگاه عصبی مرکزی میلین می‌سازند.
+Neuroscience & Snell:Schwann cell|سلول شوان|noun|Schwann cells form myelin in the peripheral nervous system.|سلول‌های شوان در دستگاه عصبی محیطی میلین می‌سازند.
+Neuroscience & Snell:astrocyte|آستروسیت|noun|Astrocytes support neurons and help regulate the neural environment.|آستروسیت‌ها از نورون‌ها حمایت کرده و محیط عصبی را تنظیم می‌کنند.
+Neuroscience & Snell:microglia|میکروگلیا|noun|Microglia participate in immune defense in the CNS.|میکروگلیا در دفاع ایمنی دستگاه عصبی مرکزی نقش دارد.
+Neuroscience & Snell:neurovascular unit|واحد عصب‌عروقی|noun|The neurovascular unit coordinates neural and vascular activity.|واحد عصب‌عروقی فعالیت عصبی و عروقی را هماهنگ می‌کند.
+
+Medical Terminology:diagnosis|تشخیص|noun|The diagnosis requires further testing.|تشخیص به آزمایش‌های بیشتری نیاز دارد.
+Medical Terminology:prognosis|پیش‌آگهی|noun|The prognosis depends on several factors.|پیش‌آگهی به چندین عامل بستگی دارد.
+Medical Terminology:etiology|سبب‌شناسی|noun|The etiology of the disease is unknown.|سبب‌شناسی بیماری ناشناخته است.
+Medical Terminology:pathology|آسیب‌شناسی|noun|Pathology studies disease processes.|آسیب‌شناسی فرایندهای بیماری را مطالعه می‌کند.
+Medical Terminology:clinical|بالینی|adjective|Clinical examination is essential.|معاینه بالینی ضروری است.
+Medical Terminology:symptom|علامت ذهنی بیماری|noun|Pain is a common symptom.|درد یک علامت شایع است.
+Medical Terminology:sign|نشانه عینی بیماری|noun|Fever is a clinical sign.|تب یک نشانه بالینی است.
+Medical Terminology:syndrome|سندرم|noun|The syndrome includes several characteristic findings.|این سندرم شامل چند یافته مشخص است.
+Medical Terminology:acute|حاد|adjective|The patient developed acute pain.|بیمار دچار درد حاد شد.
+Medical Terminology:chronic|مزمن|adjective|Chronic inflammation may damage tissues.|التهاب مزمن ممکن است به بافت‌ها آسیب بزند.
+Medical Terminology:inflammation|التهاب|noun|Inflammation is part of the immune response.|التهاب بخشی از پاسخ ایمنی است.
+Medical Terminology:infection|عفونت|noun|Bacteria can cause an infection.|باکتری‌ها می‌توانند باعث عفونت شوند.
+Medical Terminology:immunity|ایمنی|noun|Immunity protects the body from pathogens.|ایمنی از بدن در برابر عوامل بیماری‌زا محافظت می‌کند.
+Medical Terminology:pathogen|عامل بیماری‌زا|noun|A pathogen can cause disease.|عامل بیماری‌زا می‌تواند بیماری ایجاد کند.
+Medical Terminology:antibody|پادتن|noun|Antibodies recognize specific antigens.|پادتن‌ها آنتی‌ژن‌های مشخصی را شناسایی می‌کنند.
+Medical Terminology:antigen|آنتی‌ژن|noun|An antigen can trigger an immune response.|آنتی‌ژن می‌تواند پاسخ ایمنی ایجاد کند.
+Medical Terminology:biopsy|نمونه‌برداری|noun|A biopsy can help identify abnormal tissue.|نمونه‌برداری می‌تواند به شناسایی بافت غیرطبیعی کمک کند.
+Medical Terminology:lesion|ضایعه|noun|The scan revealed a small lesion.|اسکن یک ضایعه کوچک را نشان داد.
+Medical Terminology:edema|ادم|noun|Edema is an abnormal accumulation of fluid.|ادم تجمع غیرطبیعی مایع است.
+Medical Terminology:ischemia|ایسکمی|noun|Ischemia results from inadequate blood supply.|ایسکمی در نتیجه خون‌رسانی ناکافی ایجاد می‌شود.
+Medical Terminology:infarction|انفارکتوس|noun|An infarction involves tissue death due to ischemia.|انفارکتوس شامل مرگ بافتی ناشی از ایسکمی است.
+Medical Terminology:hemorrhage|خونریزی|noun|Severe hemorrhage requires urgent attention.|خونریزی شدید نیازمند رسیدگی فوری است.
+Medical Terminology:thrombosis|ترومبوز|noun|Thrombosis involves clot formation inside a vessel.|ترومبوز شامل تشکیل لخته درون رگ است.
+Medical Terminology:embolism|آمبولی|noun|An embolism occurs when material blocks a vessel.|آمبولی زمانی رخ می‌دهد که ماده‌ای رگی را مسدود کند.
+Medical Terminology:anemia|کم‌خونی|noun|Anemia can reduce oxygen delivery to tissues.|کم‌خونی می‌تواند انتقال اکسیژن به بافت‌ها را کاهش دهد.
+Medical Terminology:hypoxia|هیپوکسی|noun|Hypoxia means inadequate oxygen availability in tissues.|هیپوکسی به معنای ناکافی بودن اکسیژن در بافت‌ها است.
+Medical Terminology:cyanosis|سیانوز|noun|Cyanosis can indicate reduced blood oxygenation.|سیانوز می‌تواند نشان‌دهنده کاهش اکسیژن خون باشد.
+Medical Terminology:dyspnea|تنگی نفس|noun|Dyspnea is a sensation of difficult breathing.|تنگی نفس احساس دشواری در تنفس است.
+Medical Terminology:apnea|آپنه|noun|Apnea refers to temporary cessation of breathing.|آپنه به توقف موقت تنفس اشاره دارد.
+Medical Terminology:palpitation|تپش قلب|noun|The patient reported palpitations.|بیمار از تپش قلب شکایت داشت.
+Medical Terminology:arrhythmia|آریتمی|noun|An arrhythmia is an abnormal heart rhythm.|آریتمی ریتم غیرطبیعی قلب است.
+Medical Terminology:hypertension|پرفشاری خون|noun|Hypertension increases cardiovascular risk.|پرفشاری خون خطر بیماری‌های قلبی‌عروقی را افزایش می‌دهد.
+Medical Terminology:hypotension|افت فشار خون|noun|Hypotension can cause dizziness.|افت فشار خون می‌تواند باعث سرگیجه شود.
+Medical Terminology:hyperglycemia|افزایش قند خون|noun|Hyperglycemia means elevated blood glucose.|هایپرگلیسمی به معنای افزایش گلوکز خون است.
+Medical Terminology:hypoglycemia|کاهش قند خون|noun|Hypoglycemia can cause confusion.|هیپوگلیسمی می‌تواند باعث گیجی شود.
+Medical Terminology:renal|کلیوی|adjective|Renal function is assessed with laboratory tests.|عملکرد کلیه با آزمایش‌های آزمایشگاهی ارزیابی می‌شود.
+Medical Terminology:hepatic|کبدی|adjective|Hepatic metabolism affects many medications.|متابولیسم کبدی بر بسیاری از داروها تأثیر می‌گذارد.
+Medical Terminology:pulmonary|ریوی|adjective|Pulmonary function tests assess breathing.|آزمایش‌های عملکرد ریوی تنفس را ارزیابی می‌کنند.
+Medical Terminology:cardiovascular|قلبی‌عروقی|adjective|Exercise benefits cardiovascular health.|ورزش برای سلامت قلبی‌عروقی مفید است.
+Medical Terminology:neurological|عصبی|adjective|The patient underwent a neurological examination.|بیمار تحت معاینه عصبی قرار گرفت.
+Medical Terminology:congenital|مادرزادی|adjective|The condition is congenital.|این وضعیت مادرزادی است.
+Medical Terminology:acquired|اکتسابی|adjective|The disorder is acquired rather than inherited.|این اختلال اکتسابی است، نه ارثی.
+Medical Terminology:benign|خوش‌خیم|adjective|The tumor was classified as benign.|تومور خوش‌خیم تشخیص داده شد.
+Medical Terminology:malignant|بدخیم|adjective|Malignant tumors can invade surrounding tissues.|تومورهای بدخیم می‌توانند به بافت‌های اطراف تهاجم کنند.
+Medical Terminology:metastasis|متاستاز|noun|Metastasis refers to the spread of cancer.|متاستاز به گسترش سرطان اشاره دارد.
+Medical Terminology:remission|فروکش بیماری|noun|The disease entered remission.|بیماری وارد مرحله فروکش شد.
+Medical Terminology:relapse|عود بیماری|noun|The patient experienced a relapse.|بیمار دچار عود بیماری شد.
+Medical Terminology:adverse effect|اثر نامطلوب|noun|The medication may cause adverse effects.|این دارو ممکن است اثرات نامطلوبی ایجاد کند.
+Medical Terminology:contraindication|منع مصرف|noun|A contraindication makes a treatment unsuitable in certain circumstances.|منع مصرف، درمان را در شرایط خاص نامناسب می‌کند.
+Medical Terminology:dosage|مقدار مصرف دارو|noun|Follow the prescribed dosage.|مقدار مصرف تجویزشده را رعایت کن.
+Medical Terminology:therapeutic|درمانی|adjective|The drug has therapeutic effects.|این دارو اثرات درمانی دارد.
+Medical Terminology:intervention|مداخله|noun|Early intervention may improve outcomes.|مداخله زودهنگام ممکن است نتایج را بهبود دهد.
+
+Research & Advanced Science:hypothesis|فرضیه|noun|The experiment tests the hypothesis.|آزمایش فرضیه را بررسی می‌کند.
+Research & Advanced Science:variable|متغیر|noun|The researcher controlled each variable.|پژوهشگر هر متغیر را کنترل کرد.
+Research & Advanced Science:independent variable|متغیر مستقل|noun|The independent variable is manipulated by the researcher.|متغیر مستقل توسط پژوهشگر دستکاری می‌شود.
+Research & Advanced Science:dependent variable|متغیر وابسته|noun|The dependent variable is measured during the experiment.|متغیر وابسته در طول آزمایش اندازه‌گیری می‌شود.
+Research & Advanced Science:control group|گروه کنترل|noun|The control group provides a comparison.|گروه کنترل امکان مقایسه را فراهم می‌کند.
+Research & Advanced Science:sample size|حجم نمونه|noun|A larger sample size may improve statistical precision.|حجم نمونه بزرگ‌تر ممکن است دقت آماری را افزایش دهد.
+Research & Advanced Science:randomization|تصادفی‌سازی|noun|Randomization reduces selection bias.|تصادفی‌سازی سوگیری انتخاب را کاهش می‌دهد.
+Research & Advanced Science:correlation|همبستگی|noun|Correlation does not prove causation.|همبستگی، علیت را اثبات نمی‌کند.
+Research & Advanced Science:causation|علیت|noun|Causation requires stronger evidence than correlation.|علیت به شواهد قوی‌تری از همبستگی نیاز دارد.
+Research & Advanced Science:validity|اعتبار|noun|Validity concerns whether a study measures what it intends to measure.|اعتبار به این مربوط است که مطالعه آنچه را قصد دارد اندازه بگیرد، می‌سنجد یا نه.
+Research & Advanced Science:reliability|پایایی|noun|Reliability concerns measurement consistency.|پایایی به ثبات اندازه‌گیری مربوط است.
+Research & Advanced Science:replicability|تکرارپذیری|noun|Replicability strengthens scientific confidence.|تکرارپذیری اعتماد علمی را افزایش می‌دهد.
+Research & Advanced Science:peer review|داوری همتا|noun|Peer review evaluates scientific manuscripts.|داوری همتا دست‌نوشته‌های علمی را ارزیابی می‌کند.
+Research & Advanced Science:systematic review|مرور نظام‌مند|noun|A systematic review summarizes relevant research.|مرور نظام‌مند پژوهش‌های مرتبط را خلاصه می‌کند.
+Research & Advanced Science:meta-analysis|فراتحلیل|noun|Meta-analysis combines results from multiple studies.|فراتحلیل نتایج چندین مطالعه را ترکیب می‌کند.
+Research & Advanced Science:statistical significance|معناداری آماری|noun|Statistical significance does not always imply clinical importance.|معناداری آماری همیشه به معنای اهمیت بالینی نیست.
+Research & Advanced Science:confidence interval|فاصله اطمینان|noun|A confidence interval describes uncertainty around an estimate.|فاصله اطمینان عدم قطعیت پیرامون یک برآورد را توصیف می‌کند.
+Research & Advanced Science:standard deviation|انحراف معیار|noun|Standard deviation describes data dispersion.|انحراف معیار پراکندگی داده‌ها را توصیف می‌کند.
+Research & Advanced Science:outlier|داده پرت|noun|An outlier differs substantially from other observations.|داده پرت تفاوت زیادی با مشاهدات دیگر دارد.
+Research & Advanced Science:mechanism|سازوکار|noun|The mechanism remains unclear.|سازوکار هنوز نامشخص است.
+Research & Advanced Science:underlying|زیربنایی|adjective|We need to understand the underlying mechanism.|باید سازوکار زیربنایی را درک کنیم.
+Research & Advanced Science:implication|پیامد|noun|The findings have important clinical implications.|این یافته‌ها پیامدهای بالینی مهمی دارند.
+Research & Advanced Science:limitation|محدودیت|noun|Every study has limitations.|هر مطالعه‌ای محدودیت‌هایی دارد.
+Research & Advanced Science:robust|مستحکم|adjective|The results are robust across different analyses.|نتایج در تحلیل‌های مختلف مستحکم هستند.
+Research & Advanced Science:novel|نوآورانه|adjective|The researchers proposed a novel approach.|پژوهشگران رویکردی نوآورانه پیشنهاد کردند.
+Research & Advanced Science:preliminary|مقدماتی|adjective|These are preliminary findings.|این‌ها یافته‌های مقدماتی هستند.
+Research & Advanced Science:empirical|تجربی|adjective|The theory requires empirical evidence.|این نظریه به شواهد تجربی نیاز دارد.
+Research & Advanced Science:quantitative|کمی|adjective|The study uses quantitative methods.|این مطالعه از روش‌های کمی استفاده می‌کند.
+Research & Advanced Science:qualitative|کیفی|adjective|Qualitative research explores human experiences.|پژوهش کیفی تجربه‌های انسانی را بررسی می‌کند.
+Research & Advanced Science:inference|استنباط|noun|The inference must be supported by evidence.|استنباط باید توسط شواهد پشتیبانی شود.
+Research & Advanced Science:paradigm|الگوواره|noun|Scientific paradigms can change over time.|الگوواره‌های علمی ممکن است با گذشت زمان تغییر کنند.
+Research & Advanced Science:translational research|پژوهش انتقالی|noun|Translational research connects laboratory discoveries to clinical practice.|پژوهش انتقالی اکتشافات آزمایشگاهی را به کاربرد بالینی متصل می‌کند.
+Research & Advanced Science:biomarker|نشانگر زیستی|noun|A biomarker can indicate a biological process.|نشانگر زیستی می‌تواند یک فرایند زیستی را نشان دهد.
+Research & Advanced Science:phenomenon|پدیده|noun|The phenomenon requires further investigation.|این پدیده به بررسی بیشتری نیاز دارد.
+Research & Advanced Science:elucidate|روشن ساختن|verb|The experiment may elucidate the mechanism.|این آزمایش ممکن است سازوکار را روشن کند.
+Research & Advanced Science:exacerbate|تشدید کردن|verb|Stress can exacerbate certain symptoms.|استرس می‌تواند برخی علائم را تشدید کند.
+Research & Advanced Science:mitigate|کاهش دادن شدت|verb|Early treatment may mitigate the damage.|درمان زودهنگام ممکن است آسیب را کاهش دهد.
+Research & Advanced Science:modulate|تعدیل کردن|verb|Hormones modulate physiological activity.|هورمون‌ها فعالیت فیزیولوژیک را تعدیل می‌کنند.
+Research & Advanced Science:mediate|واسطه شدن|verb|This protein mediates cellular signaling.|این پروتئین واسطه پیام‌رسانی سلولی است.
+Research & Advanced Science:facilitate|تسهیل کردن|verb|The method facilitates data analysis.|این روش تحلیل داده‌ها را تسهیل می‌کند.
+Research & Advanced Science:inhibit|مهار کردن|verb|The drug inhibits enzyme activity.|این دارو فعالیت آنزیم را مهار می‌کند.
+Research & Advanced Science:trigger|برانگیختن|verb|The stimulus triggers a response.|محرک یک پاسخ را برمی‌انگیزد.
+Research & Advanced Science:regulate|تنظیم کردن|verb|The protein regulates gene expression.|این پروتئین بیان ژن را تنظیم می‌کند.
+Research & Advanced Science:disrupt|مختل کردن|verb|The mutation disrupts normal protein function.|جهش عملکرد طبیعی پروتئین را مختل می‌کند.
+Research & Advanced Science:impair|مختل کردن|verb|The disease may impair memory.|بیماری ممکن است حافظه را مختل کند.
+Research & Advanced Science:enhance|تقویت کردن|verb|Exercise can enhance cognitive performance.|ورزش می‌تواند عملکرد شناختی را تقویت کند.
+Research & Advanced Science:subsequent|متعاقب|adjective|Subsequent experiments confirmed the finding.|آزمایش‌های بعدی یافته را تأیید کردند.
+Research & Advanced Science:concurrent|هم‌زمان|adjective|The two processes occur concurrently.|این دو فرایند هم‌زمان رخ می‌دهند.
+Research & Advanced Science:prevalence|شیوع|noun|Prevalence measures how common a condition is.|شیوع میزان رایج بودن یک بیماری را اندازه می‌گیرد.
+Research & Advanced Science:incidence|بروز|noun|Incidence measures new cases over time.|بروز تعداد موارد جدید را در طول زمان اندازه می‌گیرد.
+Research & Advanced Science:morbidity|ابتلا و بیماری‌زایی|noun|Morbidity describes illness in a population.|مورتالیتی نیست؛ موربیدیتی وضعیت بیماری در جمعیت را توصیف می‌کند.
+Research & Advanced Science:mortality|مرگ‌ومیر|noun|Mortality refers to deaths in a population.|مرگ‌ومیر به مرگ‌ها در یک جمعیت اشاره دارد.
+
+Medical English & Clinical Communication:chief complaint|شکایت اصلی بیمار|noun|The chief complaint is chest pain.|شکایت اصلی بیمار درد قفسه سینه است.
+Medical English & Clinical Communication:history of present illness|شرح حال بیماری فعلی|noun|The history of present illness began three days ago.|شرح حال بیماری فعلی از سه روز پیش آغاز شده است.
+Medical English & Clinical Communication:past medical history|سابقه پزشکی گذشته|noun|Her past medical history includes asthma.|سابقه پزشکی او شامل آسم است.
+Medical English & Clinical Communication:family history|سابقه خانوادگی|noun|A family history of diabetes was reported.|سابقه خانوادگی دیابت گزارش شد.
+Medical English & Clinical Communication:medication history|سابقه دارویی|noun|Medication history should include over-the-counter drugs.|سابقه دارویی باید داروهای بدون نسخه را نیز شامل شود.
+Medical English & Clinical Communication:onset|شروع؛ آغاز|noun|What was the onset of the pain?|درد از چه زمانی شروع شد؟
+Medical English & Clinical Communication:duration|مدت زمان|noun|What is the duration of each episode?|مدت هر حمله چقدر است؟
+Medical English & Clinical Communication:frequency|دفعات؛ بسامد|noun|The frequency of the episodes has increased.|دفعات بروز حملات افزایش یافته است.
+Medical English & Clinical Communication:severity|شدت|noun|Rate the severity of your pain from zero to ten.|شدت درد خود را از صفر تا ده مشخص کنید.
+Medical English & Clinical Communication:radiation|انتشار درد|noun|Does the pain radiate to your arm?|آیا درد به بازوی شما انتشار پیدا می‌کند؟
+Medical English & Clinical Communication:aggravating factor|عامل تشدیدکننده|noun|Movement is an aggravating factor.|حرکت عامل تشدیدکننده است.
+Medical English & Clinical Communication:relieving factor|عامل تسکین‌دهنده|noun|Rest is a relieving factor.|استراحت عامل تسکین‌دهنده است.
+Medical English & Clinical Communication:associated symptom|علامت همراه|noun|Ask about any associated symptoms.|درباره علائم همراه سؤال کنید.
+Medical English & Clinical Communication:review of systems|مرور دستگاه‌های بدن|noun|The review of systems was unremarkable.|مرور دستگاه‌های بدن نکته غیرطبیعی قابل‌توجهی نداشت.
+Medical English & Clinical Communication:physical examination|معاینه فیزیکی|noun|A complete physical examination was performed.|معاینه فیزیکی کامل انجام شد.
+Medical English & Clinical Communication:inspection|مشاهده؛ نگاه کردن|noun|Inspection revealed swelling around the joint.|مشاهده، تورم اطراف مفصل را نشان داد.
+Medical English & Clinical Communication:palpation|لمس؛ معاینه با دست|noun|Palpation caused mild tenderness.|لمس باعث حساسیت خفیف شد.
+Medical English & Clinical Communication:percussion|دق|noun|Percussion is part of the abdominal examination.|دق بخشی از معاینه شکم است.
+Medical English & Clinical Communication:auscultation|سمع؛ گوش دادن با گوشی|noun|Auscultation revealed normal breath sounds.|سمع، صداهای تنفسی طبیعی را نشان داد.
+Medical English & Clinical Communication:tenderness|حساسیت به لمس|noun|There is tenderness in the right lower quadrant.|در ربع تحتانی راست شکم حساسیت به لمس وجود دارد.
+Medical English & Clinical Communication:follow-up|پیگیری؛ ویزیت بعدی|noun|The patient was scheduled for follow-up in two weeks.|برای بیمار دو هفته دیگر ویزیت پیگیری تعیین شد.
+Medical English & Clinical Communication:refer|ارجاع دادن|verb|The patient was referred to a cardiologist.|بیمار به متخصص قلب ارجاع داده شد.
+Medical English & Clinical Communication:admit|بستری کردن|verb|The patient was admitted to the hospital.|بیمار در بیمارستان بستری شد.
+Medical English & Clinical Communication:discharge|ترخیص کردن|verb|The patient was discharged in stable condition.|بیمار در وضعیت پایدار ترخیص شد.
+Medical English & Clinical Communication:informed consent|رضایت آگاهانه|noun|Obtain informed consent before the procedure.|پیش از اقدام، رضایت آگاهانه دریافت کنید.
+Medical English & Clinical Communication:confidentiality|محرمانگی|noun|Patient confidentiality must be respected.|محرمانگی اطلاعات بیمار باید رعایت شود.
+Medical English & Clinical Communication:differential diagnosis|تشخیص افتراقی|noun|The differential diagnosis includes several conditions.|تشخیص افتراقی شامل چند بیماری است.
+Medical English & Clinical Communication:rule out|رد کردن احتمال یک تشخیص|verb phrase|We need to rule out myocardial infarction.|باید احتمال انفارکتوس میوکارد را رد کنیم.
+Medical English & Clinical Communication:workup|مجموعه بررسی‌های تشخیصی|noun|The patient needs a further diagnostic workup.|بیمار به بررسی‌های تشخیصی بیشتری نیاز دارد.
+Symptoms & Signs:chills|لرز|noun|She experienced chills during the night.|او شب دچار لرز شد.
+Symptoms & Signs:fatigue|خستگی|noun|Persistent fatigue can have many causes.|خستگی مداوم می‌تواند علل زیادی داشته باشد.
+Symptoms & Signs:malaise|کسالت؛ ناخوشی عمومی|noun|The patient reports general malaise.|بیمار احساس ناخوشی عمومی دارد.
+Symptoms & Signs:weakness|ضعف|noun|He noticed weakness in his left arm.|او متوجه ضعف در بازوی چپ خود شد.
+Symptoms & Signs:dizziness|سرگیجه|noun|Dizziness may occur when standing up quickly.|هنگام بلند شدن سریع ممکن است سرگیجه رخ دهد.
+Symptoms & Signs:vertigo|سرگیجه دورانی|noun|Vertigo is the sensation that you or your surroundings are spinning.|ورتایگو احساس چرخیدن خود یا محیط اطراف است.
+Symptoms & Signs:syncope|سنکوپ؛ غش|noun|Syncope is a transient loss of consciousness.|سنکوپ از دست رفتن گذرای هوشیاری است.
+Symptoms & Signs:presyncope|حالت نزدیک به غش|noun|The patient felt presyncope while standing.|بیمار هنگام ایستادن احساس نزدیک به غش داشت.
+Symptoms & Signs:nausea|تهوع|noun|The medication may cause nausea.|این دارو ممکن است باعث تهوع شود.
+Symptoms & Signs:vomiting|استفراغ|noun|Vomiting can lead to dehydration.|استفراغ می‌تواند به کم‌آبی بدن منجر شود.
+Symptoms & Signs:diarrhea|اسهال|noun|Acute diarrhea is often self-limited.|اسهال حاد اغلب خودمحدودشونده است.
+Symptoms & Signs:constipation|یبوست|noun|Constipation can cause abdominal discomfort.|یبوست می‌تواند باعث ناراحتی شکمی شود.
+Symptoms & Signs:bloating|نفخ|noun|The patient complains of abdominal bloating.|بیمار از نفخ شکم شکایت دارد.
+Symptoms & Signs:heartburn|سوزش سر دل|noun|Heartburn often worsens after a large meal.|سوزش سر دل اغلب پس از غذای حجیم بدتر می‌شود.
+Symptoms & Signs:dysphagia|دیسفاژی؛ دشواری بلع|noun|Dysphagia makes swallowing difficult.|دیسفاژی بلع را دشوار می‌کند.
+Symptoms & Signs:odynophagia|درد هنگام بلع|noun|Odynophagia refers to painful swallowing.|اودینوفاژی به بلع دردناک اشاره دارد.
+Symptoms & Signs:anorexia|بی‌اشتهایی|noun|Anorexia can accompany many illnesses.|بی‌اشتهایی می‌تواند همراه بسیاری از بیماری‌ها باشد.
+Symptoms & Signs:pruritus|خارش|noun|Pruritus can occur with skin disorders.|خارش می‌تواند در بیماری‌های پوستی رخ دهد.
+Symptoms & Signs:urticaria|کهیر|noun|Urticaria causes raised itchy wheals.|کهیر باعث برجستگی‌های خارش‌دار پوست می‌شود.
+Symptoms & Signs:petechiae|پتشی؛ نقاط خونریزی ریز|noun|Petechiae are small red or purple spots.|پتشی‌ها نقاط کوچک قرمز یا بنفش هستند.
+Symptoms & Signs:paresthesia|پارستزی؛ گزگز و مورمور|noun|The patient describes paresthesia in both feet.|بیمار احساس گزگز در هر دو پا را توصیف می‌کند.
+Symptoms & Signs:numbness|بی‌حسی|noun|Numbness developed in the fingers.|در انگشتان بی‌حسی ایجاد شد.
+Symptoms & Signs:tingling|سوزن‌سوزن شدن|noun|Tingling may indicate nerve irritation.|سوزن‌سوزن شدن ممکن است نشان‌دهنده تحریک عصب باشد.
+Symptoms & Signs:tremor|لرزش|noun|A resting tremor can occur in Parkinson disease.|لرزش در حالت استراحت می‌تواند در بیماری پارکینسون رخ دهد.
+Symptoms & Signs:hemoptysis|هموپتیزی؛ خلط خونی|noun|Hemoptysis should be evaluated promptly.|هموپتیزی باید به‌سرعت بررسی شود.
+Symptoms & Signs:hematemesis|هماتمز؛ استفراغ خونی|noun|Hematemesis may indicate upper gastrointestinal bleeding.|هماتمز ممکن است نشان‌دهنده خونریزی دستگاه گوارش فوقانی باشد.
+Symptoms & Signs:melena|ملنا؛ مدفوع سیاه قیری|noun|Melena can be associated with gastrointestinal bleeding.|ملنا می‌تواند با خونریزی گوارشی همراه باشد.
+Symptoms & Signs:hematuria|هماچوری؛ خون در ادرار|noun|Hematuria may be visible or microscopic.|هماچوری ممکن است واضح یا میکروسکوپی باشد.
+Symptoms & Signs:dysuria|دیسوری؛ درد یا سوزش ادرار|noun|Dysuria is a common urinary symptom.|دیسوری علامت شایع ادراری است.
+Symptoms & Signs:polyuria|پرادراری|noun|Polyuria means excessive urine production.|پلی‌اوری به معنای تولید بیش از حد ادرار است.
+Symptoms & Signs:oliguria|کم‌ادراری|noun|Oliguria refers to reduced urine output.|الیگوری به کاهش حجم ادرار اشاره دارد.
+Symptoms & Signs:orthopnea|ارتوپنه؛ تنگی نفس درازکش|noun|Orthopnea improves when the patient sits upright.|ارتوپنه با نشستن بیمار به حالت قائم بهتر می‌شود.
+Symptoms & Signs:crackles|کراکل؛ صدای رال|noun|Crackles may be heard during lung auscultation.|کراکل‌ها ممکن است هنگام سمع ریه شنیده شوند.
+Symptoms & Signs:wheeze|ویز؛ خس‌خس سینه|noun|Wheezing is a high-pitched sound during breathing.|ویز صدایی زیر هنگام تنفس است.
+Symptoms & Signs:stridor|استریدور|noun|Stridor may indicate upper airway obstruction.|استریدور ممکن است نشان‌دهنده انسداد راه هوایی فوقانی باشد.
+Symptoms & Signs:stiffness|خشکی؛ سفتی|noun|Morning stiffness is common in some joint disorders.|خشکی صبحگاهی در برخی اختلالات مفصلی شایع است.
+Symptoms & Signs:limping|لنگیدن|noun|The child is limping because of ankle pain.|کودک به دلیل درد مچ پا می‌لنگد.
+Anatomy & Histology:anterior|قدامی؛ جلویی|adjective|The sternum is anterior to the heart.|جناغ در جلوی قلب قرار دارد.
+Anatomy & Histology:posterior|خلفی؛ پشتی|adjective|The vertebral column is posterior to the heart.|ستون مهره‌ها در پشت قلب قرار دارد.
+Anatomy & Histology:superior|فوقانی؛ بالاتر|adjective|The head is superior to the thorax.|سر بالاتر از قفسه سینه قرار دارد.
+Anatomy & Histology:inferior|تحتانی؛ پایین‌تر|adjective|The stomach is inferior to the diaphragm.|معده پایین‌تر از دیافراگم قرار دارد.
+Anatomy & Histology:medial|داخلی؛ نزدیک خط وسط|adjective|The nose is medial to the eyes.|بینی نسبت به چشم‌ها در سمت داخلی قرار دارد.
+Anatomy & Histology:lateral|جانبی؛ دور از خط وسط|adjective|The lungs are lateral to the heart.|ریه‌ها در طرفین قلب قرار دارند.
+Anatomy & Histology:proximal|نزدیک‌تر به مبدأ اندام|adjective|The elbow is proximal to the wrist.|آرنج نسبت به مچ دست به تنه نزدیک‌تر است.
+Anatomy & Histology:distal|دورتر از مبدأ اندام|adjective|The fingers are distal to the elbow.|انگشتان نسبت به آرنج دورتر از تنه قرار دارند.
+Anatomy & Histology:superficial|سطحی|adjective|The skin is superficial to the muscles.|پوست سطحی‌تر از عضلات است.
+Anatomy & Histology:deep|عمقی|adjective|The bones are deep to the muscles.|استخوان‌ها عمقی‌تر از عضلات قرار دارند.
+Anatomy & Histology:bilateral|دوطرفه|adjective|The patient has bilateral ankle edema.|بیمار ادم دوطرفه مچ پا دارد.
+Anatomy & Histology:unilateral|یک‌طرفه|adjective|Unilateral weakness can be a neurological warning sign.|ضعف یک‌طرفه می‌تواند علامت هشدار عصبی باشد.
+Anatomy & Histology:ipsilateral|هم‌طرف|adjective|The lesion causes ipsilateral facial weakness.|ضایعه باعث ضعف صورت در همان سمت می‌شود.
+Anatomy & Histology:contralateral|مقابل‌طرف|adjective|Each cerebral hemisphere controls many contralateral movements.|هر نیمکره مغز بسیاری از حرکات سمت مقابل را کنترل می‌کند.
+Anatomy & Histology:sagittal plane|صفحه ساژیتال|noun|The sagittal plane divides the body into right and left portions.|صفحه ساژیتال بدن را به بخش‌های راست و چپ تقسیم می‌کند.
+Anatomy & Histology:coronal plane|صفحه کرونال؛ فرونتال|noun|The coronal plane separates anterior and posterior portions.|صفحه کرونال بخش‌های قدامی و خلفی را جدا می‌کند.
+Anatomy & Histology:transverse plane|صفحه عرضی؛ افقی|noun|The transverse plane divides the body into superior and inferior portions.|صفحه عرضی بدن را به بخش‌های فوقانی و تحتانی تقسیم می‌کند.
+Anatomy & Histology:flexion|خم شدن؛ فلکشن|noun|Flexion decreases the angle at a joint.|فلکشن زاویه مفصل را کاهش می‌دهد.
+Anatomy & Histology:extension|باز شدن؛ اکستنشن|noun|Extension increases the angle at a joint.|اکستنشن زاویه مفصل را افزایش می‌دهد.
+Anatomy & Histology:abduction|دور کردن از خط وسط|noun|Shoulder abduction moves the arm away from the body.|ابداکشن شانه بازو را از بدن دور می‌کند.
+Anatomy & Histology:adduction|نزدیک کردن به خط وسط|noun|Adduction brings the arm toward the trunk.|اداکشن بازو را به تنه نزدیک می‌کند.
+Anatomy & Histology:pronation|پرونیشن؛ چرخش کف دست به پایین|noun|Pronation rotates the forearm so the palm faces posteriorly.|پرونیشن ساعد را می‌چرخاند تا کف دست به عقب قرار گیرد.
+Anatomy & Histology:supination|سوپینیشن؛ چرخش کف دست به بالا|noun|Supination rotates the palm anteriorly.|سوپینیشن کف دست را به جلو می‌چرخاند.
+Anatomy & Histology:foramen|سوراخ؛ فورامن|noun|The spinal nerve exits through an intervertebral foramen.|عصب نخاعی از سوراخ بین‌مهره‌ای خارج می‌شود.
+Anatomy & Histology:fossa|حفره؛ گودی|noun|The olecranon occupies the olecranon fossa during extension.|زائده اولکرانون هنگام اکستنشن در حفره اولکرانون قرار می‌گیرد.
+Anatomy & Histology:condyle|کندیل؛ لقمه|noun|The femoral condyles articulate with the tibia.|کندیل‌های فمور با تیبیا مفصل می‌شوند.
+Anatomy & Histology:epicondyle|اپی‌کندیل|noun|The medial epicondyle is a landmark at the elbow.|اپی‌کندیل داخلی یک نشانه آناتومیک در آرنج است.
+Anatomy & Histology:bursa|بورسا؛ کیسه زلالی|noun|A bursa reduces friction around a joint.|بورسا اصطکاک اطراف مفصل را کاهش می‌دهد.
+Anatomy & Histology:meniscus|منیسک|noun|The meniscus helps distribute load in the knee.|منیسک به توزیع فشار در زانو کمک می‌کند.
+Anatomy & Histology:periosteum|پریوست؛ ضریع|noun|The periosteum covers the outer surface of bone.|پریوست سطح خارجی استخوان را می‌پوشاند.
+Anatomy & Histology:parenchyma|پارانشیم؛ بافت عملکردی|noun|The parenchyma performs the main function of an organ.|پارانشیم عملکرد اصلی یک اندام را انجام می‌دهد.
+
+
+Cardiovascular Medicine:atherosclerosis|آترواسکلروز؛ تصلب شرایین|noun|Atherosclerosis involves plaque buildup in arterial walls.|آترواسکلروز شامل تجمع پلاک در دیواره شریان‌ها است.
+Cardiovascular Medicine:angina|آنژین؛ درد ایسکمیک قلب|noun|Angina is often described as pressure in the chest.|آنژین اغلب به‌صورت احساس فشار در قفسه سینه توصیف می‌شود.
+Cardiovascular Medicine:myocardial infarction|انفارکتوس میوکارد؛ سکته قلبی|noun|Myocardial infarction occurs when blood flow to heart muscle is interrupted.|انفارکتوس میوکارد زمانی رخ می‌دهد که جریان خون عضله قلب مختل شود.
+Cardiovascular Medicine:heart failure|نارسایی قلبی|noun|Heart failure can cause breathlessness and fluid retention.|نارسایی قلبی می‌تواند باعث تنگی نفس و احتباس مایع شود.
+Cardiovascular Medicine:cardiomyopathy|کاردیومیوپاتی؛ بیماری عضله قلب|noun|Cardiomyopathy affects the structure or function of heart muscle.|کاردیومیوپاتی ساختار یا عملکرد عضله قلب را تحت تأثیر قرار می‌دهد.
+Cardiovascular Medicine:endocarditis|اندوکاردیت؛ التهاب اندوکارد|noun|Endocarditis is inflammation or infection of the endocardial surface.|اندوکاردیت التهاب یا عفونت سطح اندوکارد است.
+Cardiovascular Medicine:pericarditis|پریکاردیت؛ التهاب پریکارد|noun|Pericarditis may cause sharp chest pain.|پریکاردیت ممکن است باعث درد تیز قفسه سینه شود.
+Cardiovascular Medicine:atrial fibrillation|فیبریلاسیون دهلیزی|noun|Atrial fibrillation is an irregular atrial rhythm.|فیبریلاسیون دهلیزی ریتم نامنظم دهلیزها است.
+Cardiovascular Medicine:ventricular tachycardia|تاکی‌کاردی بطنی|noun|Ventricular tachycardia is a potentially serious ventricular arrhythmia.|تاکی‌کاردی بطنی آریتمی بطنی بالقوه خطرناکی است.
+Cardiovascular Medicine:bradycardia|برادی‌کاردی؛ کندی ضربان قلب|noun|Bradycardia refers to a slower-than-expected heart rate.|برادی‌کاردی به ضربان قلب کندتر از حد انتظار گفته می‌شود.
+Cardiovascular Medicine:tachycardia|تاکی‌کاردی؛ تندی ضربان قلب|noun|Tachycardia refers to a faster-than-expected heart rate.|تاکی‌کاردی به ضربان قلب سریع‌تر از حد انتظار گفته می‌شود.
+Cardiovascular Medicine:deep vein thrombosis|ترومبوز ورید عمقی|noun|Deep vein thrombosis commonly affects the deep veins of the leg.|ترومبوز ورید عمقی اغلب وریدهای عمقی پا را درگیر می‌کند.
+Cardiovascular Medicine:pulmonary embolism|آمبولی ریه|noun|Pulmonary embolism occurs when an embolus blocks a pulmonary artery.|آمبولی ریه زمانی رخ می‌دهد که آمبولی یک شریان ریوی را مسدود کند.
+Cardiovascular Medicine:peripheral arterial disease|بیماری شریان محیطی|noun|Peripheral arterial disease can cause exertional leg pain.|بیماری شریان محیطی می‌تواند باعث درد پا هنگام فعالیت شود.
+Cardiovascular Medicine:aortic aneurysm|آنوریسم آئورت|noun|An aortic aneurysm is an abnormal dilation of the aorta.|آنوریسم آئورت اتساع غیرطبیعی آئورت است.
+Cardiovascular Medicine:cardiac arrest|ایست قلبی|noun|Cardiac arrest is the sudden cessation of effective cardiac activity.|ایست قلبی توقف ناگهانی فعالیت مؤثر قلب است.
+Cardiovascular Medicine:electrocardiogram|الکتروکاردیوگرام؛ نوار قلب|noun|An electrocardiogram records the electrical activity of the heart.|الکتروکاردیوگرام فعالیت الکتریکی قلب را ثبت می‌کند.
+Cardiovascular Medicine:echocardiography|اکوکاردیوگرافی؛ اکو قلب|noun|Echocardiography uses ultrasound to assess cardiac structure and function.|اکوکاردیوگرافی از فراصوت برای ارزیابی ساختار و عملکرد قلب استفاده می‌کند.
+Cardiovascular Medicine:troponin|تروپونین|noun|Cardiac troponin is used in the evaluation of myocardial injury.|تروپونین قلبی در ارزیابی آسیب میوکارد استفاده می‌شود.
+Cardiovascular Medicine:cardiac murmur|سوفل قلبی|noun|A cardiac murmur is an abnormal sound heard during auscultation.|سوفل قلبی صدای غیرطبیعی شنیده‌شده هنگام سمع است.
+Respiratory Medicine:pneumonia|پنومونی؛ ذات‌الریه|noun|Pneumonia is an infection of the lung parenchyma.|پنومونی عفونت پارانشیم ریه است.
+Respiratory Medicine:bronchitis|برونشیت|noun|Bronchitis involves inflammation of the bronchi.|برونشیت شامل التهاب برونش‌ها است.
+Respiratory Medicine:asthma|آسم|noun|Asthma is characterized by variable respiratory symptoms and airflow limitation.|آسم با علائم تنفسی متغیر و محدودیت جریان هوا مشخص می‌شود.
+Respiratory Medicine:chronic obstructive pulmonary disease|بیماری انسدادی مزمن ریه|noun|COPD causes persistent airflow limitation.|بیماری انسدادی مزمن ریه باعث محدودیت پایدار جریان هوا می‌شود.
+Respiratory Medicine:atelectasis|آتلکتازی؛ فروریختگی ریه|noun|Atelectasis refers to incomplete expansion or collapse of lung tissue.|آتلکتازی به اتساع ناکامل یا فروریختن بافت ریه اشاره دارد.
+Respiratory Medicine:pleural effusion|افیوژن پلور؛ تجمع مایع جنب|noun|Pleural effusion is fluid accumulation in the pleural space.|افیوژن پلور تجمع مایع در فضای جنب است.
+Respiratory Medicine:pneumothorax|پنوموتوراکس؛ هوا در فضای جنب|noun|Pneumothorax is air in the pleural space.|پنوموتوراکس وجود هوا در فضای جنب است.
+Respiratory Medicine:bronchiectasis|برونشکتازی|noun|Bronchiectasis involves permanent dilation of bronchi.|برونشکتازی شامل گشادشدگی دائمی برونش‌ها است.
+Respiratory Medicine:interstitial lung disease|بیماری بینابینی ریه|noun|Interstitial lung disease affects the lung interstitium.|بیماری بینابینی ریه بافت بینابینی ریه را درگیر می‌کند.
+Respiratory Medicine:spirometry|اسپیرومتری|noun|Spirometry measures airflow and lung volumes during breathing maneuvers.|اسپیرومتری جریان هوا و حجم‌های ریوی را اندازه‌گیری می‌کند.
+Respiratory Medicine:crackles|کراکل؛ صدای رال|noun|Crackles may be heard during lung auscultation.|کراکل‌ها ممکن است هنگام سمع ریه شنیده شوند.
+Respiratory Medicine:wheeze|ویز؛ خس‌خس سینه|noun|Wheezing is a high-pitched sound during breathing.|ویز صدایی زیر هنگام تنفس است.
+Respiratory Medicine:stridor|استریدور|noun|Stridor may indicate upper airway obstruction.|استریدور ممکن است نشان‌دهنده انسداد راه هوایی فوقانی باشد.
+Gastroenterology & Hepatology:gastroesophageal reflux disease|بیماری رفلاکس معده به مری|noun|Gastroesophageal reflux disease can cause heartburn.|بیماری رفلاکس معده به مری می‌تواند باعث سوزش سر دل شود.
+Gastroenterology & Hepatology:peptic ulcer|زخم پپتیک|noun|A peptic ulcer can develop in the stomach or duodenum.|زخم پپتیک می‌تواند در معده یا دوازدهه ایجاد شود.
+Gastroenterology & Hepatology:appendicitis|آپاندیسیت|noun|Appendicitis commonly causes right lower abdominal pain.|آپاندیسیت معمولاً باعث درد قسمت تحتانی راست شکم می‌شود.
+Gastroenterology & Hepatology:cholelithiasis|سنگ کیسه صفرا|noun|Cholelithiasis refers to gallstones.|کوله‌لیتیازیس به وجود سنگ در کیسه صفرا اشاره دارد.
+Gastroenterology & Hepatology:cholecystitis|کوله‌سیستیت؛ التهاب کیسه صفرا|noun|Cholecystitis is inflammation of the gallbladder.|کوله‌سیستیت التهاب کیسه صفرا است.
+Gastroenterology & Hepatology:pancreatitis|پانکراتیت؛ التهاب پانکراس|noun|Pancreatitis causes inflammation of the pancreas.|پانکراتیت باعث التهاب پانکراس می‌شود.
+Gastroenterology & Hepatology:hepatitis|هپاتیت؛ التهاب کبد|noun|Hepatitis is inflammation of the liver.|هپاتیت التهاب کبد است.
+Gastroenterology & Hepatology:cirrhosis|سیروز کبدی|noun|Cirrhosis is advanced hepatic fibrosis with architectural distortion.|سیروز فیبروز پیشرفته کبد همراه با تغییر معماری آن است.
+Gastroenterology & Hepatology:portal hypertension|پرفشاری خون پورت|noun|Portal hypertension is increased pressure in the portal venous system.|پرفشاری پورت افزایش فشار در دستگاه ورید پورت است.
+Gastroenterology & Hepatology:ascites|آسیت؛ تجمع مایع شکمی|noun|Ascites is fluid accumulation in the peritoneal cavity.|آسیت تجمع مایع در حفره صفاقی است.
+Gastroenterology & Hepatology:inflammatory bowel disease|بیماری التهابی روده|noun|Inflammatory bowel disease includes Crohn disease and ulcerative colitis.|بیماری التهابی روده شامل کرون و کولیت اولسراتیو است.
+Gastroenterology & Hepatology:Crohn disease|بیماری کرون|noun|Crohn disease can affect any part of the gastrointestinal tract.|بیماری کرون می‌تواند هر بخشی از دستگاه گوارش را درگیر کند.
+Gastroenterology & Hepatology:ulcerative colitis|کولیت اولسراتیو؛ کولیت زخمی|noun|Ulcerative colitis affects the colon and rectum.|کولیت اولسراتیو کولون و رکتوم را درگیر می‌کند.
+Gastroenterology & Hepatology:jaundice|یرقان؛ زردی|noun|Jaundice causes yellow discoloration of the skin and sclera.|یرقان باعث زرد شدن پوست و صلبیه می‌شود.
+Renal & Urinary Medicine:acute kidney injury|آسیب حاد کلیه|noun|Acute kidney injury is an abrupt decline in kidney function.|آسیب حاد کلیه افت ناگهانی عملکرد کلیه است.
+Renal & Urinary Medicine:chronic kidney disease|بیماری مزمن کلیه|noun|Chronic kidney disease persists for at least three months.|بیماری مزمن کلیه دست‌کم سه ماه پایدار می‌ماند.
+Renal & Urinary Medicine:nephrotic syndrome|سندرم نفروتیک|noun|Nephrotic syndrome includes heavy proteinuria and hypoalbuminemia.|سندرم نفروتیک شامل پروتئینوری شدید و هیپوآلبومینمی است.
+Renal & Urinary Medicine:nephritic syndrome|سندرم نفریتیک|noun|Nephritic syndrome commonly presents with hematuria and hypertension.|سندرم نفریتیک اغلب با هماچوری و پرفشاری خون بروز می‌کند.
+Renal & Urinary Medicine:glomerulonephritis|گلومرولونفریت|noun|Glomerulonephritis is inflammation of the glomeruli.|گلومرولونفریت التهاب گلومرول‌ها است.
+Renal & Urinary Medicine:pyelonephritis|پیلونفریت؛ عفونت کلیه|noun|Pyelonephritis involves infection of the kidney and renal pelvis.|پیلونفریت عفونت کلیه و لگنچه کلیه است.
+Renal & Urinary Medicine:cystitis|سیستیت؛ التهاب مثانه|noun|Cystitis is inflammation of the urinary bladder.|سیستیت التهاب مثانه است.
+Renal & Urinary Medicine:nephrolithiasis|سنگ کلیه|noun|Nephrolithiasis refers to stones in the kidney.|نفرولیتیازیس به وجود سنگ در کلیه اشاره دارد.
+Renal & Urinary Medicine:proteinuria|پروتئینوری؛ پروتئین در ادرار|noun|Proteinuria is the presence of excess protein in urine.|پروتئینوری وجود مقدار غیرطبیعی پروتئین در ادرار است.
+Renal & Urinary Medicine:urinary retention|احتباس ادرار|noun|Urinary retention is difficulty emptying the bladder.|احتباس ادرار دشواری در تخلیه مثانه است.
+Endocrinology & Metabolism:diabetes mellitus|دیابت شیرین|noun|Diabetes mellitus is characterized by chronic hyperglycemia.|دیابت شیرین با افزایش مزمن قند خون مشخص می‌شود.
+Endocrinology & Metabolism:type 1 diabetes|دیابت نوع یک|noun|Type 1 diabetes usually results from autoimmune beta-cell destruction.|دیابت نوع یک معمولاً ناشی از تخریب خودایمنی سلول‌های بتا است.
+Endocrinology & Metabolism:type 2 diabetes|دیابت نوع دو|noun|Type 2 diabetes is commonly associated with insulin resistance.|دیابت نوع دو معمولاً با مقاومت به انسولین همراه است.
+Endocrinology & Metabolism:diabetic ketoacidosis|کتواسیدوز دیابتی|noun|Diabetic ketoacidosis is an acute metabolic complication of diabetes.|کتواسیدوز دیابتی عارضه متابولیک حاد دیابت است.
+Endocrinology & Metabolism:hyperthyroidism|پرکاری تیروئید|noun|Hyperthyroidism is excessive thyroid hormone production.|پرکاری تیروئید تولید بیش از حد هورمون تیروئید است.
+Endocrinology & Metabolism:hypothyroidism|کم‌کاری تیروئید|noun|Hypothyroidism is insufficient thyroid hormone production.|کم‌کاری تیروئید تولید ناکافی هورمون تیروئید است.
+Endocrinology & Metabolism:goiter|گواتر؛ بزرگی تیروئید|noun|A goiter is an enlargement of the thyroid gland.|گواتر بزرگ شدن غده تیروئید است.
+Endocrinology & Metabolism:Cushing syndrome|سندرم کوشینگ|noun|Cushing syndrome results from prolonged exposure to excess glucocorticoids.|سندرم کوشینگ در اثر مواجهه طولانی با گلوکوکورتیکوئید بیش از حد ایجاد می‌شود.
+Endocrinology & Metabolism:Addison disease|بیماری آدیسون|noun|Addison disease is a form of primary adrenal insufficiency.|بیماری آدیسون نوعی نارسایی اولیه غده فوق‌کلیه است.
+Endocrinology & Metabolism:hypercalcemia|افزایش کلسیم خون|noun|Hypercalcemia means an elevated serum calcium level.|هایپرکلسمی به معنای افزایش کلسیم سرم است.
+Endocrinology & Metabolism:hypocalcemia|کاهش کلسیم خون|noun|Hypocalcemia can cause neuromuscular irritability.|هیپوکلسمی می‌تواند باعث تحریک‌پذیری عصبی‌عضلانی شود.
+Endocrinology & Metabolism:hyponatremia|کاهش سدیم خون|noun|Hyponatremia is a low serum sodium concentration.|هیپوناترمی کاهش غلظت سدیم سرم است.
+Endocrinology & Metabolism:hypernatremia|افزایش سدیم خون|noun|Hypernatremia is an elevated serum sodium concentration.|هایپرناترمی افزایش غلظت سدیم سرم است.
+Endocrinology & Metabolism:hypokalemia|کاهش پتاسیم خون|noun|Hypokalemia can affect muscle and cardiac function.|هیپوکالمی می‌تواند عملکرد عضلات و قلب را تحت تأثیر قرار دهد.
+Endocrinology & Metabolism:hyperkalemia|افزایش پتاسیم خون|noun|Severe hyperkalemia can cause dangerous cardiac arrhythmias.|هایپرکالمی شدید می‌تواند آریتمی‌های خطرناک قلبی ایجاد کند.
+Neurology & Neuroscience:ischemic stroke|سکته مغزی ایسکمیک|noun|An ischemic stroke is caused by blockage of a cerebral artery.|سکته مغزی ایسکمیک در اثر انسداد یک شریان مغزی ایجاد می‌شود.
+Neurology & Neuroscience:hemorrhagic stroke|سکته مغزی خونریزی‌دهنده|noun|A hemorrhagic stroke results from bleeding in or around the brain.|سکته مغزی خونریزی‌دهنده در اثر خونریزی درون یا اطراف مغز ایجاد می‌شود.
+Neurology & Neuroscience:transient ischemic attack|حمله ایسکمیک گذرا|noun|A transient ischemic attack causes temporary focal neurological dysfunction.|حمله ایسکمیک گذرا باعث اختلال عصبی کانونی موقت می‌شود.
+Neurology & Neuroscience:aphasia|آفازی؛ اختلال زبان|noun|Aphasia affects the ability to produce or understand language.|آفازی توانایی تولید یا درک زبان را مختل می‌کند.
+Neurology & Neuroscience:dysarthria|دیس‌آرتری؛ اختلال تلفظ|noun|Dysarthria results from impaired motor control of speech.|دیس‌آرتری در اثر اختلال کنترل حرکتی گفتار ایجاد می‌شود.
+Neurology & Neuroscience:ataxia|آتاکسی؛ ناهماهنگی حرکتی|noun|Ataxia causes impaired coordination of voluntary movements.|آتاکسی باعث اختلال هماهنگی حرکات ارادی می‌شود.
+Neurology & Neuroscience:meningitis|مننژیت|noun|Meningitis is inflammation of the meninges.|مننژیت التهاب مننژها است.
+Neurology & Neuroscience:encephalitis|انسفالیت؛ التهاب مغز|noun|Encephalitis is inflammation of the brain parenchyma.|انسفالیت التهاب پارانشیم مغز است.
+Neurology & Neuroscience:multiple sclerosis|مولتیپل اسکلروزیس؛ ام‌اس|noun|Multiple sclerosis is an immune-mediated disease of the central nervous system.|مولتیپل اسکلروزیس بیماری با واسطه ایمنی دستگاه عصبی مرکزی است.
+Neurology & Neuroscience:Parkinson disease|بیماری پارکینسون|noun|Parkinson disease is associated with degeneration of dopaminergic neurons.|بیماری پارکینسون با تخریب نورون‌های دوپامینرژیک همراه است.
+Neurology & Neuroscience:Alzheimer disease|بیماری آلزایمر|noun|Alzheimer disease is a common cause of progressive dementia.|بیماری آلزایمر یکی از علل شایع زوال عقل پیشرونده است.
+Neurology & Neuroscience:epilepsy|صرع|noun|Epilepsy is a disorder characterized by a predisposition to seizures.|صرع اختلالی است که با استعداد پایدار برای تشنج مشخص می‌شود.
+Neurology & Neuroscience:neuropathy|نوروپاتی؛ آسیب عصب|noun|Peripheral neuropathy can cause numbness and tingling.|نوروپاتی محیطی می‌تواند باعث بی‌حسی و گزگز شود.
+Neurology & Neuroscience:radiculopathy|رادیکولوپاتی؛ اختلال ریشه عصب|noun|Radiculopathy may cause pain radiating along a limb.|رادیکولوپاتی ممکن است باعث درد انتشاری در امتداد اندام شود.
+Neurology & Neuroscience:myasthenia gravis|میاستنی گراویس|noun|Myasthenia gravis causes fluctuating skeletal muscle weakness.|میاستنی گراویس باعث ضعف نوسانی عضلات اسکلتی می‌شود.
+Neurology & Neuroscience:subarachnoid hemorrhage|خونریزی زیرعنکبوتیه|noun|Subarachnoid hemorrhage classically presents with a sudden severe headache.|خونریزی زیرعنکبوتیه به‌طور کلاسیک با سردرد شدید و ناگهانی بروز می‌کند.
+Hematology & Oncology:complete blood count|شمارش کامل سلول‌های خون|noun|A complete blood count measures several blood cell parameters.|شمارش کامل سلول‌های خون چندین شاخص سلول‌های خونی را اندازه‌گیری می‌کند.
+Hematology & Oncology:peripheral blood smear|اسمیر خون محیطی|noun|A peripheral blood smear allows examination of blood cell morphology.|اسمیر خون محیطی امکان بررسی شکل سلول‌های خونی را فراهم می‌کند.
+Hematology & Oncology:reticulocyte|رتیکولوسیت؛ گلبول قرمز نابالغ|noun|Reticulocytes are immature red blood cells.|رتیکولوسیت‌ها گلبول‌های قرمز نابالغ هستند.
+Hematology & Oncology:neutrophil|نوتروفیل|noun|Neutrophils are important in defense against bacterial infections.|نوتروفیل‌ها در دفاع در برابر عفونت‌های باکتریایی مهم هستند.
+Hematology & Oncology:lymphocyte|لنفوسیت|noun|Lymphocytes include B cells, T cells, and natural killer cells.|لنفوسیت‌ها شامل سلول‌های B، سلول‌های T و سلول‌های کشنده طبیعی هستند.
+Hematology & Oncology:eosinophil|ائوزینوفیل|noun|Eosinophils are involved in allergic responses and parasite defense.|ائوزینوفیل‌ها در پاسخ‌های آلرژیک و دفاع در برابر انگل‌ها نقش دارند.
+Hematology & Oncology:monocyte|مونوسیت|noun|Monocytes can differentiate into macrophages in tissues.|مونوسیت‌ها می‌توانند در بافت‌ها به ماکروفاژ تبدیل شوند.
+Hematology & Oncology:neutropenia|نوتروپنی؛ کاهش نوتروفیل|noun|Neutropenia increases the risk of certain infections.|نوتروپنی خطر برخی عفونت‌ها را افزایش می‌دهد.
+Hematology & Oncology:leukocytosis|لکوسیتوز؛ افزایش گلبول سفید|noun|Leukocytosis is an elevated white blood cell count.|لکوسیتوز افزایش تعداد گلبول‌های سفید است.
+Hematology & Oncology:thrombocytopenia|ترومبوسیتوپنی؛ کاهش پلاکت|noun|Thrombocytopenia can increase bleeding risk.|ترومبوسیتوپنی می‌تواند خطر خونریزی را افزایش دهد.
+Hematology & Oncology:hemolysis|همولیز؛ تخریب گلبول قرمز|noun|Hemolysis is the destruction of red blood cells.|همولیز تخریب گلبول‌های قرمز است.
+Hematology & Oncology:iron deficiency anemia|کم‌خونی فقر آهن|noun|Iron deficiency anemia is commonly associated with microcytosis.|کم‌خونی فقر آهن معمولاً با میکروسیتوز همراه است.
+Hematology & Oncology:megaloblastic anemia|کم‌خونی مگالوبلاستیک|noun|Megaloblastic anemia is often related to vitamin B12 or folate deficiency.|کم‌خونی مگالوبلاستیک اغلب با کمبود ویتامین B12 یا فولات مرتبط است.
+Hematology & Oncology:sickle cell disease|بیماری سلول داسی‌شکل|noun|Sickle cell disease can cause vaso-occlusive crises.|بیماری سلول داسی‌شکل می‌تواند باعث بحران‌های انسداد عروقی شود.
+Hematology & Oncology:thalassemia|تالاسمی|noun|Thalassemia is an inherited disorder of globin synthesis.|تالاسمی اختلالی ارثی در ساخت گلوبین است.
+Hematology & Oncology:hemophilia|هموفیلی|noun|Hemophilia is an inherited bleeding disorder.|هموفیلی یک اختلال خونریزی‌دهنده ارثی است.
+Hematology & Oncology:lymphoma|لنفوم|noun|Lymphoma is a malignancy of lymphocytes.|لنفوم بدخیمی لنفوسیت‌ها است.
+Hematology & Oncology:leukemia|لوسمی؛ سرطان خون|noun|Leukemia is a malignancy of blood-forming tissues.|لوسمی بدخیمی بافت‌های خون‌ساز است.
+Hematology & Oncology:carcinoma|کارسینوم؛ سرطان اپی‌تلیال|noun|Carcinoma arises from epithelial cells.|کارسینوم از سلول‌های اپی‌تلیال منشأ می‌گیرد.
+Hematology & Oncology:sarcoma|سارکوم؛ سرطان مزانشیمی|noun|Sarcoma arises from mesenchymal tissues.|سارکوم از بافت‌های مزانشیمی منشأ می‌گیرد.
+Infectious Diseases & Microbiology:gram-positive|گرم‌مثبت|adjective|Gram-positive bacteria retain the crystal violet stain.|باکتری‌های گرم‌مثبت رنگ کریستال ویوله را حفظ می‌کنند.
+Infectious Diseases & Microbiology:gram-negative|گرم‌منفی|adjective|Gram-negative bacteria have an outer membrane.|باکتری‌های گرم‌منفی دارای غشای خارجی هستند.
+Infectious Diseases & Microbiology:anaerobic|بی‌هوازی|adjective|Anaerobic organisms can grow without oxygen.|جانداران بی‌هوازی می‌توانند بدون اکسیژن رشد کنند.
+Infectious Diseases & Microbiology:aerobic|هوازی|adjective|Aerobic metabolism uses oxygen.|متابولیسم هوازی از اکسیژن استفاده می‌کند.
+Infectious Diseases & Microbiology:colonization|کلونیزاسیون؛ استقرار میکروب|noun|Colonization does not always mean active infection.|کلونیزاسیون همیشه به معنای عفونت فعال نیست.
+Infectious Diseases & Microbiology:contamination|آلودگی|noun|Contamination can affect a laboratory sample.|آلودگی می‌تواند بر نمونه آزمایشگاهی تأثیر بگذارد.
+Infectious Diseases & Microbiology:virulence|حدت بیماری‌زایی|noun|Virulence describes the degree of pathogenicity.|ویرولانس درجه بیماری‌زایی را توصیف می‌کند.
+Infectious Diseases & Microbiology:incubation period|دوره کمون|noun|The incubation period is the time between exposure and symptom onset.|دوره کمون فاصله زمانی میان مواجهه و شروع علائم است.
+Infectious Diseases & Microbiology:transmission|انتقال|noun|Transmission can occur through respiratory droplets.|انتقال می‌تواند از طریق قطرات تنفسی رخ دهد.
+Infectious Diseases & Microbiology:reservoir|مخزن عفونت|noun|A reservoir is the natural habitat of an infectious agent.|مخزن، زیستگاه طبیعی عامل عفونی است.
+Infectious Diseases & Microbiology:vector|ناقل|noun|A vector transmits an infectious agent between hosts.|ناقل عامل عفونی را میان میزبان‌ها منتقل می‌کند.
+Infectious Diseases & Microbiology:antimicrobial resistance|مقاومت ضدمیکروبی|noun|Antimicrobial resistance makes infections harder to treat.|مقاومت ضدمیکروبی درمان عفونت‌ها را دشوارتر می‌کند.
+Infectious Diseases & Microbiology:culture|کشت میکروبی|noun|A culture can identify organisms causing infection.|کشت می‌تواند میکروب‌های عامل عفونت را شناسایی کند.
+Infectious Diseases & Microbiology:polymerase chain reaction|واکنش زنجیره‌ای پلیمراز|noun|Polymerase chain reaction amplifies specific DNA sequences.|واکنش زنجیره‌ای پلیمراز توالی‌های مشخص DNA را تکثیر می‌کند.
+Infectious Diseases & Microbiology:sepsis|سپسیس؛ گندخونی|noun|Sepsis is life-threatening organ dysfunction caused by a dysregulated response to infection.|سپسیس اختلال عملکرد تهدیدکننده حیات اندام‌ها در اثر پاسخ نابسامان به عفونت است.
+Infectious Diseases & Microbiology:bacteremia|باکتریمی؛ باکتری در خون|noun|Bacteremia is the presence of bacteria in the bloodstream.|باکتریمی به وجود باکتری در جریان خون گفته می‌شود.
+Immunology:innate immunity|ایمنی ذاتی|noun|Innate immunity provides rapid, nonspecific defense.|ایمنی ذاتی دفاع سریع و غیراختصاصی فراهم می‌کند.
+Immunology:adaptive immunity|ایمنی اکتسابی|noun|Adaptive immunity develops antigen-specific responses.|ایمنی اکتسابی پاسخ‌های اختصاصی علیه آنتی‌ژن ایجاد می‌کند.
+Immunology:humoral immunity|ایمنی هومورال|noun|Humoral immunity is mediated mainly by antibodies.|ایمنی هومورال عمدتاً به‌وسیله پادتن‌ها انجام می‌شود.
+Immunology:cell-mediated immunity|ایمنی سلولی|noun|Cell-mediated immunity involves T lymphocytes and other cells.|ایمنی سلولی شامل لنفوسیت‌های T و سلول‌های دیگر است.
+Immunology:complement system|سیستم کمپلمان|noun|The complement system enhances immune defense.|سیستم کمپلمان دفاع ایمنی را تقویت می‌کند.
+Immunology:phagocytosis|فاگوسیتوز؛ بیگانه‌خواری|noun|Phagocytosis allows cells to engulf particles and microbes.|فاگوسیتوز به سلول‌ها اجازه می‌دهد ذرات و میکروب‌ها را ببلعند.
+Immunology:cytokine|سیتوکین|noun|Cytokines coordinate communication between immune cells.|سیتوکین‌ها ارتباط میان سلول‌های ایمنی را هماهنگ می‌کنند.
+Immunology:interleukin|اینترلوکین|noun|Interleukins are cytokines involved in immune regulation.|اینترلوکین‌ها سیتوکین‌هایی هستند که در تنظیم ایمنی نقش دارند.
+Immunology:interferon|اینترفرون|noun|Interferons help coordinate antiviral responses.|اینترفرون‌ها به هماهنگی پاسخ‌های ضدویروسی کمک می‌کنند.
+Immunology:antigen presentation|ارائه آنتی‌ژن|noun|Antigen presentation is essential for T-cell activation.|ارائه آنتی‌ژن برای فعال‌سازی سلول T ضروری است.
+Immunology:immunological memory|حافظه ایمنی|noun|Immunological memory enables a faster response upon re-exposure.|حافظه ایمنی در مواجهه مجدد پاسخ سریع‌تری ایجاد می‌کند.
+Immunology:autoimmunity|خودایمنی|noun|Autoimmunity occurs when the immune system targets self-antigens.|خودایمنی زمانی رخ می‌دهد که سیستم ایمنی آنتی‌ژن‌های خودی را هدف قرار دهد.
+Immunology:hypersensitivity|حساسیت مفرط|noun|Hypersensitivity is an exaggerated or inappropriate immune response.|حساسیت مفرط پاسخ ایمنی بیش‌ازحد یا نامتناسب است.
+Immunology:anaphylaxis|آنافیلاکسی|noun|Anaphylaxis is a severe, potentially life-threatening systemic allergic reaction.|آنافیلاکسی واکنش آلرژیک سیستمیک شدید و بالقوه تهدیدکننده حیات است.
+Immunology:immunodeficiency|نقص ایمنی|noun|Immunodeficiency increases susceptibility to infections.|نقص ایمنی استعداد ابتلا به عفونت‌ها را افزایش می‌دهد.
+Pharmacology:pharmacokinetics|فارماکوکینتیک؛ سرنوشت دارو در بدن|noun|Pharmacokinetics describes what the body does to a drug.|فارماکوکینتیک توصیف می‌کند بدن با دارو چه می‌کند.
+Pharmacology:pharmacodynamics|فارماکودینامیک؛ اثر دارو بر بدن|noun|Pharmacodynamics describes what a drug does to the body.|فارماکودینامیک توصیف می‌کند دارو چه اثری بر بدن دارد.
+Pharmacology:absorption|جذب دارو|noun|Absorption is the movement of a drug into the bloodstream.|جذب حرکت دارو به درون جریان خون است.
+Pharmacology:distribution|توزیع دارو|noun|Distribution describes drug movement between blood and tissues.|توزیع حرکت دارو میان خون و بافت‌ها را توصیف می‌کند.
+Pharmacology:metabolism|متابولیسم دارو|noun|Drug metabolism often occurs in the liver.|متابولیسم دارو اغلب در کبد رخ می‌دهد.
+Pharmacology:excretion|دفع دارو|noun|Excretion removes drugs and metabolites from the body.|دفع، داروها و متابولیت‌ها را از بدن خارج می‌کند.
+Pharmacology:bioavailability|فراهمی زیستی|noun|Bioavailability is the fraction of a dose reaching systemic circulation unchanged.|فراهمی زیستی بخشی از دوز است که بدون تغییر به گردش خون سیستمیک می‌رسد.
+Pharmacology:half-life|نیمه‌عمر|noun|Half-life is the time required for a drug concentration to decrease by half.|نیمه‌عمر زمان لازم برای نصف شدن غلظت دارو است.
+Pharmacology:therapeutic index|شاخص درمانی|noun|The therapeutic index compares toxic and effective dose ranges.|شاخص درمانی محدوده دوز سمی را با محدوده دوز مؤثر مقایسه می‌کند.
+Pharmacology:loading dose|دوز بارگیری|noun|A loading dose rapidly achieves a target drug concentration.|دوز بارگیری غلظت هدف دارو را سریع‌تر ایجاد می‌کند.
+Pharmacology:maintenance dose|دوز نگهدارنده|noun|A maintenance dose helps maintain a desired drug concentration.|دوز نگهدارنده به حفظ غلظت مطلوب دارو کمک می‌کند.
+Pharmacology:agonist|آگونیست؛ فعال‌کننده گیرنده|noun|An agonist activates a receptor to produce a response.|آگونیست گیرنده را فعال می‌کند تا پاسخی ایجاد شود.
+Pharmacology:antagonist|آنتاگونیست؛ مهارکننده گیرنده|noun|An antagonist blocks or reduces receptor activation.|آنتاگونیست فعال‌شدن گیرنده را مسدود یا کاهش می‌دهد.
+Pharmacology:potency|قدرت دارویی|noun|Potency relates to the dose needed to produce an effect.|قدرت دارویی به دوز لازم برای ایجاد اثر مربوط است.
+Pharmacology:efficacy|کارایی؛ اثربخشی ذاتی|noun|Efficacy describes the maximum effect a drug can produce.|کارایی حداکثر اثری را توصیف می‌کند که دارو می‌تواند ایجاد کند.
+Pharmacology:tolerance|تحمل دارویی|noun|Tolerance may develop when repeated exposure reduces drug response.|با مواجهه مکرر ممکن است تحمل دارویی ایجاد شود و پاسخ به دارو کاهش یابد.
+Pharmacology:withdrawal|علائم ترک|noun|Withdrawal symptoms may follow abrupt discontinuation of some drugs.|پس از قطع ناگهانی برخی داروها ممکن است علائم ترک بروز کند.
+Pharmacology:drug interaction|تداخل دارویی|noun|A drug interaction can alter the effect of either medication.|تداخل دارویی می‌تواند اثر هر یک از داروها را تغییر دهد.
+Pharmacology:prodrug|پیش‌دارو|noun|A prodrug is converted into an active drug in the body.|پیش‌دارو در بدن به داروی فعال تبدیل می‌شود.
+Pharmacology:therapeutic window|پنجره درمانی|noun|The therapeutic window is the range between effective and toxic concentrations.|پنجره درمانی محدوده میان غلظت مؤثر و سمی است.
+Pharmacology:intravenous|وریدی؛ داخل‌وریدی|adjective|The medication was administered intravenously.|دارو به‌صورت داخل‌وریدی تجویز شد.
+Pharmacology:intramuscular|عضلانی؛ داخل‌عضلانی|adjective|The vaccine was given by intramuscular injection.|واکسن با تزریق داخل‌عضلانی تجویز شد.
+Pharmacology:subcutaneous|زیرجلدی|adjective|Insulin is commonly administered subcutaneously.|انسولین معمولاً به‌صورت زیرجلدی تجویز می‌شود.
+Pharmacology:topical|موضعی|adjective|The cream is for topical use only.|این کرم فقط برای مصرف موضعی است.
+Pharmacology:prescription|نسخه پزشکی|noun|The pharmacist checked the prescription.|داروساز نسخه پزشکی را بررسی کرد.
+Pharmacology:over-the-counter|بدون نسخه|adjective|Some pain relievers are available over the counter.|برخی مسکن‌ها بدون نسخه در دسترس هستند.
+Pharmacology:side effect|عارضه جانبی|noun|Drowsiness is a possible side effect of this medication.|خواب‌آلودگی یکی از عوارض جانبی احتمالی این دارو است.
+Pharmacology:toxicity|سمیت|noun|Drug toxicity can occur when exposure is excessive.|سمیت دارویی ممکن است در اثر مواجهه بیش از حد رخ دهد.
+Pharmacology:anticoagulant|ضدانعقاد|noun|Anticoagulants reduce blood clot formation.|ضدانعقادها تشکیل لخته خون را کاهش می‌دهند.
+Pharmacology:analgesic|مسکن|noun|An analgesic is used to relieve pain.|مسکن برای کاهش درد استفاده می‌شود.
+Pharmacology:antipyretic|تب‌بر|noun|An antipyretic reduces fever.|داروی تب‌بر تب را کاهش می‌دهد.
+Pharmacology:diuretic|مدر؛ ادرارآور|noun|A diuretic increases urine production.|داروی مدر تولید ادرار را افزایش می‌دهد.
+Pharmacology:bronchodilator|گشادکننده برونش|noun|A bronchodilator relaxes airway smooth muscle.|گشادکننده برونش عضلات صاف راه هوایی را شل می‌کند.
+Pharmacology:corticosteroid|کورتیکواستروئید|noun|Corticosteroids have anti-inflammatory and immunosuppressive effects.|کورتیکواستروئیدها اثرات ضدالتهابی و سرکوب‌کننده ایمنی دارند.
+Clinical Laboratory & Diagnostics:reference range|محدوده مرجع|noun|A reference range helps interpret laboratory results.|محدوده مرجع به تفسیر نتایج آزمایشگاهی کمک می‌کند.
+Clinical Laboratory & Diagnostics:specimen|نمونه آزمایشگاهی|noun|The specimen was sent to the laboratory.|نمونه به آزمایشگاه فرستاده شد.
+Clinical Laboratory & Diagnostics:serum|سرم|noun|Serum is the fluid remaining after blood has clotted.|سرم مایعی است که پس از لخته شدن خون باقی می‌ماند.
+Clinical Laboratory & Diagnostics:plasma|پلاسما|noun|Plasma is the liquid component of anticoagulated blood.|پلاسما بخش مایع خون ضدانعقادشده است.
+Clinical Laboratory & Diagnostics:hemoglobin A1c|هموگلوبین A1c؛ HbA1c|noun|Hemoglobin A1c reflects average blood glucose over roughly two to three months.|هموگلوبین A1c میانگین قند خون حدود دو تا سه ماه گذشته را نشان می‌دهد.
+Clinical Laboratory & Diagnostics:creatinine|کراتینین|noun|Serum creatinine is used to assess kidney function.|کراتینین سرم برای ارزیابی عملکرد کلیه استفاده می‌شود.
+Clinical Laboratory & Diagnostics:C-reactive protein|پروتئین واکنشی C؛ CRP|noun|C-reactive protein can rise during inflammation.|CRP ممکن است هنگام التهاب افزایش یابد.
+Clinical Laboratory & Diagnostics:urinalysis|آنالیز ادرار|noun|Urinalysis evaluates physical, chemical, and microscopic properties of urine.|آنالیز ادرار ویژگی‌های فیزیکی، شیمیایی و میکروسکوپی ادرار را ارزیابی می‌کند.
+Clinical Laboratory & Diagnostics:arterial blood gas|گاز خون شریانی؛ ABG|noun|Arterial blood gas analysis evaluates oxygenation, ventilation, and acid-base status.|آنالیز گاز خون شریانی اکسیژن‌رسانی، تهویه و وضعیت اسید و باز را ارزیابی می‌کند.
+Clinical Laboratory & Diagnostics:lumbar puncture|پونکسیون کمری؛ نمونه‌گیری مایع نخاعی|noun|Lumbar puncture is used to obtain cerebrospinal fluid.|پونکسیون کمری برای گرفتن مایع مغزی‌نخاعی انجام می‌شود.
+Clinical Laboratory & Diagnostics:computed tomography|توموگرافی کامپیوتری؛ CT|noun|Computed tomography uses X-rays to create cross-sectional images.|CT از پرتو ایکس برای ایجاد تصاویر مقطعی استفاده می‌کند.
+Clinical Laboratory & Diagnostics:magnetic resonance imaging|تصویربرداری تشدید مغناطیسی؛ MRI|noun|MRI uses magnetic fields and radiofrequency pulses to create images.|MRI با استفاده از میدان مغناطیسی و امواج رادیویی تصویر ایجاد می‌کند.
+Clinical Laboratory & Diagnostics:ultrasound|سونوگرافی؛ فراصوت|noun|Ultrasound uses high-frequency sound waves.|سونوگرافی از امواج صوتی با فرکانس بالا استفاده می‌کند.
+Clinical Laboratory & Diagnostics:electroencephalogram|الکتروانسفالوگرام؛ نوار مغز|noun|An electroencephalogram records electrical activity of the brain.|الکتروانسفالوگرام فعالیت الکتریکی مغز را ثبت می‌کند.
+Clinical Laboratory & Diagnostics:endoscopy|آندوسکوپی|noun|Endoscopy allows direct visualization of the gastrointestinal tract.|آندوسکوپی امکان مشاهده مستقیم دستگاه گوارش را فراهم می‌کند.
+Surgery & Procedures:incision|برش جراحی|noun|The surgeon made a small incision in the skin.|جراح برش کوچکی در پوست ایجاد کرد.
+Surgery & Procedures:excision|برداشت جراحی|noun|Excision involves removing tissue.|اکسیزیون شامل برداشتن بافت است.
+Surgery & Procedures:resection|رزکسیون؛ برداشت بخشی از اندام|noun|The procedure involved resection of the affected segment.|این عمل شامل برداشت بخش درگیر بود.
+Surgery & Procedures:anastomosis|آناستوموز؛ اتصال دو ساختار|noun|Anastomosis connects two tubular structures.|آناستوموز دو ساختار لوله‌ای را به هم متصل می‌کند.
+Surgery & Procedures:suture|بخیه|noun|The wound was closed with sutures.|زخم با بخیه بسته شد.
+Surgery & Procedures:debridement|دبریدمان؛ برداشت بافت مرده|noun|Debridement removes dead or contaminated tissue.|دبریدمان بافت مرده یا آلوده را برمی‌دارد.
+Surgery & Procedures:laparoscopy|لاپاروسکوپی|noun|Laparoscopy uses a camera inserted through small abdominal incisions.|لاپاروسکوپی از دوربینی استفاده می‌کند که از برش‌های کوچک شکمی وارد می‌شود.
+Surgery & Procedures:tracheostomy|تراکئوستومی|noun|Tracheostomy creates an opening into the trachea.|تراکئوستومی منفذی در نای ایجاد می‌کند.
+Surgery & Procedures:intubation|لوله‌گذاری داخل نای|noun|Endotracheal intubation secures the airway.|لوله‌گذاری داخل نای راه هوایی را ایمن می‌کند.
+Surgery & Procedures:catheterization|کاتتریزاسیون؛ سوندگذاری|noun|Catheterization involves inserting a catheter into a body cavity or vessel.|کاتتریزاسیون شامل وارد کردن کاتتر به حفره یا رگ بدن است.
+Surgery & Procedures:general anesthesia|بیهوشی عمومی|noun|General anesthesia produces a reversible loss of consciousness.|بیهوشی عمومی باعث از دست رفتن برگشت‌پذیر هوشیاری می‌شود.
+Surgery & Procedures:local anesthesia|بی‌حسی موضعی|noun|Local anesthesia blocks sensation in a limited area.|بی‌حسی موضعی حس را در ناحیه محدودی مسدود می‌کند.
+Surgery & Procedures:preoperative|پیش از عمل؛ پیش‌جراحی|adjective|Preoperative assessment identifies potential risks.|ارزیابی پیش از عمل خطرات احتمالی را شناسایی می‌کند.
+Surgery & Procedures:postoperative|پس از عمل؛ پسا‌جراحی|adjective|The patient was monitored in the postoperative recovery unit.|بیمار در بخش ریکاوری پس از عمل پایش شد.
+Emergency Medicine & Critical Care:triage|تریاژ؛ اولویت‌بندی بیماران|noun|Triage prioritizes patients according to urgency.|تریاژ بیماران را بر اساس فوریت اولویت‌بندی می‌کند.
+Emergency Medicine & Critical Care:resuscitation|احیا|noun|Resuscitation aims to restore or support vital functions.|احیا با هدف بازگرداندن یا حمایت از عملکردهای حیاتی انجام می‌شود.
+Emergency Medicine & Critical Care:airway|راه هوایی|noun|Airway assessment is an early priority in emergency care.|ارزیابی راه هوایی از اولویت‌های اولیه مراقبت اورژانسی است.
+Emergency Medicine & Critical Care:primary survey|ارزیابی اولیه|noun|The primary survey identifies immediate life threats.|ارزیابی اولیه تهدیدهای فوری حیات را شناسایی می‌کند.
+Emergency Medicine & Critical Care:cardiopulmonary resuscitation|احیای قلبی ریوی؛ CPR|noun|Cardiopulmonary resuscitation supports circulation and ventilation during cardiac arrest.|احیای قلبی ریوی هنگام ایست قلبی از گردش خون و تهویه حمایت می‌کند.
+Emergency Medicine & Critical Care:defibrillation|دفیبریلاسیون؛ شوک الکتریکی|noun|Defibrillation can terminate certain shockable cardiac rhythms.|دفیبریلاسیون می‌تواند برخی ریتم‌های قلبی قابل شوک را خاتمه دهد.
+Emergency Medicine & Critical Care:vasopressor|داروی وازوپرسور؛ تنگ‌کننده عروق|noun|A vasopressor increases vascular tone and blood pressure.|وازوپرسور تون عروقی و فشار خون را افزایش می‌دهد.
+Emergency Medicine & Critical Care:mechanical ventilation|تهویه مکانیکی|noun|Mechanical ventilation supports or replaces spontaneous breathing.|تهویه مکانیکی از تنفس خودبه‌خودی حمایت می‌کند یا جایگزین آن می‌شود.
+Emergency Medicine & Critical Care:oxygen therapy|اکسیژن‌درمانی|noun|Oxygen therapy is used when clinically indicated.|اکسیژن‌درمانی در صورت وجود اندیکاسیون بالینی استفاده می‌شود.
+Emergency Medicine & Critical Care:intensive care unit|بخش مراقبت‌های ویژه؛ ICU|noun|The patient was transferred to the intensive care unit.|بیمار به بخش مراقبت‌های ویژه منتقل شد.
+Medical Abbreviations:BP|فشار خون|abbreviation|BP is recorded during routine vital-sign assessment.|فشار خون هنگام ارزیابی معمول علائم حیاتی ثبت می‌شود.
+Medical Abbreviations:HR|ضربان قلب|abbreviation|HR is measured in beats per minute.|ضربان قلب بر حسب تعداد ضربان در دقیقه اندازه‌گیری می‌شود.
+Medical Abbreviations:RR|تعداد تنفس|abbreviation|RR is one of the routinely monitored vital signs.|تعداد تنفس یکی از علائم حیاتی است که به‌طور معمول پایش می‌شود.
+Medical Abbreviations:SpO2|اشباع اکسیژن محیطی|abbreviation|SpO2 is estimated using pulse oximetry.|اشباع اکسیژن محیطی با پالس‌اکسی‌متری تخمین زده می‌شود.
+Medical Abbreviations:ECG|الکتروکاردیوگرام؛ نوار قلب|abbreviation|An ECG records the electrical activity of the heart.|ECG فعالیت الکتریکی قلب را ثبت می‌کند.
+Medical Abbreviations:CBC|شمارش کامل خون|abbreviation|CBC includes red cells, white cells, and platelets.|CBC شامل گلبول‌های قرمز، گلبول‌های سفید و پلاکت‌ها است.
+Medical Abbreviations:ABG|گاز خون شریانی|abbreviation|ABG helps assess acid-base balance and ventilation.|ABG به ارزیابی تعادل اسید و باز و تهویه کمک می‌کند.
+Medical Abbreviations:ICU|بخش مراقبت‌های ویژه|abbreviation|The patient was admitted to the ICU.|بیمار در ICU بستری شد.
+Medical Abbreviations:NPO|ممنوعیت مصرف خوراکی|abbreviation|The patient was kept NPO before surgery.|پیش از جراحی بیمار از خوردن و آشامیدن منع شد.
+Medical Abbreviations:PRN|در صورت نیاز|abbreviation|The medication is prescribed PRN for pain.|دارو در صورت نیاز برای درد تجویز شده است.
+Medical Abbreviations:BID|دو بار در روز|abbreviation|The prescription states BID administration.|در نسخه مصرف دو بار در روز ذکر شده است.
+Medical Abbreviations:TID|سه بار در روز|abbreviation|The medication was prescribed TID.|دارو سه بار در روز تجویز شد.
+Medical Abbreviations:QID|چهار بار در روز|abbreviation|The order specifies QID dosing.|دستور مصرف، چهار بار در روز است.
+Medical Abbreviations:IM|داخل‌عضلانی|abbreviation|The injection was administered IM.|تزریق به‌صورت داخل‌عضلانی انجام شد.
+Medical Abbreviations:IV|داخل‌وریدی|abbreviation|The fluid was given IV.|مایع به‌صورت داخل‌وریدی داده شد.
+Medical Abbreviations:SC|زیرجلدی|abbreviation|The medication is administered SC.|دارو به‌صورت زیرجلدی تجویز می‌شود.
+Medical Abbreviations:PO|از راه خوراکی|abbreviation|The patient can take the medication PO.|بیمار می‌تواند دارو را از راه خوراکی مصرف کند.
+Medical Abbreviations:WBC|شمارش گلبول سفید|abbreviation|WBC may increase during infection.|شمارش گلبول سفید ممکن است هنگام عفونت افزایش یابد.
+Medical Abbreviations:RBC|گلبول قرمز|abbreviation|RBC count is included in a complete blood count.|تعداد گلبول قرمز در شمارش کامل خون گزارش می‌شود.
+Medical Abbreviations:PLT|پلاکت|abbreviation|PLT refers to the platelet count.|PLT به تعداد پلاکت‌ها اشاره دارد.
+Medical Abbreviations:Hb|هموگلوبین|abbreviation|Hb is used to assess anemia.|هموگلوبین برای ارزیابی کم‌خونی استفاده می‌شود.
+Medical Abbreviations:Hct|هماتوکریت|abbreviation|Hct is the proportion of blood volume occupied by red cells.|هماتوکریت نسبت حجم خون اشغال‌شده توسط گلبول‌های قرمز است.
+Medical Abbreviations:Na+|سدیم|abbreviation|Na+ is the major extracellular cation.|سدیم کاتیون اصلی مایع خارج سلولی است.
+Medical Abbreviations:K+|پتاسیم|abbreviation|K+ is the major intracellular cation.|پتاسیم کاتیون اصلی مایع داخل سلولی است.
+Medical Abbreviations:Cr|کراتینین|abbreviation|Cr is commonly used in kidney function assessment.|کراتینین معمولاً در ارزیابی عملکرد کلیه استفاده می‌شود.
+Medical Abbreviations:BUN|نیتروژن اوره خون|abbreviation|BUN is interpreted together with other clinical findings.|BUN همراه با یافته‌های بالینی دیگر تفسیر می‌شود.
+Medical Abbreviations:GERD|بیماری رفلاکس معده به مری|abbreviation|GERD can cause recurrent heartburn.|GERD می‌تواند باعث سوزش سر دل عودکننده شود.
+Medical Abbreviations:COPD|بیماری انسدادی مزمن ریه|abbreviation|COPD is associated with persistent airflow limitation.|COPD با محدودیت پایدار جریان هوا همراه است.
+Medical Abbreviations:CKD|بیماری مزمن کلیه|abbreviation|CKD requires ongoing monitoring.|بیماری مزمن کلیه به پایش مداوم نیاز دارد.
+Medical Abbreviations:AKI|آسیب حاد کلیه|abbreviation|AKI is an abrupt decline in kidney function.|آسیب حاد کلیه افت ناگهانی عملکرد کلیه است.
+Medical Abbreviations:MI|انفارکتوس میوکارد؛ سکته قلبی|abbreviation|MI is commonly used for myocardial infarction.|MI مخفف انفارکتوس میوکارد است.
+Medical Abbreviations:TIA|حمله ایسکمیک گذرا|abbreviation|TIA is a transient episode of focal neurological dysfunction.|TIA یک دوره گذرای اختلال عصبی کانونی است.
+Medical Abbreviations:DVT|ترومبوز ورید عمقی|abbreviation|DVT often presents with unilateral leg swelling.|DVT اغلب با تورم یک‌طرفه پا بروز می‌کند.
+Medical Abbreviations:PE|آمبولی ریه|abbreviation|PE can cause sudden dyspnea.|آمبولی ریه می‌تواند باعث تنگی نفس ناگهانی شود.
+Medical Abbreviations:UTI|عفونت دستگاه ادراری|abbreviation|UTI is a common bacterial infection.|UTI عفونت باکتریایی شایعی است.
+Medical Abbreviations:DM|دیابت شیرین|abbreviation|DM is a common abbreviation for diabetes mellitus.|DM مخفف رایج دیابت شیرین است.
+Medical Abbreviations:HTN|پرفشاری خون|abbreviation|HTN is a common abbreviation for hypertension.|HTN مخفف رایج پرفشاری خون است.
+
+
+Everyday English:actually|در واقع؛ حقیقتاً|adverb|Actually, I have never been to London.|در واقع، من هرگز به لندن نرفته‌ام.
+Everyday English:apparently|ظاهراً|adverb|Apparently, the train is delayed.|ظاهراً قطار تأخیر دارد.
+Everyday English:basically|اساساً؛ در اصل|adverb|Basically, we need more time.|اساساً به زمان بیشتری نیاز داریم.
+Everyday English:probably|احتمالاً|adverb|She will probably arrive late.|او احتمالاً دیر می‌رسد.
+Everyday English:definitely|قطعاً|adverb|I will definitely call you tomorrow.|قطعاً فردا با تو تماس می‌گیرم.
+Everyday English:fortunately|خوشبختانه|adverb|Fortunately, nobody was injured.|خوشبختانه کسی آسیب ندید.
+Everyday English:unfortunately|متأسفانه|adverb|Unfortunately, the shop is closed.|متأسفانه فروشگاه بسته است.
+Everyday English:otherwise|در غیر این صورت؛ وگرنه|adverb|Hurry up; otherwise, we will miss the bus.|عجله کن؛ وگرنه اتوبوس را از دست می‌دهیم.
+Everyday English:although|اگرچه|conjunction|Although it was raining, we went out.|اگرچه باران می‌بارید، بیرون رفتیم.
+Everyday English:whereas|درحالی‌که|conjunction|He likes tea, whereas I prefer coffee.|او چای دوست دارد، درحالی‌که من قهوه را ترجیح می‌دهم.
+Everyday English:despite|با وجودِ|preposition|Despite the noise, she kept studying.|با وجود سروصدا، او به مطالعه ادامه داد.
+Everyday English:unless|مگر اینکه|conjunction|You cannot enter unless you have a ticket.|نمی‌توانی وارد شوی مگر اینکه بلیت داشته باشی.
+Everyday English:by the way|راستی؛ در ضمن|phrase|By the way, have you seen my keys?|راستی، کلیدهایم را ندیده‌ای؟
+Everyday English:in advance|از قبل|phrase|Please book your appointment in advance.|لطفاً نوبت خود را از قبل رزرو کن.
+Everyday English:on purpose|عمداً|phrase|I did not break it on purpose.|من عمداً آن را نشکستم.
+Everyday English:at least|حداقل|phrase|Try to sleep for at least seven hours.|سعی کن حداقل هفت ساعت بخوابی.
+Everyday English:at the moment|در حال حاضر|phrase|I am busy at the moment.|در حال حاضر مشغولم.
+Everyday English:figure out|فهمیدن؛ حل کردن|phrasal verb|I cannot figure out how this device works.|نمی‌توانم بفهمم این دستگاه چگونه کار می‌کند.
+Everyday English:find out|مطلع شدن؛ کشف کردن|phrasal verb|I will find out what happened.|می‌فهمم چه اتفاقی افتاده است.
+Everyday English:look forward to|مشتاق چیزی بودن|phrasal verb|I look forward to meeting you.|مشتاق دیدار شما هستم.
+Everyday English:put off|به تعویق انداختن|phrasal verb|We had to put off the meeting.|مجبور شدیم جلسه را به تعویق بیندازیم.
+Everyday English:carry on|ادامه دادن|phrasal verb|Please carry on with your work.|لطفاً به کارت ادامه بده.
+Everyday English:run out of|تمام شدنِ چیزی|phrasal verb|We have run out of milk.|شیرمان تمام شده است.
+Everyday English:deal with|رسیدگی کردن به؛ کنار آمدن با|phrasal verb|She knows how to deal with stress.|او می‌داند چگونه با استرس کنار بیاید.
+Everyday English:come across|اتفاقی برخورد کردن با|phrasal verb|I came across an interesting article.|اتفاقی به مقاله جالبی برخوردم.
+Everyday English:bring up|مطرح کردن|phrasal verb|He brought up an important issue.|او موضوع مهمی را مطرح کرد.
+Everyday English:turn down|رد کردن|phrasal verb|She turned down the offer.|او پیشنهاد را رد کرد.
+Everyday English:work out|جواب دادن؛ حل شدن|phrasal verb|Everything worked out in the end.|در نهایت همه‌چیز به‌خوبی پیش رفت.
+Everyday English:hang out|وقت گذراندن|phrasal verb|We often hang out after class.|ما اغلب بعد از کلاس با هم وقت می‌گذرانیم.
+Everyday English:catch up|عقب‌ماندگی را جبران کردن|phrasal verb|I need to catch up on my lectures.|باید درس‌های عقب‌افتاده‌ام را جبران کنم.
+Everyday English:give up|تسلیم شدن؛ دست کشیدن|phrasal verb|Never give up on your goals.|هرگز از هدف‌هایت دست نکش.
+Everyday English:reliable|قابل اعتماد|adjective|She is a reliable source of information.|او منبع قابل اعتمادی برای اطلاعات است.
+Everyday English:reasonable|منطقی؛ معقول|adjective|That sounds like a reasonable plan.|این برنامه منطقی به نظر می‌رسد.
+Everyday English:hesitate|تردید کردن|verb|Do not hesitate to ask questions.|برای پرسیدن سؤال تردید نکن.
+Everyday English:recommend|توصیه کردن|verb|Can you recommend a good book?|می‌توانی کتاب خوبی پیشنهاد کنی؟
+Everyday English:complain|شکایت کردن|verb|Customers complained about the service.|مشتریان از خدمات شکایت کردند.
+Everyday English:apologize|عذرخواهی کردن|verb|I apologize for the inconvenience.|بابت این مشکل عذرخواهی می‌کنم.
+Everyday English:appreciate|قدردانی کردن|verb|I really appreciate your help.|واقعاً از کمکت قدردانی می‌کنم.
+Everyday English:realize|متوجه شدن؛ پی بردن|verb|I realized that I had made a mistake.|متوجه شدم که اشتباه کرده بودم.
+Everyday English:remind|یادآوری کردن|verb|Please remind me about the appointment.|لطفاً نوبت را به من یادآوری کن.
+Everyday English:borrow|قرض گرفتن|verb|Can I borrow your charger?|می‌توانم شارژرت را قرض بگیرم؟
+Everyday English:lend|قرض دادن|verb|Could you lend me a pen?|می‌توانی خودکاری به من قرض بدهی؟
+Everyday English:overwhelmed|درمانده؛ زیر فشار|adjective|I feel overwhelmed by the workload.|به‌خاطر حجم کار احساس درماندگی می‌کنم.
+Everyday English:exhausted|بسیار خسته|adjective|I was exhausted after the exam.|بعد از امتحان بسیار خسته بودم.
+Everyday English:relieved|آسوده‌خاطر|adjective|She felt relieved after hearing the news.|بعد از شنیدن خبر آسوده‌خاطر شد.
+Everyday English:awkward|معذب‌کننده؛ ناجور|adjective|There was an awkward silence.|سکوت معذب‌کننده‌ای حاکم شد.
+Everyday English:embarrassed|خجالت‌زده|adjective|He felt embarrassed by his mistake.|او از اشتباهش خجالت‌زده شد.
+Everyday English:appointment|قرار ملاقات؛ نوبت|noun|I have a doctor's appointment at ten.|ساعت ده نوبت پزشک دارم.
+Everyday English:receipt|رسید|noun|Keep the receipt in case you need a refund.|رسید را نگه دار، شاید به بازپرداخت نیاز داشته باشی.
+Everyday English:refund|بازپرداخت وجه|noun|The store gave me a full refund.|فروشگاه تمام پولم را پس داد.
+Everyday English:deadline|مهلت نهایی|noun|The deadline is next Friday.|مهلت نهایی جمعه آینده است.
+Everyday English:commute|رفت‌وآمد روزانه|noun|My daily commute takes forty minutes.|رفت‌وآمد روزانه‌ام چهل دقیقه طول می‌کشد.
+Everyday English:neighborhood|محله|noun|This is a quiet neighborhood.|این محله آرامی است.
+Everyday English:laundry|لباس‌های شستنی؛ لباس‌شویی|noun|I need to do the laundry.|باید لباس‌ها را بشویم.
+Everyday English:leftovers|غذای باقی‌مانده|noun|We ate yesterday's leftovers.|غذای باقی‌مانده دیروز را خوردیم.
+Everyday English:make sense|منطقی بودن؛ معنی دادن|phrase|Your explanation makes sense.|توضیحت منطقی است.
+Everyday English:fair enough|قبول؛ منطقی است|phrase|Fair enough, I understand your point.|قبول، منظورت را می‌فهمم.
+Everyday English:No worries|اشکالی ندارد|phrase|No worries, it happens.|اشکالی ندارد، پیش می‌آید.
+Everyday English:Sounds good|خوبه؛ موافقم|phrase|Sounds good. See you at six.|خوبه. ساعت شش می‌بینمت.
+`
+
+let words=[];
+let learned=new Set(JSON.parse(localStorage.getItem('lexLearned')||'[]'));
+let favorites=new Set(JSON.parse(localStorage.getItem('lexFav')||'[]'));
+let currentCategory='All';
+let currentPage=1;
+let pageSize=12;
+let mode='all';
+let flashIndex=0;
+let flashList=[];
+let flashShown=false;
+let quizIndex=0;
+let quizScore=0;
+let quizList=[];
+
+const wordKeys = new Set(words.map(w => `${w.category.toLowerCase()}::${w.word.trim().toLowerCase()}`));
+
+function addWord(category,parts){
+ const [word,translation,pos,example,persian]=parts;
+ if(!word||!translation||!example)return;
+
+ const cleanWord=word.trim();
+ const key=`${category.toLowerCase()}::${cleanWord.toLowerCase()}`;
+ if(wordKeys.has(key))return;
+ wordKeys.add(key);
+
+ let level='Advanced';
+ if(category==='Everyday English') level='Intermediate';
+ else if(['Medical Abbreviations','Symptoms & Signs'].includes(category)) level='Basic';
+ else if(['Research & Advanced Science','Neuroscience & Snell','Pharmacology'].includes(category)) level='Expert';
+
+ words.push({
+  id:words.length,
+  word:cleanWord,
+  translation:translation.trim(),
+  pos:pos||'noun',
+  example:example.trim(),
+  persian:(persian||'').trim(),
+  category,
+  level
+ });
+}
+
+for(const line of raw["Everyday English"].trim().split('\n')){
+ const p=line.split('|');
+ if(p.length>=5){
+  const [word,translation,pos,example,persian]=p;
+  words.push({
+   id:words.length,word,translation,pos,example,persian,
+   category:'Everyday English',
+   level:['Basic','Intermediate','Advanced'][words.length%3]
+  });
+ }
+}
+
+for(const line of bio.trim().split('\n')){
+ const i=line.indexOf(':');
+ if(i<0)continue;
+ const category=line.slice(0,i).trim();
+ const p=line.slice(i+1).split('|');
+ addWord(category,p);
+}
+
+const categories=['All',...new Set(words.map(w=>w.category))];
+
+const categoryIcons={
+ 'All':'✦',
+ 'Everyday English':'◈',
+ 'Biology & Cell Biology':'🧬',
+ 'Anatomy & Histology':'◉',
+ 'Human Physiology':'♡',
+ 'Neuroscience & Snell':'⌘',
+ 'Medical Terminology':'✚',
+ 'Research & Advanced Science':'⌬',
+ 'Medical English & Clinical Communication':'🩺',
+ 'Symptoms & Signs':'⚕',
+ 'Cardiovascular Medicine':'♡',
+ 'Respiratory Medicine':'🫁',
+ 'Gastroenterology & Hepatology':'◉',
+ 'Renal & Urinary Medicine':'♧',
+ 'Endocrinology & Metabolism':'⚗',
+ 'Neurology & Neuroscience':'🧠',
+ 'Hematology & Oncology':'🩸',
+ 'Infectious Diseases & Microbiology':'🦠',
+ 'Immunology':'🛡',
+ 'Pharmacology':'💊',
+ 'Clinical Laboratory & Diagnostics':'🔬',
+ 'Surgery & Procedures':'✚',
+ 'Emergency Medicine & Critical Care':'🚑',
+ 'Medical Abbreviations':'⌘'
+};
+
+function save(){
+ localStorage.setItem('lexLearned',JSON.stringify([...learned]));
+ localStorage.setItem('lexFav',JSON.stringify([...favorites]));
+ updateStats();
+}
+
+function updateStats(){
+ document.getElementById('total').textContent=words.length;
+ document.getElementById('learnedCount').textContent=learned.size;
+ document.getElementById('favoriteCount').textContent=favorites.size;
+ const p=Math.round(learned.size/words.length*100)||0;
+ document.getElementById('percent').textContent=p+'%';
+ document.getElementById('progressBar').style.width=p+'%';
+}
+
+function renderTabs(){
+ const tabs=document.getElementById('tabs');
+ tabs.innerHTML=categories.map(c=>`
+ <button class="tab ${c===currentCategory?'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">
+ ${categoryIcons[c]||'◇'} ${c}
+ </button>`).join('');
+}
+
+function setCategory(c){
+ currentCategory=c;
+ currentPage=1;
+ mode='all';
+ renderTabs();
+ renderWords();
+}
+
+function getFiltered(){
+ let list=[...words];
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const level=document.getElementById('level').value;
+ const sort=document.getElementById('sort').value;
+ if(currentCategory!=='All')list=list.filter(w=>w.category===currentCategory);
+ if(mode==='learned')list=list.filter(w=>learned.has(w.id));
+ if(mode==='favorites')list=list.filter(w=>favorites.has(w.id));
+ if(q)list=list.filter(w=>
+  w.word.toLowerCase().includes(q)||
+  w.translation.includes(q)||
+  w.example.toLowerCase().includes(q)||
+  w.persian.toLowerCase().includes(q)||
+  w.pos.toLowerCase().includes(q)||
+  w.category.toLowerCase().includes(q)
+ );
+ if(level!=='all')list=list.filter(w=>w.level===level);
+ if(sort==='az')list.sort((a,b)=>a.word.localeCompare(b.word));
+ if(sort==='za')list.sort((a,b)=>b.word.localeCompare(a.word));
+ return list;
+}
+
+function renderWords(){
+ const list=getFiltered();
+ const start=(currentPage-1)*pageSize;
+ const page=list.slice(start,start+pageSize);
+ document.getElementById('resultsCount').textContent=list.length+' words';
+ document.getElementById('categoryTitle').textContent=mode==='learned'?'Learned Vocabulary':mode==='favorites'?'Favorite Vocabulary':currentCategory==='All'?'All Vocabulary':currentCategory;
+ const grid=document.getElementById('wordGrid');
+ if(!page.length){
+  grid.innerHTML='<div class="empty" style="grid-column:1/-1">No vocabulary found. Try another search.</div>';
+ }else{
+  grid.innerHTML=page.map(w=>`
+   <article class="word-card">
+    <div class="card-top">
+     <div class="word">${escapeHTML(w.word)}</div>
+     <span class="level">${w.level}</span>
+    </div>
+    <div class="translation">${escapeHTML(w.translation)}</div>
+    <div class="pos">${escapeHTML(w.pos)} · ${escapeHTML(w.category)}</div>
+    <div class="example">
+     <div>${escapeHTML(w.example)}</div>
+     <div class="fa">${escapeHTML(w.persian)}</div>
+    </div>
+    <div class="card-actions">
+     <button class="${learned.has(w.id)?'learned':''}" onclick="toggleLearned(${w.id})">
+      ${learned.has(w.id)?'✓ Learned':'+ Mark learned'}
+     </button>
+     <button class="${favorites.has(w.id)?'favorite':''}" onclick="toggleFavorite(${w.id})">
+      ${favorites.has(w.id)?'♥ Saved':'♡ Favorite'}
+     </button>
+    </div>
+   </article>
+  `).join('');
+ }
+ const pages=Math.ceil(list.length/pageSize);
+ const pagination=document.getElementById('pagination');
+ pagination.innerHTML='';
+ if(pages>1){
+  const prev=document.createElement('button');
+  prev.textContent='Previous';
+  prev.disabled=currentPage===1;
+  prev.onclick=()=>{currentPage--;renderWords();};
+  pagination.append(prev);
+  const label=document.createElement('span');
+  label.textContent=` ${currentPage} / ${pages} `;
+  label.style.padding='10px';
+  pagination.append(label);
+  const next=document.createElement('button');
+  next.textContent='Next';
+  next.disabled=currentPage===pages;
+  next.onclick=()=>{currentPage++;renderWords();};
+  pagination.append(next);
+ }
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
+function toggleLearned(id){
+ learned.has(id)?learned.delete(id):learned.add(id);
+ save();renderWords();
+}
+function toggleFavorite(id){
+ favorites.has(id)?favorites.delete(id):favorites.add(id);
+ save();renderWords();
+}
+function showLearned(){mode='learned';currentPage=1;renderWords();}
+function showFavorites(){mode='favorites';currentPage=1;renderWords();}
+function resetProgress(){
+ if(!confirm('Are you sure you want to reset all learning progress?'))return;
+ learned.clear();favorites.clear();save();renderWords();
+}
+
+function showModal(html){
+ document.getElementById('modalContent').innerHTML=html;
+ document.getElementById('overlay').style.display='flex';
+}
+function closeModal(){document.getElementById('overlay').style.display='none';}
+
+function openFlash(){
+ flashList=getFiltered();
+ if(!flashList.length)return;
+ flashIndex=0;flashShown=false;
+ renderFlash();
+ showModal('<div id="flashArea"></div>');
+ renderFlash();
+}
+function renderFlash(){
+ const w=flashList[flashIndex];
+ document.getElementById('flashArea').innerHTML=`
+ <div class="eyebrow">FLASHCARD ${flashIndex+1} / ${flashList.length}</div>
+ <div class="flash-word">${escapeHTML(w.word)}</div>
+ ${flashShown?`
+  <div class="flash-answer">${escapeHTML(w.translation)}</div>
+  <div class="example" style="margin-top:20px">${escapeHTML(w.example)}<div class="fa">${escapeHTML(w.persian)}</div></div>
+ `:''}
+ <div style="display:flex;gap:10px;margin-top:25px">
+  ${!flashShown?'<button class="action" style="flex:1" onclick="flashShown=true;renderFlash()">Reveal Answer</button>':
+  '<button class="action" style="flex:1" onclick="nextFlash()">Next Word →</button>'}
+ </div>`;
+}
+function nextFlash(){
+ flashIndex=(flashIndex+1)%flashList.length;
+ flashShown=false;renderFlash();
+}
+
+function startQuiz(){
+ quizList=[...words].sort(()=>Math.random()-.5).slice(0,10);
+ quizIndex=0;quizScore=0;
+ renderQuiz();
+ showModal('<div id="quizArea"></div>');
+ renderQuiz();
+}
+function renderQuiz(){
+ if(quizIndex>=quizList.length){
+  document.getElementById('quizArea').innerHTML=`
+   <div class="eyebrow">QUIZ COMPLETED</div>
+   <h2>Your Result</h2>
+   <div class="flash-word">${quizScore} / ${quizList.length}</div>
+   <p style="color:var(--muted);text-align:center">Correct answers</p>
+   <button class="action" style="width:100%" onclick="closeModal()">Finish</button>`;
+  return;
+ }
+ const w=quizList[quizIndex];
+ const options=[w.translation,...words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3).map(x=>x.translation)].sort(()=>Math.random()-.5);
+ document.getElementById('quizArea').innerHTML=`
+  <div class="eyebrow">VOCABULARY CHALLENGE</div>
+  <h2>Question ${quizIndex+1} of ${quizList.length}</h2>
+  <div class="flash-word">${escapeHTML(w.word)}</div>
+  <div style="display:grid;gap:10px">
+  ${options.map(o=>`<button class="secondary" onclick="answerQuiz('${escapeJS(o)}','${escapeJS(w.translation)}')">${escapeHTML(o)}</button>`).join('')}
+  </div>
+  <p style="color:var(--muted);text-align:center;margin-top:20px">Score: ${quizScore}</p>`;
+}
+function escapeJS(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function answerQuiz(answer,correct){
+ if(answer===correct)quizScore++;
+ quizIndex++;
+ renderQuiz();
+}
+
+document.getElementById('search').addEventListener('input',()=>{
+ currentPage=1;renderWords();
+});
+document.getElementById('level').addEventListener('change',()=>{
+ currentPage=1;renderWords();
+});
+document.getElementById('sort').addEventListener('change',renderWords);
+
+renderTabs();
+updateStats();
+renderWords();
+</script>
+</body>
+</html>
