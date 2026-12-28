@@ -1,0 +1,2606 @@
+<!doctype html>
+<html lang="fa" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سفر به جزیرةالعرب</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0
+    }
+
+    html,
+    body {
+        height: 100%;
+        overflow: hidden;
+        background: #112b3c;
+        font-family: Vazirmatn, Tahoma, sans-serif;
+        color: #2b2118
+    }
+
+    #w {
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+        direction: ltr
+    }
+
+    .s0 {
+        position: absolute;
+        width: 1100px;
+        height: 760px;
+        padding: 34px 44px;
+        background: #f4e7c6;
+        border: 3px solid #d99a32;
+        border-radius: 180px 180px 18px 18px;
+        direction: rtl;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        font-size: 19px;
+        line-height: 1.8;
+        cursor: pointer
+    }
+
+    .on {
+        box-shadow: 0 0 0 10px #d99a3266
+    }
+
+    h2 {
+        text-align: center;
+        color: #9c3f28;
+        font-size: 38px;
+        font-weight: 900
+    }
+
+    h3 {
+        color: #176a7a;
+        font-size: 20px
+    }
+
+    p+p {
+        margin-top: 8px
+    }
+
+    b {
+        color: #9c3f28
+    }
+
+    .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center
+    }
+
+    .g {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px
+    }
+
+    .g .c {
+        border-top: 5px solid #176a7a;
+        background: #fff8e4;
+        padding: 12px 16px
+    }
+
+    svg {
+        width: 100%;
+        max-height: 470px
+    }
+
+    text {
+        text-anchor: middle;
+        fill: #2b2118;
+        font-size: 18px;
+        direction: rtl
+    }
+
+    .h {
+        font-size: 32px;
+        font-weight: 900
+    }
+
+    .s {
+        font-size: 15px
+    }
+
+    .land {
+        fill: #e2b565;
+        stroke: #8a5a22;
+        stroke-width: 3
+    }
+
+    .sea {
+        fill: #8fc5cc
+    }
+
+    .soil {
+        fill: #d9b878
+    }
+
+    .mt {
+        fill: #8b5e45
+    }
+
+    .sun {
+        fill: #ee9d2b;
+        animation: p 3s infinite alternate;
+        transform-origin: center;
+        transform-box: fill-box
+    }
+
+    .draw {
+        stroke-dasharray: 1800;
+        animation: dr 4s infinite alternate
+    }
+
+    .fl {
+        fill: none;
+        stroke: #b0452c;
+        stroke-width: 5;
+        stroke-dasharray: 12 9;
+        animation: fl 1s linear infinite
+    }
+
+    .ln {
+        fill: none;
+        stroke: #8a5a22;
+        stroke-width: 3
+    }
+
+    .dash {
+        stroke-dasharray: 7
+    }
+
+    .bx {
+        fill: #fff8e4;
+        stroke: #176a7a;
+        stroke-width: 3
+    }
+
+    .hot {
+        fill: #f2a24c
+    }
+
+    .bar {
+        transform-box: fill-box;
+        transform-origin: left;
+        animation: gr 5s infinite
+    }
+
+    .b0 {
+        fill: #e2a33c
+    }
+
+    .b1 {
+        fill: #7fb9b0
+    }
+
+    .b2 {
+        fill: #dc8a6c
+    }
+
+    .cloud {
+        fill: #fff;
+        animation: cl 5s ease-in-out infinite
+    }
+
+    .rain path {
+        stroke: #176a7a;
+        stroke-width: 4;
+        animation: rn 1s linear infinite
+    }
+
+    .camel {
+        animation: cm 7s ease-in-out infinite alternate
+    }
+
+    .spin {
+        transform-origin: 250px 210px;
+        animation: sp 30s linear infinite
+    }
+
+    .flood {
+        fill: #3f93a8;
+        opacity: .85;
+        animation: fd 5s infinite
+    }
+
+    .brk {
+        transform-origin: 270px 310px;
+        animation: bk 5s infinite
+    }
+
+    .chain {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap
+    }
+
+    .chain span {
+        padding: 4px 14px;
+        border-radius: 30px;
+        background: #fff8e4;
+        border: 2px solid #176a7a;
+        animation: lt 4.2s infinite
+    }
+
+    .talk p {
+        background: #fff8e4;
+        padding: 10px 18px;
+        border-radius: 20px 20px 4px 20px;
+        margin: 8px 0 0 90px
+    }
+
+    .talk .me {
+        background: #cfe6e3;
+        margin: 8px 90px 0 0
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: center;
+        font-size: 23px
+    }
+
+    td,
+    th {
+        border: 2px solid #d99a32;
+        padding: 10px
+    }
+
+    .big,
+    .title p {
+        text-align: center;
+        font-size: 26px
+    }
+
+    .title h2 {
+        font-size: 62px
+    }
+
+    .title svg {
+        max-height: 380px
+    }
+
+    .num {
+        font-size: 52px;
+        font-weight: 900;
+        color: #176a7a
+    }
+
+    .num small {
+        font-size: 20px
+    }
+
+    nav {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        background: #f4e7c6;
+        padding: 6px 14px;
+        border-radius: 40px;
+        direction: rtl;
+        white-space: nowrap
+    }
+
+    button {
+        font: inherit;
+        border: 0;
+        background: #176a7a;
+        color: #fff;
+        border-radius: 20px;
+        padding: 5px 14px;
+        cursor: pointer
+    }
+
+    @keyframes p {
+        to {
+            transform: scale(1.15)
+        }
+    }
+
+    @keyframes dr {
+        0% {
+            stroke-dashoffset: 1800
+        }
+
+        60%,
+        100% {
+            stroke-dashoffset: 0
+        }
+    }
+
+    @keyframes fl {
+        to {
+            stroke-dashoffset: -21
+        }
+    }
+
+    @keyframes gr {
+        0% {
+            transform: scaleX(0)
+        }
+
+        25%,
+        100% {
+            transform: scaleX(1)
+        }
+    }
+
+    @keyframes cl {
+        50% {
+            transform: translateX(80px)
+        }
+
+        80% {
+            opacity: .2
+        }
+    }
+
+    @keyframes rn {
+        to {
+            transform: translate(-8px, 20px);
+            opacity: 0
+        }
+    }
+
+    @keyframes cm {
+        to {
+            transform: translateX(180px)
+        }
+    }
+
+    @keyframes sp {
+        to {
+            stroke-dashoffset: 300
+        }
+    }
+
+    @keyframes fd {
+
+        0%,
+        35% {
+            transform: translateX(280px)
+        }
+
+        75%,
+        100% {
+            transform: none
+        }
+    }
+
+    @keyframes bk {
+
+        0%,
+        30% {
+            transform: none
+        }
+
+        45%,
+        100% {
+            transform: rotate(-35deg)
+        }
+    }
+
+    @keyframes lt {
+        15% {
+            background: #f2a24c;
+            transform: scale(1.12)
+        }
+
+        30% {
+            background: #fff8e4
+        }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        * {
+            animation: none !important
+        }
+    }
+
+    body {
+        background: #2c6f86
+    }
+
+    .s0 {
+        border: 0;
+        border-radius: 200px;
+        background: #fbf0d2f5;
+        box-shadow: 0 0 70px 55px #fbf0d2f5;
+        transform: scale(.78);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .5s
+    }
+
+    .s0.on {
+        opacity: 1;
+        pointer-events: auto;
+        box-shadow: 0 0 70px 55px #fbf0d2f5;
+        transition: opacity .7s .9s
+    }
+
+    .s0.on>* {
+        animation: in .8s 1s both
+    }
+
+    .s0.on>:nth-child(3) {
+        animation-delay: 1.35s
+    }
+
+    .s0.on>:nth-child(4) {
+        animation-delay: 1.7s
+    }
+
+    .s0.on>:nth-child(5) {
+        animation-delay: 2s
+    }
+
+    .pin {
+        position: absolute;
+        width: 0;
+        height: 0;
+        cursor: pointer;
+        transition: opacity .5s
+    }
+
+    .pin span {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        direction: rtl;
+        font-size: 74px;
+        font-weight: 900;
+        color: #fff;
+        background: #9c3f28;
+        border: 8px solid #f6e3b0;
+        border-radius: 90px;
+        padding: 6px 50px
+    }
+
+    .pin.off {
+        opacity: 0;
+        pointer-events: none
+    }
+
+    .wave {
+        fill: none;
+        stroke: #bfe3e3;
+        stroke-width: 9;
+        opacity: .6;
+        animation: wv 4s var(--d) ease-in-out infinite
+    }
+
+    .leg {
+        fill: none;
+        stroke: #6e3f1c;
+        stroke-width: 7;
+        transform-box: fill-box;
+        transform-origin: top;
+        animation: st 1.4s var(--d, 0s) ease-in-out infinite alternate
+    }
+
+    .l2 {
+        animation-direction: alternate-reverse
+    }
+
+    .sway {
+        transform-origin: 2px -100px;
+        animation: sw 3s var(--d) ease-in-out infinite alternate
+    }
+
+    .fire {
+        animation: fr .4s var(--d) infinite alternate
+    }
+
+    .bob {
+        animation: sw 2.5s var(--d) ease-in-out infinite alternate
+    }
+
+    .drift {
+        animation: dt 14s ease-in-out infinite alternate
+    }
+
+    .drop {
+        stroke: #d5f1ff;
+        stroke-width: 8;
+        animation: dp 1s var(--d) linear infinite
+    }
+
+    .rays {
+        animation: ro 40s linear infinite
+    }
+
+    .walk {
+        animation: cm 12s linear infinite alternate
+    }
+
+    .stone {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: br 6s ease-in infinite
+    }
+
+    @keyframes in {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(.92)
+        }
+    }
+
+    @keyframes wv {
+        50% {
+            transform: translateX(50px);
+            opacity: .2
+        }
+    }
+
+    @keyframes st {
+        from {
+            transform: rotate(-18deg)
+        }
+
+        to {
+            transform: rotate(18deg)
+        }
+    }
+
+    @keyframes sw {
+        from {
+            transform: rotate(-5deg)
+        }
+
+        to {
+            transform: rotate(5deg)
+        }
+    }
+
+    @keyframes fr {
+        to {
+            opacity: .6;
+            r: 13px
+        }
+    }
+
+    @keyframes dt {
+        to {
+            transform: translateX(380px)
+        }
+    }
+
+    @keyframes dp {
+        to {
+            transform: translate(-30px, 100px);
+            opacity: 0
+        }
+    }
+
+    @keyframes ro {
+        to {
+            transform: rotate(360deg)
+        }
+    }
+
+    @keyframes br {
+
+        0%,
+        35% {
+            transform: none
+        }
+
+        65%,
+        92% {
+            transform: translate(var(--x), var(--y)) rotate(var(--r))
+        }
+
+        100% {
+            transform: none
+        }
+    }
+
+    .s0 {
+        width: 1200px;
+        height: auto;
+        min-height: 760px;
+        transform: none;
+        border-radius: 90px;
+        padding: 30px 40px;
+        font-size: 27px;
+        line-height: 1.65;
+        font-weight: 700;
+        gap: 14px
+    }
+
+    h2 {
+        font-size: 54px
+    }
+
+    h3 {
+        font-size: 30px
+    }
+
+    text {
+        font-size: 23px;
+        font-weight: 700
+    }
+
+    .s {
+        font-size: 21px
+    }
+
+    .h {
+        font-size: 40px
+    }
+
+    .big,
+    .title p {
+        font-size: 34px
+    }
+
+    .title h2 {
+        font-size: 86px
+    }
+
+    table {
+        font-size: 32px
+    }
+
+    .num {
+        font-size: 74px
+    }
+
+    .g {
+        gap: 18px
+    }
+
+    .g .c {
+        border-radius: 18px;
+        box-shadow: 0 8px 0 #d99a3255
+    }
+
+    .two {
+        grid-template-columns: 1.1fr 1fr
+    }
+
+    svg {
+        max-height: 540px
+    }
+
+    svg.banner {
+        display: block;
+        flex: none;
+        height: 230px;
+        border-radius: 40px
+    }
+
+    .title svg {
+        max-height: 400px
+    }
+
+    .title svg.banner {
+        height: 230px
+    }
+
+    .pin span {
+        font-size: 19px;
+        border-width: 2px;
+        padding: 1px 12px;
+        transform: translate(-50%, -50%) scale(var(--k));
+        box-shadow: 0 3px 8px #0007
+    }
+
+    .pin i {
+        font-style: normal;
+        color: #ffd574
+    }
+
+    .c,
+    .talk p {
+        transition: transform .5s, box-shadow .5s
+    }
+
+    .focus {
+        transform: scale(1.04);
+        box-shadow: 0 0 0 7px #e8821e !important;
+        background: #fff !important
+    }
+
+    .lamp {
+        fill: #ffd45c;
+        animation: fr 1.3s var(--d) infinite alternate
+    }
+
+    .star {
+        fill: #fff;
+        animation: fr 1.6s var(--d) infinite alternate
+    }
+
+    .bird {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 12;
+        animation: fl2 .6s var(--d) infinite alternate;
+        transform-box: fill-box;
+        transform-origin: center
+    }
+
+    .dust {
+        fill: #ffe3a6;
+        animation: du 5s var(--d) linear infinite
+    }
+
+    .march {
+        animation: ma 16s linear infinite alternate
+    }
+
+    @keyframes fl2 {
+        to {
+            transform: scaleY(-.5)
+        }
+    }
+
+    @keyframes du {
+        50% {
+            opacity: .8
+        }
+
+        to {
+            transform: translate(-160px, -50px);
+            opacity: 0
+        }
+    }
+
+    @keyframes ma {
+        from {
+            transform: translateX(-90px)
+        }
+
+        to {
+            transform: translateX(90px)
+        }
+    }
+
+    .s0:not(.on) {
+        visibility: hidden;
+        transition: opacity .4s, visibility 0s .4s
+    }
+
+    .s0:not(.on) *,
+    #map.still * {
+        animation-play-state: paused !important
+    }
+
+    .s0 {
+        width: 1560px;
+        font-size: 33px
+    }
+
+    h2 {
+        font-size: 64px
+    }
+
+    h3 {
+        font-size: 36px
+    }
+
+    text {
+        font-size: 26px
+    }
+
+    .s {
+        font-size: 24px
+    }
+
+    .big,
+    .title p {
+        font-size: 42px
+    }
+
+    table {
+        font-size: 38px
+    }
+
+    svg.banner,
+    .title svg.banner {
+        height: 200px
+    }
+
+    text.h[x="250"][y="215"] {
+        font-size: 22px
+    }
+</style>
+
+<body><svg width="0" height="0" style="position:absolute">
+        <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#1f4e79" />
+                <stop offset=".6" stop-color="#e8925a" />
+                <stop offset="1" stop-color="#fbd58a" />
+            </linearGradient>
+            <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#e9b45f" />
+                <stop offset="1" stop-color="#9c5f2c" />
+            </linearGradient>
+            <radialGradient id="glow">
+                <stop stop-color="#fff6c8" />
+                <stop offset=".35" stop-color="#ffcf5a" />
+                <stop offset="1" stop-color="#ffcf5a" stop-opacity="0" />
+            </radialGradient>
+            <g id="camel">
+                <path class="leg l2" d="M-24 -38l-4 20 4 18h7" />
+                <path class="leg l1" d="M22 -38l-4 20 4 18h7" />
+                <path fill="#8a5326"
+                    d="M-38 -45C-36 -62 -24 -60 -16 -72C-8 -88 6 -86 12 -68C18 -60 28 -62 34 -58C44 -60 42 -92 54 -96L60 -102 63 -95 76 -90 74 -83 60 -83C52 -76 56 -48 36 -38C10 -30 -24 -30 -38 -45ZM-37 -48l-9 22" />
+                <path fill="#a9472f" d="M-18 -68Q-2 -86 14 -68L18 -44H-20Z" />
+                <g>
+                    <circle cx="-2" cy="-115" r="9" fill="#e0a27a" />
+                    <path d="M-16 -80Q-14 -108 -2 -108T14 -80Z" fill="#f4ecd8" />
+                    <path d="M-13 -117q11-18 24 0l3 16q-10-12-27-16z" fill="#a9472f" />
+                </g>
+                <path stroke="#f2c14e" stroke-width="3" fill="none" d="M-19 -55H16M62 -95h2" />
+                <path class="leg l1" d="M-32 -38l-4 20 4 18h7" />
+                <path class="leg l2" d="M30 -38l-4 20 4 18h7" />
+            </g>
+            <g id="palm">
+                <path d="M-6 0Q6 -50 -2 -100L8 -100Q18 -50 8 0Z" fill="#7a4f2a" />
+                <g class="sway">
+                    <path d="M2 -100q-30 -35 -65 5q21.0 7.0 65 -5" fill="#2f7d4f" />
+                    <path d="M2 -100q30 -35 65 5q-21.0 7.0 -65 -5" fill="#2f7d4f" />
+                    <path d="M2 -100q-20 -55 -45 -30q14.0 11.0 45 30" fill="#43955d" />
+                    <path d="M2 -100q25 -55 48 -28q-17.5 11.0 -48 28" fill="#43955d" />
+                    <path d="M2 -100q-45 -5 -50 35q31.499999999999996 1.0 50 -35" fill="#256b43" />
+                    <path d="M2 -100q45 -5 52 33q-31.499999999999996 1.0 -52 -33" fill="#256b43" />
+                    <circle cx="-3" cy="-94" r="6" fill="#b5651d" />
+                    <circle cx="8" cy="-92" r="6" fill="#b5651d" />
+                </g>
+            </g>
+            <g id="tent">
+                <path d="M-70 0L-40 -45 0 -62 40 -45 70 0Z" fill="#4a3528" />
+                <path d="M-40 -45L-25 0M40 -45L25 0M0 -62V-80" stroke="#c9a06a" stroke-width="4" />
+                <path d="M-16 0L0 -40 16 0Z" fill="#1d130d" />
+                <circle cx="92" cy="-8" r="9" fill="#f08a24" class="fire" />
+            </g>
+            <g id="house">
+                <path d="M-30 0V-80H30V0Z" fill="#b9774a" />
+                <path d="M-34 -80h68v-8h-68zM-30 -54h60M-30 -28h60" stroke="#f6e3bd" stroke-width="5" fill="#f6e3bd" />
+                <path d="M-18 -72h9v12h-9zM9 -72h9v12h-9zM-18 -46h9v12h-9zM9 -46h9v12h-9zM-7 0v-20h14v20z"
+                    fill="#3a2415" />
+            </g>
+            <g id="ship">
+                <g class="bob">
+                    <path d="M-70 0H70L45 30H-45Z" fill="#6b3f22" />
+                    <path d="M0 0V-100" stroke="#3a2415" stroke-width="5" />
+                    <path d="M4 -95Q85 -55 55 -10H4Z" fill="#f8efd8" />
+                    <path d="M-5 -80L-55 -10H-5Z" fill="#e7c98f" />
+                </g>
+            </g>
+            <g id="peak">
+                <path d="M-110 0L-30 -120 -5 -95 25 -150 120 0Z" fill="#9a6a45" />
+                <path d="M25 -150L120 0H35L48 -60 20 -95Z" fill="#6d452f" />
+                <path d="M25 -150L5 -112 22 -120 34 -105 48 -115Z" fill="#d8b184" />
+            </g>
+            <g id="ghumdan">
+                <path d="M-70 0h140v-42h-140z" fill="#a8643c" stroke="#f6e3bd" stroke-width="4" />
+                <path class="lamp" style="--d:-0.0s" d="M-52 -10v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.0s" d="M-24 -10v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.0s" d="M4 -10v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.0s" d="M32 -10v-14q7-12 14 0v14z" />
+                <path d="M-61 -42h122v-42h-122z" fill="#c07a48" stroke="#f6e3bd" stroke-width="4" />
+                <path class="lamp" style="--d:-0.0s" d="M-43 -52v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.4s" d="M-15 -52v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.8s" d="M13 -52v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-1.2000000000000002s" d="M41 -52v-14q7-12 14 0v14z" />
+                <path d="M-52 -84h104v-42h-104z" fill="#a8643c" stroke="#f6e3bd" stroke-width="4" />
+                <path class="lamp" style="--d:-0.0s" d="M-34 -94v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.8s" d="M-6 -94v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-1.6s" d="M22 -94v-14q7-12 14 0v14z" />
+                <path d="M-43 -126h86v-42h-86z" fill="#c07a48" stroke="#f6e3bd" stroke-width="4" />
+                <path class="lamp" style="--d:-0.0s" d="M-25 -136v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-1.2000000000000002s" d="M3 -136v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-0.4s" d="M31 -136v-14q7-12 14 0v14z" />
+                <path d="M-34 -168h68v-42h-68z" fill="#a8643c" stroke="#f6e3bd" stroke-width="4" />
+                <path class="lamp" style="--d:-0.0s" d="M-16 -178v-14q7-12 14 0v14z" />
+                <path class="lamp" style="--d:-1.6s" d="M12 -178v-14q7-12 14 0v14z" />
+                <path d="M-28 -210Q0 -260 28 -210Z" fill="#3f8f9a" />
+            </g>
+            <g id="kaaba">
+                <path d="M-55 0V-90L20 -105 60 -88V-6L18 6Z" fill="#17120f" />
+                <path d="M-55 -68L20 -80 60 -66" stroke="#e8b84a" stroke-width="9" fill="none" />
+                <path d="M28 -2v-42l18 3v36z" fill="#e8b84a" />
+            </g>
+            <g id="petra">
+                <path d="M-110 0L-95 -190 -40 -215 60 -200 115 -150 120 0Z" fill="#b8634a" />
+                <path d="M-60 -95L0 -130 60 -95Z M-25 -135h50v-35l-25-20-25 20z" fill="#e3a284" />
+                <path d="M-58 0v-90h12V0z" fill="#e3a284" />
+                <path d="M-30 0v-90h12V0z" fill="#e3a284" />
+                <path d="M18 0v-90h12V0z" fill="#e3a284" />
+                <path d="M46 0v-90h12V0z" fill="#e3a284" />
+                <path d="M-10 0v-55h20V0z" fill="#3b1c14" />
+            </g>
+            <g id="dam">
+                <rect x="-120" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-80" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-40" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="0" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="40" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="80" y="-30" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-100" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-60" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-20" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="20" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="60" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="100" y="-60" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-120" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-80" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-40" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="0" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="40" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="80" y="-90" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-100" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c"
+                    stroke-width="3" />
+                <rect x="-60" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="-20" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="20" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="60" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <rect x="100" y="-120" width="38" height="28" rx="4" fill="#b99670" stroke="#6d4a2c" stroke-width="3" />
+                <path class="fl" style="stroke:#7fd0e0;stroke-width:12"
+                    d="M-20 -110Q10 -50 0 30M20 -110Q50 -40 45 30" />
+            </g>
+        </defs>
+    </svg><svg width="0" height="0" style="position:absolute">
+        <marker id="a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+            <path d="M0 0L10 5L0 10Z" fill="#b0452c" />
+        </marker>
+    </svg>
+    <div id="w"><svg id="map"
+            style="position:absolute;left:-1500px;top:-1500px;width:11000px;height:10000px;max-height:none"
+            viewBox="-1500 -1500 11000 10000">
+            <rect x="-1500" y="-1500" width="11000" height="10000" fill="#2c6f86" />
+            <path class="wave" style="--d:-0.9s" d="M1090 5508q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M1939 338q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.3s" d="M5979 4100q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M364 1418q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.1s" d="M5302 1866q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M1139 1744q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M-180 6390q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.6s" d="M3664 6157q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.1s" d="M2100 2138q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M5501 310q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.4s" d="M4928 5102q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M3477 1056q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.0s" d="M3987 331q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M4319 -341q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M4507 6547q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M2596 2991q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.7s" d="M4121 3131q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.8s" d="M3221 2099q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.0s" d="M108 264q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M3994 3850q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.1s" d="M7120 5341q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.4s" d="M2604 144q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.7s" d="M2720 4802q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.5s" d="M3926 1104q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.4s" d="M4653 4797q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.2s" d="M4700 427q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.4s" d="M3149 1873q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M3289 600q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.3s" d="M2308 1983q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.8s" d="M101 2525q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.8s" d="M4080 5620q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.7s" d="M4759 -252q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.3s" d="M4670 852q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M6124 6656q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M673 2003q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.5s" d="M6676 1992q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.5s" d="M5652 4505q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M4828 4294q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.0s" d="M133 3325q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M5342 1978q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.3s" d="M6597 1297q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.7s" d="M2806 530q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M305 5638q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M1851 4568q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M7439 4373q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.0s" d="M-18 601q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.3s" d="M4198 5938q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-4.0s" d="M2681 3513q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.8s" d="M6589 2963q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.0s" d="M2989 3050q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.8s" d="M6409 6407q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M2475 -141q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.1s" d="M3551 1585q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.1s" d="M3192 3017q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M1721 2262q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M4553 4231q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.5s" d="M6002 6980q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.6s" d="M63 3649q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.5s" d="M6446 1327q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M2110 2357q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M7120 6149q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M4561 6275q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.7s" d="M2926 4963q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.2s" d="M3795 2373q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M7532 209q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.4s" d="M3988 4743q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.7s" d="M129 2834q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M1491 5881q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.9s" d="M390 6727q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M7011 4262q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.9s" d="M6014 2798q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M-547 1330q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M-386 4597q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M1298 2842q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.2s" d="M5643 6791q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M274 6798q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M2052 5100q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.4s" d="M7125 3912q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.8s" d="M694 -120q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.8s" d="M1250 3604q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.2s" d="M3609 4581q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M77 2570q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.3s" d="M7968 -314q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M5083 6379q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.3s" d="M6834 2722q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.8s" d="M4498 2783q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M7373 6608q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.9s" d="M958 232q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.5s" d="M5394 3798q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-4.0s" d="M6213 6627q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.8s" d="M6678 148q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.5s" d="M2608 4817q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M7242 3060q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.5s" d="M2142 2644q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M2289 5389q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.6s" d="M7497 6643q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.4s" d="M-521 5420q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M4508 590q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.2s" d="M7370 6040q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.9s" d="M7333 3911q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.3s" d="M3421 2968q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.4s" d="M5245 1477q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M-573 5143q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M4532 4057q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M7051 6009q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M4407 6706q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.0s" d="M6621 4621q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.5s" d="M5819 752q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.0s" d="M5333 5023q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.4s" d="M6500 276q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.4s" d="M2310 1937q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M5494 1217q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.3s" d="M5141 5129q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.5s" d="M931 231q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M2343 2300q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.6s" d="M4752 1030q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M-221 4546q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.1s" d="M853 6162q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.4s" d="M1012 898q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M7514 5014q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.3s" d="M659 5827q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M1314 1009q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.6s" d="M3040 4661q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.1s" d="M4362 6585q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M6053 6817q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.4s" d="M7425 5363q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M5423 1487q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.0s" d="M8079 3301q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M5957 3747q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M4530 1924q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.8s" d="M-385 1658q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.7s" d="M6912 5279q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.2s" d="M5368 2911q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M-143 878q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.0s" d="M6907 4765q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M4515 348q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.0s" d="M7320 1419q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.6s" d="M7212 6911q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.4s" d="M486 818q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M531 2051q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.5s" d="M168 937q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M3698 -249q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.1s" d="M1980 5754q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.4s" d="M-80 2192q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.3s" d="M3833 101q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M4135 4594q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M2223 5591q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.6s" d="M6198 664q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M732 4187q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.5s" d="M-558 5528q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M1952 3716q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M2923 6516q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.2s" d="M7716 155q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.5s" d="M2077 6766q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M7835 2805q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.1s" d="M4362 6658q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-1.6s" d="M2189 2768q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.2s" d="M-141 1882q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M-289 2090q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.8s" d="M1898 303q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.6s" d="M-349 1500q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.9s" d="M-459 3505q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M8120 1116q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.5s" d="M6810 5594q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-2.8s" d="M5617 2354q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.4s" d="M8088 4410q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-0.8s" d="M7180 4672q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.6s" d="M5245 2099q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.7s" d="M6173 4516q30 -22 60 0t60 0" />
+            <path class="wave" style="--d:-3.0s" d="M2873 1694q30 -22 60 0t60 0" />
+            <polygon
+                points="1920,800 4000,1120 5280,2240 6240,2560 7200,3440 6400,4800 4800,5520 2720,6240 2240,5120 1440,3360 800,1760"
+                fill="none" stroke="#4c93a3" stroke-width="230" stroke-linejoin="round" />
+            <polygon
+                points="1920,800 4000,1120 5280,2240 6240,2560 7200,3440 6400,4800 4800,5520 2720,6240 2240,5120 1440,3360 800,1760"
+                fill="none" stroke="#8cc3c4" stroke-width="110" stroke-linejoin="round" />
+            <polygon
+                points="1920,800 4000,1120 5280,2240 6240,2560 7200,3440 6400,4800 4800,5520 2720,6240 2240,5120 1440,3360 800,1760"
+                fill="none" stroke="#f6e3b0" stroke-width="36" stroke-linejoin="round" />
+            <polygon
+                points="1920,800 4000,1120 5280,2240 6240,2560 7200,3440 6400,4800 4800,5520 2720,6240 2240,5120 1440,3360 800,1760"
+                fill="#dfb167" />
+            <path d="M4551 4111Q4671 4041 4801 4111Q4671 4081 4551 4111" fill="#eac47d" />
+            <path d="M5392 3355Q5512 3285 5642 3355Q5512 3325 5392 3355" fill="#eac47d" />
+            <path d="M5486 1741Q5606 1671 5736 1741Q5606 1711 5486 1741" fill="#c99348" />
+            <path d="M3474 1824Q3594 1754 3724 1824Q3594 1794 3474 1824" fill="#c99348" />
+            <path d="M4656 2720Q4776 2650 4906 2720Q4776 2690 4656 2720" fill="#eac47d" />
+            <path d="M3626 1733Q3746 1663 3876 1733Q3746 1703 3626 1733" fill="#c99348" />
+            <path d="M5102 1576Q5222 1506 5352 1576Q5222 1546 5102 1576" fill="#eac47d" />
+            <path d="M4306 3634Q4426 3564 4556 3634Q4426 3604 4306 3634" fill="#c99348" />
+            <path d="M2339 2222Q2459 2152 2589 2222Q2459 2192 2339 2222" fill="#c99348" />
+            <path d="M3557 3864Q3677 3794 3807 3864Q3677 3834 3557 3864" fill="#c99348" />
+            <path d="M5033 2663Q5153 2593 5283 2663Q5153 2633 5033 2663" fill="#c99348" />
+            <path d="M4258 3486Q4378 3416 4508 3486Q4378 3456 4258 3486" fill="#c99348" />
+            <path d="M2472 2326Q2592 2256 2722 2326Q2592 2296 2472 2326" fill="#eac47d" />
+            <path d="M4728 1474Q4848 1404 4978 1474Q4848 1444 4728 1474" fill="#c99348" />
+            <path d="M2223 3358Q2343 3288 2473 3358Q2343 3328 2223 3358" fill="#c99348" />
+            <path d="M3053 2873Q3173 2803 3303 2873Q3173 2843 3053 2873" fill="#c99348" />
+            <path d="M5204 4465Q5324 4395 5454 4465Q5324 4435 5204 4465" fill="#eac47d" />
+            <path d="M5521 2621Q5641 2551 5771 2621Q5641 2591 5521 2621" fill="#eac47d" />
+            <path d="M4769 3877Q4889 3807 5019 3877Q4889 3847 4769 3877" fill="#eac47d" />
+            <path d="M2319 2108Q2439 2038 2569 2108Q2439 2078 2319 2108" fill="#eac47d" />
+            <path d="M4202 1661Q4322 1591 4452 1661Q4322 1631 4202 1661" fill="#eac47d" />
+            <path d="M4473 4229Q4593 4159 4723 4229Q4593 4199 4473 4229" fill="#eac47d" />
+            <path d="M5411 2250Q5531 2180 5661 2250Q5531 2220 5411 2250" fill="#eac47d" />
+            <path d="M3498 2116Q3618 2046 3748 2116Q3618 2086 3498 2116" fill="#c99348" />
+            <path d="M2253 3360Q2373 3290 2503 3360Q2373 3330 2253 3360" fill="#eac47d" />
+            <path d="M3310 2757Q3430 2687 3560 2757Q3430 2727 3310 2757" fill="#eac47d" />
+            <path d="M4750 3077Q4870 3007 5000 3077Q4870 3047 4750 3077" fill="#eac47d" />
+            <path d="M5253 3939Q5373 3869 5503 3939Q5373 3909 5253 3939" fill="#c99348" />
+            <path d="M3228 2545Q3348 2475 3478 2545Q3348 2515 3228 2545" fill="#c99348" />
+            <path d="M2303 3050Q2423 2980 2553 3050Q2423 3020 2303 3050" fill="#eac47d" />
+            <path d="M4674 2576Q4794 2506 4924 2576Q4794 2546 4674 2576" fill="#c99348" />
+            <path d="M4690 2681Q4810 2611 4940 2681Q4810 2651 4690 2681" fill="#c99348" />
+            <path d="M5384 2079Q5504 2009 5634 2079Q5504 2049 5384 2079" fill="#c99348" />
+            <path d="M5051 2266Q5171 2196 5301 2266Q5171 2236 5051 2266" fill="#eac47d" />
+            <path d="M4919 2285Q5039 2215 5169 2285Q5039 2255 4919 2285" fill="#eac47d" />
+            <path d="M5310 1867Q5430 1797 5560 1867Q5430 1837 5310 1867" fill="#eac47d" />
+            <path d="M2212 3266Q2332 3196 2462 3266Q2332 3236 2212 3266" fill="#c99348" />
+            <path d="M2861 1783Q2981 1713 3111 1783Q2981 1753 2861 1783" fill="#c99348" />
+            <path d="M4306 1790Q4426 1720 4556 1790Q4426 1760 4306 1790" fill="#c99348" />
+            <path d="M5446 2694Q5566 2624 5696 2694Q5566 2664 5446 2694" fill="#eac47d" />
+            <path d="M5740 3723Q5860 3653 5990 3723Q5860 3693 5740 3723" fill="#c99348" />
+            <path d="M5236 1710Q5356 1640 5486 1710Q5356 1680 5236 1710" fill="#c99348" />
+            <path d="M5122 4459Q5242 4389 5372 4459Q5242 4429 5122 4459" fill="#c99348" />
+            <path d="M5276 2141Q5396 2071 5526 2141Q5396 2111 5276 2141" fill="#c99348" />
+            <path d="M3256 1542Q3376 1472 3506 1542Q3376 1512 3256 1542" fill="#eac47d" />
+            <path d="M4766 2744Q4886 2674 5016 2744Q4886 2714 4766 2744" fill="#eac47d" />
+            <path d="M2845 2103Q2965 2033 3095 2103Q2965 2073 2845 2103" fill="#c99348" />
+            <path d="M2382 1618Q2502 1548 2632 1618Q2502 1588 2382 1618" fill="#c99348" />
+            <path d="M4982 1635Q5102 1565 5232 1635Q5102 1605 4982 1635" fill="#eac47d" />
+            <path d="M5064 4136Q5184 4066 5314 4136Q5184 4106 5064 4136" fill="#eac47d" />
+            <path d="M2606 2217Q2726 2147 2856 2217Q2726 2187 2606 2217" fill="#c99348" />
+            <path d="M3786 3361Q3906 3291 4036 3361Q3906 3331 3786 3361" fill="#eac47d" />
+            <path d="M4394 2725Q4514 2655 4644 2725Q4514 2695 4394 2725" fill="#eac47d" />
+            <path d="M3941 4446Q4061 4376 4191 4446Q4061 4416 3941 4446" fill="#eac47d" />
+            <path d="M5614 1548Q5734 1478 5864 1548Q5734 1518 5614 1548" fill="#c99348" />
+            <path d="M2922 2026Q3042 1956 3172 2026Q3042 1996 2922 2026" fill="#eac47d" />
+            <path d="M3078 2615Q3198 2545 3328 2615Q3198 2585 3078 2615" fill="#c99348" />
+            <path d="M3669 3750Q3789 3680 3919 3750Q3789 3720 3669 3750" fill="#c99348" />
+            <path d="M4738 4174Q4858 4104 4988 4174Q4858 4144 4738 4174" fill="#eac47d" />
+            <path d="M3751 2889Q3871 2819 4001 2889Q3871 2859 3751 2889" fill="#c99348" />
+            <path d="M3099 2180Q3219 2110 3349 2180Q3219 2150 3099 2180" fill="#eac47d" />
+            <path d="M2937 3589Q3057 3519 3187 3589Q3057 3559 2937 3589" fill="#c99348" />
+            <path d="M2266 1510Q2386 1440 2516 1510Q2386 1480 2266 1510" fill="#c99348" />
+            <path d="M2962 2615Q3082 2545 3212 2615Q3082 2585 2962 2615" fill="#eac47d" />
+            <path d="M4396 3437Q4516 3367 4646 3437Q4516 3407 4396 3437" fill="#c99348" />
+            <path d="M3434 4345Q3554 4275 3684 4345Q3554 4315 3434 4345" fill="#eac47d" />
+            <path d="M2850 1971Q2970 1901 3100 1971Q2970 1941 2850 1971" fill="#eac47d" />
+            <path d="M4708 3299Q4828 3229 4958 3299Q4828 3269 4708 3299" fill="#eac47d" />
+            <path d="M3637 1423Q3757 1353 3887 1423Q3757 1393 3637 1423" fill="#eac47d" />
+            <path d="M5038 1958Q5158 1888 5288 1958Q5158 1928 5038 1958" fill="#eac47d" />
+            <path d="M2301 4444Q2421 4374 2551 4444Q2421 4414 2301 4444" fill="#eac47d" />
+            <path d="M3046 1870Q3166 1800 3296 1870Q3166 1840 3046 1870" fill="#eac47d" />
+            <path d="M3390 3847Q3510 3777 3640 3847Q3510 3817 3390 3847" fill="#c99348" />
+            <path d="M2501 3372Q2621 3302 2751 3372Q2621 3342 2501 3372" fill="#c99348" />
+            <path d="M4946 3558Q5066 3488 5196 3558Q5066 3528 4946 3558" fill="#c99348" />
+            <path d="M2921 3919Q3041 3849 3171 3919Q3041 3889 2921 3919" fill="#c99348" />
+            <path d="M4637 2762Q4757 2692 4887 2762Q4757 2732 4637 2762" fill="#c99348" />
+            <path d="M5148 4107Q5268 4037 5398 4107Q5268 4077 5148 4107" fill="#c99348" />
+            <path d="M3747 3189Q3867 3119 3997 3189Q3867 3159 3747 3189" fill="#c99348" />
+            <path d="M5458 3797Q5578 3727 5708 3797Q5578 3767 5458 3797" fill="#c99348" />
+            <path d="M4726 1574Q4846 1504 4976 1574Q4846 1544 4726 1574" fill="#c99348" />
+            <path d="M2929 3878Q3049 3808 3179 3878Q3049 3848 2929 3878" fill="#eac47d" />
+            <path d="M3136 3182Q3256 3112 3386 3182Q3256 3152 3136 3182" fill="#eac47d" />
+            <path d="M4395 3998Q4515 3928 4645 3998Q4515 3968 4395 3998" fill="#eac47d" />
+            <path d="M2876 4389Q2996 4319 3126 4389Q2996 4359 2876 4389" fill="#eac47d" />
+            <path d="M4947 3629Q5067 3559 5197 3629Q5067 3599 4947 3629" fill="#eac47d" />
+            <path d="M3236 3844Q3356 3774 3486 3844Q3356 3814 3236 3844" fill="#eac47d" />
+            <path d="M4382 1531Q4502 1461 4632 1531Q4502 1501 4382 1531" fill="#c99348" />
+            <path d="M3678 3737Q3798 3667 3928 3737Q3798 3707 3678 3737" fill="#c99348" />
+            <path d="M4204 3329Q4324 3259 4454 3329Q4324 3299 4204 3329" fill="#c99348" />
+            <path d="M2482 3970Q2602 3900 2732 3970Q2602 3940 2482 3970" fill="#c99348" />
+            <path d="M2831 1986Q2951 1916 3081 1986Q2951 1956 2831 1986" fill="#c99348" />
+            <path d="M4624 1610Q4744 1540 4874 1610Q4744 1580 4624 1610" fill="#eac47d" />
+            <path d="M5760 1729Q5880 1659 6010 1729Q5880 1699 5760 1729" fill="#c99348" />
+            <path d="M5395 3876Q5515 3806 5645 3876Q5515 3846 5395 3876" fill="#c99348" />
+            <path d="M4407 2120Q4527 2050 4657 2120Q4527 2090 4407 2120" fill="#eac47d" />
+            <path d="M4739 1634Q4859 1564 4989 1634Q4859 1604 4739 1634" fill="#eac47d" />
+            <path d="M4127 2550Q4247 2480 4377 2550Q4247 2520 4127 2550" fill="#c99348" />
+            <path d="M4812 3335Q4932 3265 5062 3335Q4932 3305 4812 3335" fill="#eac47d" />
+            <path d="M4349 4230Q4469 4160 4599 4230Q4469 4200 4349 4230" fill="#c99348" />
+            <path d="M2755 2579Q2875 2509 3005 2579Q2875 2549 2755 2579" fill="#eac47d" />
+            <path d="M2364 1410Q2484 1340 2614 1410Q2484 1380 2364 1410" fill="#eac47d" />
+            <path d="M4348 3871Q4468 3801 4598 3871Q4468 3841 4348 3871" fill="#eac47d" />
+            <path d="M2475 2220Q2595 2150 2725 2220Q2595 2190 2475 2220" fill="#eac47d" />
+            <path d="M4953 1727Q5073 1657 5203 1727Q5073 1697 4953 1727" fill="#eac47d" />
+            <path d="M5411 1532Q5531 1462 5661 1532Q5531 1502 5411 1532" fill="#eac47d" />
+            <path d="M2994 4175Q3114 4105 3244 4175Q3114 4145 2994 4175" fill="#c99348" />
+            <path d="M5532 2104Q5652 2034 5782 2104Q5652 2074 5532 2104" fill="#c99348" />
+            <path d="M5109 4456Q5229 4386 5359 4456Q5229 4426 5109 4456" fill="#c99348" />
+            <path d="M2561 1443Q2681 1373 2811 1443Q2681 1413 2561 1443" fill="#c99348" />
+            <path d="M3373 3529Q3493 3459 3623 3529Q3493 3499 3373 3529" fill="#eac47d" />
+            <path d="M2445 1778Q2565 1708 2695 1778Q2565 1748 2445 1778" fill="#eac47d" />
+            <path d="M4915 2090Q5035 2020 5165 2090Q5035 2060 4915 2090" fill="#c99348" />
+            <path d="M4271 4235Q4391 4165 4521 4235Q4391 4205 4271 4235" fill="#c99348" />
+            <path d="M5005 1654Q5125 1584 5255 1654Q5125 1624 5005 1654" fill="#c99348" />
+            <path d="M2750 3186Q2870 3116 3000 3186Q2870 3156 2750 3186" fill="#c99348" />
+            <path d="M2606 3518Q2726 3448 2856 3518Q2726 3488 2606 3518" fill="#eac47d" />
+            <path d="M4283 2790Q4403 2720 4533 2790Q4403 2760 4283 2790" fill="#eac47d" />
+            <path d="M2724 3805Q2844 3735 2974 3805Q2844 3775 2724 3805" fill="#c99348" />
+            <path d="M4555 4026Q4675 3956 4805 4026Q4675 3996 4555 4026" fill="#c99348" />
+            <path d="M4644 1421Q4764 1351 4894 1421Q4764 1391 4644 1421" fill="#c99348" />
+            <path d="M2356 2515Q2476 2445 2606 2515Q2476 2485 2356 2515" fill="#eac47d" />
+            <path d="M5351 2646Q5471 2576 5601 2646Q5471 2616 5351 2646" fill="#eac47d" />
+            <path d="M5288 2025Q5408 1955 5538 2025Q5408 1995 5288 2025" fill="#eac47d" />
+            <path d="M4377 3271Q4497 3201 4627 3271Q4497 3241 4377 3271" fill="#c99348" />
+            <path d="M4739 3253Q4859 3183 4989 3253Q4859 3223 4739 3253" fill="#c99348" />
+            <path d="M4156 4068Q4276 3998 4406 4068Q4276 4038 4156 4068" fill="#c99348" />
+            <path d="M4558 3685Q4678 3615 4808 3685Q4678 3655 4558 3685" fill="#c99348" />
+            <path d="M3251 3804Q3371 3734 3501 3804Q3371 3774 3251 3804" fill="#eac47d" />
+            <path d="M3542 2063Q3662 1993 3792 2063Q3662 2033 3542 2063" fill="#eac47d" />
+            <path d="M2837 2695Q2957 2625 3087 2695Q2957 2665 2837 2695" fill="#eac47d" />
+            <path d="M5662 2694Q5782 2624 5912 2694Q5782 2664 5662 2694" fill="#c99348" />
+            <path d="M4364 3382Q4484 3312 4614 3382Q4484 3352 4364 3382" fill="#eac47d" />
+            <path d="M3282 2909Q3402 2839 3532 2909Q3402 2879 3282 2909" fill="#c99348" />
+            <path d="M3471 1798Q3591 1728 3721 1798Q3591 1768 3471 1798" fill="#c99348" />
+            <path d="M5446 2745Q5566 2675 5696 2745Q5566 2715 5446 2745" fill="#c99348" />
+            <path d="M2902 3207Q3022 3137 3152 3207Q3022 3177 2902 3207" fill="#c99348" />
+            <path d="M3450 1534Q3570 1464 3700 1534Q3570 1504 3450 1534" fill="#c99348" />
+            <path d="M2370 1410Q2490 1340 2620 1410Q2490 1380 2370 1410" fill="#c99348" />
+            <path d="M3092 2405Q3212 2335 3342 2405Q3212 2375 3092 2405" fill="#eac47d" />
+            <path d="M4820 3011Q4940 2941 5070 3011Q4940 2981 4820 3011" fill="#eac47d" />
+            <path d="M3170 3990Q3290 3920 3420 3990Q3290 3960 3170 3990" fill="#eac47d" />
+            <path d="M5178 3170Q5298 3100 5428 3170Q5298 3140 5178 3170" fill="#eac47d" />
+            <path d="M4259 1764Q4379 1694 4509 1764Q4379 1734 4259 1764" fill="#eac47d" />
+            <path d="M5418 1578Q5538 1508 5668 1578Q5538 1548 5418 1578" fill="#c99348" />
+            <path d="M2936 1626Q3056 1556 3186 1626Q3056 1596 2936 1626" fill="#eac47d" />
+            <path d="M2199 3007Q2319 2937 2449 3007Q2319 2977 2199 3007" fill="#c99348" />
+            <path d="M3958 4200Q4078 4130 4208 4200Q4078 4170 3958 4200" fill="#c99348" />
+            <path d="M4464 2311Q4584 2241 4714 2311Q4584 2281 4464 2311" fill="#eac47d" />
+            <path d="M3585 3482Q3705 3412 3835 3482Q3705 3452 3585 3482" fill="#eac47d" />
+            <use href="#peak" transform="translate(1616 3390) scale(1.24)" style="--d:-1.7s" />
+            <use href="#peak" transform="translate(1689 3586) scale(1.11)" style="--d:-2.8s" />
+            <use href="#peak" transform="translate(6933 3634) scale(0.94)" style="--d:-1.0s" />
+            <use href="#peak" transform="translate(1822 3781) scale(0.82)" style="--d:-2.6s" />
+            <use href="#peak" transform="translate(6826 3829) scale(1.11)" style="--d:-2.0s" />
+            <use href="#peak" transform="translate(1913 3977) scale(0.92)" style="--d:-0.6s" />
+            <use href="#peak" transform="translate(6719 4023) scale(1.04)" style="--d:-2.6s" />
+            <use href="#peak" transform="translate(1968 4172) scale(0.98)" style="--d:-1.3s" />
+            <use href="#peak" transform="translate(6552 4217) scale(1.01)" style="--d:-2.5s" />
+            <use href="#peak" transform="translate(2092 4368) scale(0.86)" style="--d:-2.6s" />
+            <use href="#peak" transform="translate(6494 4411) scale(0.81)" style="--d:-2.1s" />
+            <use href="#peak" transform="translate(2206 4563) scale(1.18)" style="--d:-1.4s" />
+            <use href="#peak" transform="translate(6362 4606) scale(1.17)" style="--d:-0.8s" />
+            <use href="#peak" transform="translate(2249 4759) scale(0.87)" style="--d:-1.1s" />
+            <use href="#peak" transform="translate(6195 4780) scale(0.93)" style="--d:-2.2s" />
+            <use href="#peak" transform="translate(6243 4800) scale(1.08)" style="--d:-2.0s" />
+            <use href="#peak" transform="translate(6054 4860) scale(1.29)" style="--d:-2.3s" />
+            <use href="#peak" transform="translate(5866 4940) scale(1.2)" style="--d:-2.9s" />
+            <use href="#peak" transform="translate(2373 4954) scale(1.26)" style="--d:-2.2s" />
+            <use href="#peak" transform="translate(5700 5020) scale(0.97)" style="--d:-1.5s" />
+            <use href="#peak" transform="translate(5511 5100) scale(1.18)" style="--d:-2.4s" />
+            <use href="#peak" transform="translate(2415 5120) scale(1.25)" style="--d:-2.2s" />
+            <use href="#peak" transform="translate(5345 5180) scale(1.13)" style="--d:-0.8s" />
+            <use href="#peak" transform="translate(2496 5244) scale(1.11)" style="--d:-0.6s" />
+            <use href="#peak" transform="translate(5160 5260) scale(1.12)" style="--d:-0.5s" />
+            <use href="#peak" transform="translate(4994 5340) scale(0.81)" style="--d:-2.9s" />
+            <use href="#peak" transform="translate(2532 5369) scale(1.23)" style="--d:-0.9s" />
+            <use href="#peak" transform="translate(4818 5420) scale(0.82)" style="--d:-2.5s" />
+            <use href="#peak" transform="translate(2600 5493) scale(1.19)" style="--d:-0.5s" />
+            <use href="#peak" transform="translate(4675 5540) scale(1.21)" style="--d:-2.5s" />
+            <use href="#peak" transform="translate(2594 5618) scale(1.09)" style="--d:-0.8s" />
+            <use href="#peak" transform="translate(4444 5620) scale(0.83)" style="--d:-0.2s" />
+            <use href="#peak" transform="translate(4209 5700) scale(1.02)" style="--d:-2.2s" />
+            <use href="#peak" transform="translate(2687 5742) scale(1.12)" style="--d:-0.7s" />
+            <use href="#peak" transform="translate(4002 5780) scale(1.2)" style="--d:-0.2s" />
+            <use href="#peak" transform="translate(3745 5860) scale(1.11)" style="--d:-0.5s" />
+            <use href="#peak" transform="translate(2710 5867) scale(0.8)" style="--d:-0.6s" />
+            <use href="#peak" transform="translate(3506 5940) scale(1.2)" style="--d:-0.7s" />
+            <use href="#peak" transform="translate(2754 5991) scale(0.81)" style="--d:-1.4s" />
+            <use href="#peak" transform="translate(3298 6020) scale(0.97)" style="--d:-1.7s" />
+            <use href="#peak" transform="translate(3108 6100) scale(1.09)" style="--d:-2.1s" />
+            <use href="#peak" transform="translate(2854 6116) scale(1.26)" style="--d:-1.0s" />
+            <use href="#peak" transform="translate(2859 6180) scale(1.12)" style="--d:-0.4s" />
+            <use href="#palm" transform="translate(3014 5190) scale(1)" style="--d:-2.6s" />
+            <use href="#house" transform="translate(3191 4765) scale(1)" style="--d:-1.2s" />
+            <use href="#palm" transform="translate(2923 5158) scale(1)" style="--d:-2.2s" />
+            <use href="#house" transform="translate(3251 4793) scale(1)" style="--d:-2.3s" />
+            <use href="#palm" transform="translate(2673 4950) scale(1)" style="--d:-2.5s" />
+            <use href="#house" transform="translate(3376 5700) scale(1)" style="--d:-2.8s" />
+            <use href="#palm" transform="translate(2720 4999) scale(1)" style="--d:-0.5s" />
+            <use href="#house" transform="translate(3433 5741) scale(1)" style="--d:-1.6s" />
+            <use href="#house" transform="translate(3403 5400) scale(1)" style="--d:-1.3s" />
+            <use href="#palm" transform="translate(3810 5162) scale(1)" style="--d:-0.0s" />
+            <use href="#house" transform="translate(3315 5330) scale(1)" style="--d:-0.9s" />
+            <use href="#palm" transform="translate(2744 4972) scale(1)" style="--d:-0.6s" />
+            <use href="#palm" transform="translate(2831 5449) scale(1)" style="--d:-0.4s" />
+            <use href="#palm" transform="translate(2876 5037) scale(1)" style="--d:-0.2s" />
+            <use href="#palm" transform="translate(2646 5277) scale(1)" style="--d:-1.5s" />
+            <use href="#palm" transform="translate(3881 4842) scale(1)" style="--d:-0.0s" />
+            <use href="#house" transform="translate(3041 5052) scale(1)" style="--d:-0.6s" />
+            <use href="#palm" transform="translate(3023 5466) scale(1)" style="--d:-2.7s" />
+            <use href="#palm" transform="translate(2512 4858) scale(1)" style="--d:-1.8s" />
+            <use href="#palm" transform="translate(2833 5656) scale(1)" style="--d:-2.2s" />
+            <use href="#house" transform="translate(2889 5654) scale(1)" style="--d:-0.5s" />
+            <use href="#palm" transform="translate(2844 5333) scale(1)" style="--d:-2.8s" />
+            <use href="#house" transform="translate(2886 5602) scale(1)" style="--d:-1.0s" />
+            <use href="#house" transform="translate(3748 5001) scale(1)" style="--d:-1.7s" />
+            <use href="#palm" transform="translate(3380 5570) scale(1)" style="--d:-3.0s" />
+            <use href="#palm" transform="translate(2659 5590) scale(1)" style="--d:-0.8s" />
+            <use href="#palm" transform="translate(2729 5173) scale(1)" style="--d:-2.7s" />
+            <use href="#palm" transform="translate(3717 5681) scale(1)" style="--d:-2.1s" />
+            <use href="#palm" transform="translate(3436 4825) scale(1)" style="--d:-2.2s" />
+            <use href="#palm" transform="translate(2703 5269) scale(1)" style="--d:-0.5s" />
+            <use href="#palm" transform="translate(3540 5010) scale(1)" style="--d:-1.4s" />
+            <use href="#palm" transform="translate(2567 5304) scale(1)" style="--d:-0.7s" />
+            <use href="#palm" transform="translate(3590 4993) scale(1)" style="--d:-2.1s" />
+            <use href="#palm" transform="translate(3438 5266) scale(1)" style="--d:-1.0s" />
+            <use href="#palm" transform="translate(2924 4724) scale(1)" style="--d:-1.7s" />
+            <use href="#palm" transform="translate(3630 5041) scale(1)" style="--d:-2.5s" />
+            <use href="#palm" transform="translate(3587 5660) scale(1)" style="--d:-2.3s" />
+            <use href="#palm" transform="translate(2616 4909) scale(1)" style="--d:-2.1s" />
+            <use href="#house" transform="translate(3323 5508) scale(1)" style="--d:-0.7s" />
+            <use href="#palm" transform="translate(3397 5401) scale(1)" style="--d:-0.1s" />
+            <use href="#palm" transform="translate(2763 4932) scale(1)" style="--d:-3.0s" />
+            <use href="#palm" transform="translate(2846 5560) scale(1)" style="--d:-1.1s" />
+            <use href="#house" transform="translate(3654 4860) scale(1)" style="--d:-0.5s" />
+            <use href="#palm" transform="translate(3123 5702) scale(1)" style="--d:-0.5s" />
+            <use href="#house" transform="translate(3509 4729) scale(1)" style="--d:-2.1s" />
+            <use href="#house" transform="translate(3779 5061) scale(1)" style="--d:-0.0s" />
+            <use href="#palm" transform="translate(3333 5203) scale(1)" style="--d:-2.9s" />
+            <use href="#palm" transform="translate(2558 4873) scale(1)" style="--d:-1.2s" />
+            <use href="#house" transform="translate(3060 5575) scale(1)" style="--d:-2.5s" />
+            <use href="#palm" transform="translate(2648 5315) scale(1)" style="--d:-2.2s" />
+            <use href="#house" transform="translate(3398 5000) scale(1)" style="--d:-2.6s" />
+            <use href="#palm" transform="translate(3018 5173) scale(1)" style="--d:-1.0s" />
+            <use href="#palm" transform="translate(3669 5013) scale(1)" style="--d:-0.8s" />
+            <use href="#palm" transform="translate(2707 5135) scale(1)" style="--d:-0.3s" />
+            <use href="#palm" transform="translate(3730 5217) scale(1)" style="--d:-2.2s" />
+            <use href="#house" transform="translate(3297 5545) scale(1)" style="--d:-1.6s" />
+            <use href="#palm" transform="translate(3417 4985) scale(1)" style="--d:-1.4s" />
+            <use href="#house" transform="translate(2856 5234) scale(1)" style="--d:-2.6s" />
+            <use href="#palm" transform="translate(3888 4794) scale(1)" style="--d:-1.6s" />
+            <use href="#palm" transform="translate(3829 5722) scale(1)" style="--d:-0.9s" />
+            <use href="#house" transform="translate(3863 5741) scale(1)" style="--d:-1.2s" />
+            <use href="#house" transform="translate(3589 5609) scale(1)" style="--d:-1.0s" />
+            <use href="#palm" transform="translate(3167 5595) scale(1)" style="--d:-2.5s" />
+            <use href="#palm" transform="translate(3211 4940) scale(1)" style="--d:-1.8s" />
+            <use href="#house" transform="translate(3725 4805) scale(1)" style="--d:-2.8s" />
+            <use href="#palm" transform="translate(3363 5568) scale(1)" style="--d:-1.2s" />
+            <use href="#palm" transform="translate(2848 5471) scale(1)" style="--d:-1.2s" />
+            <use href="#palm" transform="translate(3079 5290) scale(1)" style="--d:-2.7s" />
+            <use href="#house" transform="translate(3023 5550) scale(1)" style="--d:-0.6s" />
+            <use href="#palm" transform="translate(2707 5663) scale(1)" style="--d:-0.2s" />
+            <use href="#tent" transform="translate(2900 1550) scale(1.3)" style="--d:-2.9s" />
+            <use href="#tent" transform="translate(3110 1620) scale(1)" style="--d:-0.1s" />
+            <use href="#palm" transform="translate(2720 1590) scale(1)" style="--d:-1.0s" />
+            <use href="#tent" transform="translate(4700 1500) scale(1.3)" style="--d:-1.0s" />
+            <use href="#tent" transform="translate(4910 1570) scale(1)" style="--d:-2.2s" />
+            <use href="#palm" transform="translate(4520 1540) scale(1)" style="--d:-0.4s" />
+            <use href="#tent" transform="translate(4900 3000) scale(1.3)" style="--d:-1.8s" />
+            <use href="#tent" transform="translate(5110 3070) scale(1)" style="--d:-0.2s" />
+            <use href="#palm" transform="translate(4720 3040) scale(1)" style="--d:-1.1s" />
+            <use href="#tent" transform="translate(3300 3100) scale(1.3)" style="--d:-2.2s" />
+            <use href="#tent" transform="translate(3510 3170) scale(1)" style="--d:-2.2s" />
+            <use href="#palm" transform="translate(3120 3140) scale(1)" style="--d:-0.3s" />
+            <use href="#tent" transform="translate(5600 2900) scale(1.3)" style="--d:-1.5s" />
+            <use href="#tent" transform="translate(5810 2970) scale(1)" style="--d:-0.3s" />
+            <use href="#palm" transform="translate(5420 2940) scale(1)" style="--d:-2.8s" />
+            <use href="#tent" transform="translate(3100 2350) scale(1.3)" style="--d:-2.0s" />
+            <use href="#tent" transform="translate(3310 2420) scale(1)" style="--d:-1.5s" />
+            <use href="#palm" transform="translate(2920 2390) scale(1)" style="--d:-2.1s" />
+            <path id="rt" d="M3000 5400C2700 4700 2500 4000 2300 3300S1900 1900 2200 800" class="fl"
+                style="stroke:#8c2f1c;stroke-width:14;stroke-dasharray:40 30" />
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-0.6s" />
+                <animateMotion dur="64s" begin="-0s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-2.2s" />
+                <animateMotion dur="64s" begin="-8s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-1.0s" />
+                <animateMotion dur="64s" begin="-16s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-2.6s" />
+                <animateMotion dur="64s" begin="-24s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-2.4s" />
+                <animateMotion dur="64s" begin="-32s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-2.5s" />
+                <animateMotion dur="64s" begin="-40s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-2.9s" />
+                <animateMotion dur="64s" begin="-48s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#camel" transform="translate(0 0) scale(1.3)" style="--d:-1.4s" />
+                <animateMotion dur="64s" begin="-56s" repeatCount="indefinite">
+                    <mpath href="#rt" />
+                </animateMotion>
+            </g>
+            <g>
+                <use href="#ship" transform="translate(0 0) scale(1.8)" style="--d:-2.4s" />
+                <animateTransform attributeName="transform" type="translate" values="700 3900;1200 4020;700 3900"
+                    dur="50s" repeatCount="indefinite" />
+            </g>
+            <g>
+                <use href="#ship" transform="translate(0 0) scale(1.8)" style="--d:-2.1s" />
+                <animateTransform attributeName="transform" type="translate" values="1500 6000;2400 6120;1500 6000"
+                    dur="50s" repeatCount="indefinite" />
+            </g>
+            <g>
+                <use href="#ship" transform="translate(0 0) scale(1.8)" style="--d:-2.5s" />
+                <animateTransform attributeName="transform" type="translate" values="5000 6600;3900 6720;5000 6600"
+                    dur="50s" repeatCount="indefinite" />
+            </g>
+            <g>
+                <use href="#ship" transform="translate(0 0) scale(1.8)" style="--d:-0.5s" />
+                <animateTransform attributeName="transform" type="translate" values="7500 3000;7300 3120;7500 3000"
+                    dur="50s" repeatCount="indefinite" />
+            </g>
+            <g>
+                <use href="#ship" transform="translate(0 0) scale(1.8)" style="--d:-0.5s" />
+                <animateTransform attributeName="transform" type="translate" values="6600 1900;7000 2020;6600 1900"
+                    dur="50s" repeatCount="indefinite" />
+            </g>
+            <g class="drift">
+                <path fill="#fff" opacity=".85"
+                    d="M2600 4800c-90 0-90-110 10-100c10-100 170-100 180-10c100-30 140 110 30 110z" />
+                <path class="drop" style="--d:-0.7s" d="M2600 4830l-12 34" />
+                <path class="drop" style="--d:-0.9s" d="M2640 4830l-12 34" />
+                <path class="drop" style="--d:-0.2s" d="M2680 4830l-12 34" />
+                <path class="drop" style="--d:-0.4s" d="M2720 4830l-12 34" />
+                <path class="drop" style="--d:-0.5s" d="M2760 4830l-12 34" />
+                <path class="drop" style="--d:-0.3s" d="M2800 4830l-12 34" />
+                <path class="drop" style="--d:-0.9s" d="M2840 4830l-12 34" />
+            </g>
+            <g class="drift">
+                <path fill="#fff" opacity=".85"
+                    d="M3400 5050c-90 0-90-110 10-100c10-100 170-100 180-10c100-30 140 110 30 110z" />
+                <path class="drop" style="--d:-0.8s" d="M3400 5080l-12 34" />
+                <path class="drop" style="--d:-0.6s" d="M3440 5080l-12 34" />
+                <path class="drop" style="--d:-0.3s" d="M3480 5080l-12 34" />
+                <path class="drop" style="--d:-0.5s" d="M3520 5080l-12 34" />
+                <path class="drop" style="--d:-0.2s" d="M3560 5080l-12 34" />
+                <path class="drop" style="--d:-0.3s" d="M3600 5080l-12 34" />
+                <path class="drop" style="--d:-0.4s" d="M3640 5080l-12 34" />
+            </g>
+            <g class="drift">
+                <path fill="#fff" opacity=".85"
+                    d="M4100 5250c-90 0-90-110 10-100c10-100 170-100 180-10c100-30 140 110 30 110z" />
+                <path class="drop" style="--d:-0.7s" d="M4100 5280l-12 34" />
+                <path class="drop" style="--d:-0.8s" d="M4140 5280l-12 34" />
+                <path class="drop" style="--d:-0.1s" d="M4180 5280l-12 34" />
+                <path class="drop" style="--d:-0.3s" d="M4220 5280l-12 34" />
+                <path class="drop" style="--d:-1.0s" d="M4260 5280l-12 34" />
+                <path class="drop" style="--d:-0.2s" d="M4300 5280l-12 34" />
+                <path class="drop" style="--d:-0.1s" d="M4340 5280l-12 34" />
+            </g>
+            <g class="drift">
+                <path fill="#fff" opacity=".85"
+                    d="M5200 6300c-90 0-90-110 10-100c10-100 170-100 180-10c100-30 140 110 30 110z" />
+                <path class="drop" style="--d:-0.3s" d="M5200 6330l-12 34" />
+                <path class="drop" style="--d:-0.8s" d="M5240 6330l-12 34" />
+                <path class="drop" style="--d:-0.6s" d="M5280 6330l-12 34" />
+                <path class="drop" style="--d:-0.6s" d="M5320 6330l-12 34" />
+                <path class="drop" style="--d:-0.5s" d="M5360 6330l-12 34" />
+                <path class="drop" style="--d:-0.7s" d="M5400 6330l-12 34" />
+                <path class="drop" style="--d:-0.3s" d="M5440 6330l-12 34" />
+            </g>
+            <g transform="translate(7300 200)">
+                <g class="rays">
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(0)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(30)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(60)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(90)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(120)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(150)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(180)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(210)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(240)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(270)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(300)" />
+                    <path d="M0 -190L22 -290 -22 -290Z" fill="#f2b33d" transform="rotate(330)" />
+                </g>
+                <circle r="170" fill="#f6c453" />
+            </g><text x="800" y="3000"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">دریای
+                سرخ</text><text x="6900" y="2500"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">خلیج
+                فارس</text><text x="5700" y="5800"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">اقیانوس
+                هند</text><text x="7200" y="4200"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">دریای
+                عمان</text><text x="2000" y="150"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">شام</text><text
+                x="5000" y="500"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">عراق</text><text
+                x="3300" y="5950"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">یمن</text><text
+                x="700" y="5300"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">حبشه</text><text
+                x="4600" y="3200"
+                style="font-size:150px;font-weight:900;fill:#4a2a14;stroke:#f6e3b0;stroke-width:16;paint-order:stroke">صحرای
+                عرب</text>
+            <use href="#kaaba" transform="translate(2150 2750) scale(3)" style="--d:-1.5s" /><text x="2150" y="2870"
+                style="font-size:120px;font-weight:900;fill:#3a1f10;stroke:#fbf0d2;stroke-width:18;paint-order:stroke">مکه</text>
+            <use href="#petra" transform="translate(2350 1150) scale(2.2)" style="--d:-1.7s" /><text x="2350" y="1270"
+                style="font-size:120px;font-weight:900;fill:#3a1f10;stroke:#fbf0d2;stroke-width:18;paint-order:stroke">پترا</text>
+            <use href="#ghumdan" transform="translate(3150 5200) scale(2.2)" style="--d:-1.6s" /><text x="3150" y="5320"
+                style="font-size:120px;font-weight:900;fill:#3a1f10;stroke:#fbf0d2;stroke-width:18;paint-order:stroke">صنعا</text>
+            <use href="#dam" transform="translate(4350 5250) scale(2)" style="--d:-2.0s" /><text x="4350" y="5370"
+                style="font-size:120px;font-weight:900;fill:#3a1f10;stroke:#fbf0d2;stroke-width:18;paint-order:stroke">مأرب</text>
+            <g class="drift" style="animation-duration:15s">
+                <path class="bird" style="--d:-0.6s" d="M4898 1469q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:16s">
+                <path class="bird" style="--d:-0.7s" d="M5112 3003q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:15s">
+                <path class="bird" style="--d:-0.2s" d="M2374 1312q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:10s">
+                <path class="bird" style="--d:-0.9s" d="M3590 3120q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:13s">
+                <path class="bird" style="--d:-0.7s" d="M6144 3543q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:16s">
+                <path class="bird" style="--d:-0.1s" d="M4886 4899q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:20s">
+                <path class="bird" style="--d:-0.7s" d="M1103 5602q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:20s">
+                <path class="bird" style="--d:-0.5s" d="M5666 730q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:18s">
+                <path class="bird" style="--d:-0.1s" d="M1335 3407q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:17s">
+                <path class="bird" style="--d:-1.0s" d="M2034 4731q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:11s">
+                <path class="bird" style="--d:-0.1s" d="M6282 1487q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:13s">
+                <path class="bird" style="--d:-0.2s" d="M1177 5878q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:20s">
+                <path class="bird" style="--d:-0.8s" d="M809 4711q25-35 50 0q25-35 50 0" />
+            </g>
+            <g class="drift" style="animation-duration:15s">
+                <path class="bird" style="--d:-1.0s" d="M858 3580q25-35 50 0q25-35 50 0" />
+            </g>
+        </svg>
+        <div class="pin" style="left:4000px;top:100px"><span><i>1</i> آغاز</span></div>
+        <section class="s0 title" style="left:3450px;top:-280px"><svg class="banner"
+                preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="150" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-1.7s" cx="1087" cy="33" r="2.5" />
+                <circle class="star" style="--d:-2.0s" cx="455" cy="12" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="952" cy="48" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="1071" cy="38" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="583" cy="27" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="414" cy="25" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="1015" cy="22" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="414" cy="39" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="312" cy="31" r="2.5" />
+                <circle class="star" style="--d:-1.0s" cx="552" cy="23" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="994" cy="9" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="506" cy="41" r="2.5" />
+                <circle class="star" style="--d:-2.0s" cx="134" cy="47" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="979" cy="50" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#ghumdan" transform="translate(600 205) scale(0.75)" style="--d:-2.3s" />
+                <use href="#house" transform="translate(420 205) scale(0.9)" style="--d:-1.6s" />
+                <use href="#house" transform="translate(475 205) scale(0.9)" style="--d:-0.1s" />
+                <use href="#house" transform="translate(725 205) scale(0.9)" style="--d:-1.9s" />
+                <use href="#house" transform="translate(785 205) scale(0.9)" style="--d:-0.7s" />
+                <use href="#palm" transform="translate(300 210) scale(1.2)" style="--d:-2.5s" />
+                <use href="#palm" transform="translate(900 205) scale(1.1)" style="--d:-0.5s" />
+                <use href="#palm" transform="translate(980 215) scale(0.8)" style="--d:-2.9s" />
+                <circle class="dust" style="--d:-0.9s" cx="405" cy="170" r="3" />
+                <circle class="dust" style="--d:-4.6s" cx="236" cy="210" r="3" />
+                <circle class="dust" style="--d:-4.0s" cx="596" cy="166" r="3" />
+                <circle class="dust" style="--d:-0.2s" cx="298" cy="215" r="3" />
+                <circle class="dust" style="--d:-1.0s" cx="1175" cy="198" r="3" />
+                <circle class="dust" style="--d:-1.4s" cx="42" cy="192" r="3" />
+                <circle class="dust" style="--d:-1.9s" cx="446" cy="200" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="872" cy="170" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="221" cy="180" r="3" />
+                <circle class="dust" style="--d:-0.5s" cx="808" cy="200" r="3" />
+                <circle class="dust" style="--d:-3.8s" cx="557" cy="174" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="136" cy="182" r="3" />
+                <circle class="dust" style="--d:-2.8s" cx="1042" cy="153" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="935" cy="208" r="3" />
+                <circle class="dust" style="--d:-1.8s" cx="457" cy="200" r="3" />
+                <circle class="dust" style="--d:-3.7s" cx="595" cy="205" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="139" cy="205" r="3" />
+                <circle class="dust" style="--d:-2.0s" cx="52" cy="166" r="3" />
+            </svg>
+            <h2>تاریخ صدر اسلام</h2>
+            <p class="big">فصل اول: موقعیت جغرافیایی، اجتماعی و تمدنی جزیرةالعرب</p><svg viewBox="0 0 500 420">
+                <path d="M120 50L250 70L330 140L390 160L450 215L400 300L300 345L170 390L140 320L90 210L50 110Z"
+                    class="land draw" /><text x="240" y="230" class="d h">جزیرةالعرب</text>
+            </svg>
+            <p>کلید ← برای رفتن به بخش بعد</p>
+        </section>
+        <div class="pin" style="left:1400px;top:700px"><span><i>2</i> موقعیت</span></div>
+        <section class="s0" style="left:850px;top:320px">
+            <h2>موقعیت و مساحت</h2>
+            <div class="two">
+                <div>
+                    <p>بزرگ‌ترین شبه‌جزیرهٔ جهان در <b>جنوب غربی آسیا</b>، به شکل ذوزنقه‌ای نامنظم از شمال غربی به جنوب
+                        شرقی.</p>
+                    <p class="num">۳٬۲۰۰٬۰۰۰ <small>کیلومتر مربع</small></p>
+                    <p>حدود یک‌سوم اروپا، ۶ برابر فرانسه، ۹ برابر دو آلمان، ۱۰ برابر ایتالیا، ۸۰ برابر سوئیس و ۲ برابر
+                        ایران.</p>
+                    <p>حدود چهارپنجم آن <b>عربستان سعودی</b> است؛ بقیه: یمن، عمان، امارات، قطر، بحرین و کویت.</p>
+                    <p>مرز شمالی چون رود یا کوه طبیعی ندارد، از قدیم محل اختلاف جغرافی‌دانان بوده است.</p>
+                </div><svg viewBox="0 0 500 420">
+                    <rect width="500" height="420" rx="20" class="sea" />
+                    <path d="M120 50L250 70L330 140L390 160L450 215L400 300L300 345L170 390L140 320L90 210L50 110Z"
+                        class="land draw" /><text x="250" y="35" class="">بیابان تا فرات و سوریه</text><text x="65"
+                        y="290" class="">دریای سرخ</text><text x="385" y="110" class="">خلیج فارس و عراق</text><text
+                        x="435" y="290" class="">دریای عمان</text><text x="130" y="412" class="">باب‌المندب، خلیج
+                        عدن</text><text x="360" y="385" class="">اقیانوس هند</text><text x="250" y="230"
+                        class="d h">عربستان</text>
+                </svg>
+            </div>
+        </section>
+        <div class="pin" style="left:1100px;top:2500px"><span><i>3</i> آب‌وهوا</span></div>
+        <section class="s0" style="left:550px;top:2120px">
+            <h2>آب‌وهوا: چرا این‌قدر خشک است؟</h2>
+            <div class="two">
+                <div>
+                    <p>از خشک‌ترین و گرم‌ترین نقاط دنیا؛ <b>حتی یک رود بزرگ و قابل کشتیرانی ندارد</b>. به‌جای رود «وادی»
+                        دارد که گاهی سیلاب در آن جاری می‌شود.</p>
+                    <p><b>۱. دیوار کوهستان:</b> رشته‌کوهی از سینا در امتداد دریای سرخ، سپس سواحل جنوب و شرق تا خلیج
+                        فارس؛ سه طرف را می‌بندد و رطوبت را راه نمی‌دهد.</p>
+                    <p><b>۲. آب‌های اطراف کم‌وسعت‌اند</b> و گرمای اراضی آفریقایی–آسیایی را تعدیل نمی‌کنند.</p>
+                    <p><b>۳. بادهای سموم</b> نمی‌گذارند ابرهای باران‌زای اقیانوس هند به داخل نفوذ کنند.</p>
+                </div><svg viewBox="0 0 500 420">
+                    <rect y="300" width="200" height="120" class="sea" />
+                    <path d="M150 420L260 130L300 210L330 170L390 320H500V420Z" class="mt" />
+                    <rect x="380" y="320" width="120" height="100" class="land" />
+                    <circle cx="440" cy="80" r="40" class="sun" />
+                    <g class="cloud">
+                        <ellipse cx="80" cy="190" rx="60" ry="28" />
+                        <ellipse cx="115" cy="172" rx="35" ry="28" />
+                    </g>
+                    <path d="M490 200Q420 160 350 210" class="fl" marker-end="url(#a)" /><text x="430" y="240"
+                        class="">سموم</text><text x="90" y="260" class="">ابر باران‌زا</text><text x="280" y="390"
+                        class="d">کوه</text><text x="440" y="360" class="d">صحرا</text><text x="80" y="370"
+                        class="">دریا</text>
+                    <use href="#peak" transform="translate(230 340) scale(0.8)" style="--d:-0.1s" />
+                    <use href="#peak" transform="translate(330 345) scale(0.9)" style="--d:-2.8s" />
+                    <use href="#peak" transform="translate(290 370) scale(0.6)" style="--d:-1.8s" />
+                    <use href="#camel" transform="translate(440 390) scale(0.7)" style="--d:-2.6s" />
+                    <g class="rain">
+                        <path d="M40 222l-6 18" />
+                        <path d="M62 222l-6 18" />
+                        <path d="M84 222l-6 18" />
+                        <path d="M106 222l-6 18" />
+                        <path d="M128 222l-6 18" />
+                        <path d="M150 222l-6 18" />
+                    </g>
+                </svg>
+            </div>
+        </section>
+        <div class="pin" style="left:4000px;top:2500px"><span><i>4</i> تقسیمات</span></div>
+        <section class="s0" style="left:3450px;top:2120px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="540" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.0s" cx="1029" cy="42" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="284" cy="46" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="470" cy="26" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="1138" cy="21" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="808" cy="12" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="429" cy="60" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="566" cy="14" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="882" cy="55" r="2.5" />
+                <circle class="star" style="--d:-1.0s" cx="228" cy="60" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="234" cy="15" r="2.5" />
+                <circle class="star" style="--d:-1.0s" cx="887" cy="13" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="285" cy="21" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="909" cy="14" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="284" cy="31" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#tent" transform="translate(250 205) scale(1.2)" style="--d:-2.0s" />
+                <use href="#tent" transform="translate(880 205) scale(1)" style="--d:-0.5s" />
+                <use href="#palm" transform="translate(90 215) scale(1.2)" style="--d:-2.1s" />
+                <g class="march">
+                    <use href="#camel" transform="translate(500 208) scale(0.9)" style="--d:-2.6s" />
+                    <use href="#camel" transform="translate(630 212) scale(0.7)" style="--d:-0.1s" />
+                </g>
+                <circle class="dust" style="--d:-2.5s" cx="591" cy="202" r="3" />
+                <circle class="dust" style="--d:-1.1s" cx="365" cy="199" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="960" cy="217" r="3" />
+                <circle class="dust" style="--d:-0.1s" cx="457" cy="182" r="3" />
+                <circle class="dust" style="--d:-1.4s" cx="1000" cy="222" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="114" cy="158" r="3" />
+                <circle class="dust" style="--d:-4.3s" cx="700" cy="180" r="3" />
+                <circle class="dust" style="--d:-3.9s" cx="1182" cy="217" r="3" />
+                <circle class="dust" style="--d:-0.8s" cx="874" cy="218" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="972" cy="206" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="834" cy="217" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="661" cy="166" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="911" cy="167" r="3" />
+                <circle class="dust" style="--d:-3.5s" cx="445" cy="162" r="3" />
+                <circle class="dust" style="--d:-2.0s" cx="779" cy="182" r="3" />
+                <circle class="dust" style="--d:-4.8s" cx="563" cy="162" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="897" cy="150" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="688" cy="210" r="3" />
+            </svg>
+            <h2>تقسیم‌بندی‌های جزیرةالعرب</h2>
+            <p>گاهی بر اساس طبیعت (آب‌وهوا) و گاهی بر اساس نژاد و قوم.</p>
+            <div class="g">
+                <div class="c">
+                    <h3>مَقدِسی (قرن ۴): چهار بخش</h3>
+                    <p>حجاز، یمن، عمان، هَجَر</p>
+                </div>
+                <div class="c">
+                    <h3>دیگران: پنج بخش</h3>
+                    <p>تِهامه، حجاز، نَجد، یمن، عَروض</p>
+                </div>
+                <div class="c">
+                    <h3>برخی معاصران: سه بخش</h3>
+                    <p>مرکز: صحرای عرب<br>شمال: حجاز<br>جنوب: یمن</p>
+                </div>
+            </div>
+            <p class="big">مناسب‌ترین معیار امروز: <b>شرایط زندگی</b>، یعنی بود یا نبود آب</p><svg
+                viewBox="0 0 800 150">
+                <path d="M400 10V60M400 60H200V90M400 60H600V90" class="ln" /><text x="400" y="40" class="h">💧</text>
+                <rect x="480.0" y="91" width="240" height="44" rx="22" class="bx" /><text x="600" y="120" class="d">جنوب
+                    (یمن): آب</text>
+                <rect x="80.0" y="91" width="240" height="44" rx="22" class="bx" /><text x="200" y="120" class="d">شمال
+                    و مرکز: بی‌آبی</text>
+            </svg>
+            <p>این تفاوت در ویژگی‌های فردی و اجتماعی مردم اثر گذاشت و تا ظهور اسلام باقی ماند.</p>
+        </section>
+        <div class="pin" style="left:2500px;top:5300px"><span><i>5</i> یمن</span></div>
+        <section class="s0" style="left:1950px;top:4920px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="670" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-1.0s" cx="896" cy="19" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="366" cy="56" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="339" cy="51" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="1052" cy="40" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="614" cy="59" r="2.5" />
+                <circle class="star" style="--d:-1.8s" cx="1028" cy="40" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="821" cy="48" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="875" cy="59" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="371" cy="14" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="339" cy="30" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="769" cy="11" r="2.5" />
+                <circle class="star" style="--d:-1.0s" cx="37" cy="41" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="761" cy="41" r="2.5" />
+                <circle class="star" style="--d:-0.9s" cx="427" cy="56" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#ghumdan" transform="translate(600 205) scale(0.75)" style="--d:-2.0s" />
+                <use href="#house" transform="translate(420 205) scale(0.9)" style="--d:-2.5s" />
+                <use href="#house" transform="translate(475 205) scale(0.9)" style="--d:-3.0s" />
+                <use href="#house" transform="translate(725 205) scale(0.9)" style="--d:-1.6s" />
+                <use href="#house" transform="translate(785 205) scale(0.9)" style="--d:-1.8s" />
+                <use href="#palm" transform="translate(300 210) scale(1.2)" style="--d:-3.0s" />
+                <use href="#palm" transform="translate(900 205) scale(1.1)" style="--d:-2.4s" />
+                <use href="#palm" transform="translate(980 215) scale(0.8)" style="--d:-2.6s" />
+                <circle class="dust" style="--d:-2.6s" cx="271" cy="162" r="3" />
+                <circle class="dust" style="--d:-2.9s" cx="677" cy="187" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="1012" cy="157" r="3" />
+                <circle class="dust" style="--d:-2.6s" cx="982" cy="217" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="1139" cy="206" r="3" />
+                <circle class="dust" style="--d:-4.8s" cx="244" cy="153" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="487" cy="190" r="3" />
+                <circle class="dust" style="--d:-2.9s" cx="433" cy="166" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="129" cy="188" r="3" />
+                <circle class="dust" style="--d:-1.3s" cx="435" cy="156" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="1150" cy="177" r="3" />
+                <circle class="dust" style="--d:-2.8s" cx="449" cy="214" r="3" />
+                <circle class="dust" style="--d:-0.2s" cx="81" cy="181" r="3" />
+                <circle class="dust" style="--d:-1.6s" cx="1170" cy="154" r="3" />
+                <circle class="dust" style="--d:-3.4s" cx="703" cy="166" r="3" />
+                <circle class="dust" style="--d:-2.9s" cx="776" cy="192" r="3" />
+                <circle class="dust" style="--d:-3.4s" cx="108" cy="212" r="3" />
+                <circle class="dust" style="--d:-4.5s" cx="534" cy="173" r="3" />
+            </svg>
+            <h2>جنوب: یمن</h2>
+            <p>مثلثی در منتهی‌الیه جنوب غربی: غرب آن دریای سرخ، جنوب آن دریای عرب و ضلع سوم خطی از ظَهران تا وادی
+                حَضرَموت.</p><svg style="height:330px" viewBox="0 0 400 300">
+                <path d="M80 30L80 250L400 250Z" class="land draw" /><text x="40" y="140" class="">دریای سرخ</text><text
+                    x="240" y="285" class="">دریای عرب</text><text x="300" y="120" class="">ظهران ← حضرموت</text><text
+                    x="160" y="210" class="d h">یمن</text>
+                <g class="rain">
+                    <path d="M110 40l-8 20M150 70l-8 20M200 100l-8 20M130 100l-8 20" />
+                </g>
+            </svg>
+            <div class="chain"><span style="animation-delay:0.0s">باران منظم</span><span
+                    style="animation-delay:0.6s">کشاورزی پررونق</span><span style="animation-delay:1.2s">جمعیت
+                    متراکم</span><span style="animation-delay:1.7999999999999998s">شهر و روستا</span><span
+                    style="animation-delay:2.4s">برخوردها</span><span style="animation-delay:3.0s">قانون</span><span
+                    style="animation-delay:3.5999999999999996s">حکومت و تمدن</span></div>
+            <p>ازاین‌رو صدها سال پیش از میلاد دولت‌ها و تمدنی در آنجا پایه‌گذاری شد.</p>
+        </section>
+        <div class="pin" style="left:3800px;top:5650px"><span><i>6</i> دولت‌ها</span></div>
+        <section class="s0" style="left:3250px;top:5270px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="800" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-1.0s" cx="772" cy="48" r="2.5" />
+                <circle class="star" style="--d:-0.0s" cx="508" cy="40" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="723" cy="12" r="2.5" />
+                <circle class="star" style="--d:-1.8s" cx="498" cy="9" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="106" cy="59" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="328" cy="54" r="2.5" />
+                <circle class="star" style="--d:-0.9s" cx="740" cy="53" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="1139" cy="45" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="307" cy="39" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="416" cy="55" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="681" cy="24" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="133" cy="51" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="841" cy="15" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="41" cy="42" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#ghumdan" transform="translate(600 205) scale(0.75)" style="--d:-0.5s" />
+                <use href="#house" transform="translate(420 205) scale(0.9)" style="--d:-2.5s" />
+                <use href="#house" transform="translate(475 205) scale(0.9)" style="--d:-0.6s" />
+                <use href="#house" transform="translate(725 205) scale(0.9)" style="--d:-0.2s" />
+                <use href="#house" transform="translate(785 205) scale(0.9)" style="--d:-2.9s" />
+                <use href="#palm" transform="translate(300 210) scale(1.2)" style="--d:-0.1s" />
+                <use href="#palm" transform="translate(900 205) scale(1.1)" style="--d:-2.6s" />
+                <use href="#palm" transform="translate(980 215) scale(0.8)" style="--d:-1.8s" />
+                <circle class="dust" style="--d:-1.6s" cx="826" cy="185" r="3" />
+                <circle class="dust" style="--d:-2.1s" cx="54" cy="205" r="3" />
+                <circle class="dust" style="--d:-1.9s" cx="1036" cy="157" r="3" />
+                <circle class="dust" style="--d:-4.7s" cx="392" cy="166" r="3" />
+                <circle class="dust" style="--d:-0.6s" cx="773" cy="213" r="3" />
+                <circle class="dust" style="--d:-0.4s" cx="893" cy="209" r="3" />
+                <circle class="dust" style="--d:-3.4s" cx="289" cy="205" r="3" />
+                <circle class="dust" style="--d:-2.6s" cx="415" cy="185" r="3" />
+                <circle class="dust" style="--d:-0.4s" cx="134" cy="209" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="1064" cy="216" r="3" />
+                <circle class="dust" style="--d:-0.6s" cx="745" cy="197" r="3" />
+                <circle class="dust" style="--d:-4.8s" cx="647" cy="216" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="605" cy="183" r="3" />
+                <circle class="dust" style="--d:-4.6s" cx="515" cy="224" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="1166" cy="160" r="3" />
+                <circle class="dust" style="--d:-3.4s" cx="432" cy="223" r="3" />
+                <circle class="dust" style="--d:-1.2s" cx="506" cy="168" r="3" />
+                <circle class="dust" style="--d:-2.9s" cx="292" cy="203" r="3" />
+            </svg>
+            <h2>دولت‌های یمن: خط زمان</h2><svg viewBox="0 0 800 415">
+                <rect x="30.0" y="30" width="208.71794871794873" height="30" rx="8" class="bar b0"
+                    style="animation-delay:0.0s" /><text x="134.35897435897436" y="51" class="d">مَعین</text><text
+                    x="150" y="82" class="s">1400 ق.م تا 850 ق.م، با تشکیل سبأ منقرض شد</text>
+                <rect x="174.2051282051282" y="102" width="411.7435897435897" height="30" rx="8" class="bar b1"
+                    style="animation-delay:0.3s" /><text x="380.07692307692304" y="123" class="d">حضرموت</text><text
+                    x="380.07692307692304" y="154" class="s">1020 ق.م تا 65 م، با تسلط سبأ از بین رفت</text>
+                <rect x="238.71794871794873" y="174" width="278.9230769230769" height="30" rx="8" class="bar b2"
+                    style="animation-delay:0.6s" /><text x="378.1794871794872" y="195" class="d">سبأ</text><text
+                    x="378.1794871794872" y="226" class="s">850 ق.م تا 115 ق.م، با تشکیل حِمیَر فروپاشید</text>
+                <rect x="233.02564102564105" y="246" width="123.33333333333331" height="30" rx="8" class="bar b0"
+                    style="animation-delay:0.8999999999999999s" /><text x="294.69230769230774" y="267"
+                    class="d">قَتَبان</text><text x="294.69230769230774" y="298" class="s">865 ق.م تا 540 ق.م، با
+                    استیلای سبأ نابود شد</text>
+                <rect x="517.6410256410256" y="318" width="242.11282051282058" height="30" rx="8" class="bar b1"
+                    style="animation-delay:1.2s" /><text x="638.697435897436" y="339" class="d">سبأ و ریدان</text><text
+                    x="638.697435897436" y="370" class="s">115 ق.م تا 523 م، پایتخت: ظَفار</text>
+                <path d="M561.2820512820513 10V385" class="ln dash" /><text x="561.2820512820513" y="405"
+                    class="">میلاد</text>
+            </svg>
+            <p class="s">پادشاهان حمیری «تُبَّع» (جمع: تَبابِعه) لقب داشتند؛ دو طبقه: سبأ و ریدان (۱۱۵ ق.م تا ۲۷۵ م) و
+                سبأ، ریدان، حضرموت و اطراف یمن (۲۷۵ تا ۵۳۳ م). متن اصلی در یک جا پایان را ۵۲۳ و در جای دیگر ۵۳۳ آورده
+                است.</p>
+        </section>
+        <div class="pin" style="left:5100px;top:5050px"><span><i>7</i> تمدن</span></div>
+        <section class="s0" style="left:4550px;top:4670px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="930" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.4s" cx="600" cy="16" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="325" cy="15" r="2.5" />
+                <circle class="star" style="--d:-1.8s" cx="821" cy="11" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="443" cy="57" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="193" cy="51" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="789" cy="28" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="1105" cy="31" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="552" cy="60" r="2.5" />
+                <circle class="star" style="--d:-2.0s" cx="331" cy="60" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="667" cy="12" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="991" cy="11" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="1118" cy="24" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="1002" cy="24" r="2.5" />
+                <circle class="star" style="--d:-0.9s" cx="391" cy="23" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#ghumdan" transform="translate(600 205) scale(0.75)" style="--d:-2.7s" />
+                <use href="#house" transform="translate(420 205) scale(0.9)" style="--d:-1.1s" />
+                <use href="#house" transform="translate(475 205) scale(0.9)" style="--d:-2.3s" />
+                <use href="#house" transform="translate(725 205) scale(0.9)" style="--d:-1.5s" />
+                <use href="#house" transform="translate(785 205) scale(0.9)" style="--d:-1.8s" />
+                <use href="#palm" transform="translate(300 210) scale(1.2)" style="--d:-1.3s" />
+                <use href="#palm" transform="translate(900 205) scale(1.1)" style="--d:-1.2s" />
+                <use href="#palm" transform="translate(980 215) scale(0.8)" style="--d:-0.1s" />
+                <circle class="dust" style="--d:-2.1s" cx="973" cy="219" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="371" cy="218" r="3" />
+                <circle class="dust" style="--d:-4.4s" cx="354" cy="211" r="3" />
+                <circle class="dust" style="--d:-0.8s" cx="9" cy="159" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="269" cy="214" r="3" />
+                <circle class="dust" style="--d:-3.6s" cx="999" cy="189" r="3" />
+                <circle class="dust" style="--d:-0.7s" cx="959" cy="191" r="3" />
+                <circle class="dust" style="--d:-2.8s" cx="748" cy="223" r="3" />
+                <circle class="dust" style="--d:-3.8s" cx="900" cy="214" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="438" cy="191" r="3" />
+                <circle class="dust" style="--d:-1.6s" cx="265" cy="222" r="3" />
+                <circle class="dust" style="--d:-4.5s" cx="1086" cy="179" r="3" />
+                <circle class="dust" style="--d:-3.0s" cx="42" cy="222" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="751" cy="191" r="3" />
+                <circle class="dust" style="--d:-2.7s" cx="23" cy="218" r="3" />
+                <circle class="dust" style="--d:-1.2s" cx="670" cy="192" r="3" />
+                <circle class="dust" style="--d:-3.1s" cx="1037" cy="200" r="3" />
+                <circle class="dust" style="--d:-4.7s" cx="1133" cy="170" r="3" />
+            </svg>
+            <h2>تمدن درخشان جنوب</h2>
+            <div class="g">
+                <div class="c">
+                    <h3>هرودوت (قرن ۵ ق.م)</h3>
+                    <p>قصرهای بسیار عالی سبأ با درهای مرصع به جواهر</p>
+                </div>
+                <div class="c">
+                    <h3>مورخان دیگر</h3>
+                    <p>۲۰ قصر باشکوه با ظروف طلا و نقره و تخت‌های فلزات قیمتی؛ قصر «غُمدان» صنعا با دیوارهای ۲۰ ذراعی و
+                        سقف آینه‌کاری</p>
+                </div>
+                <div class="c">
+                    <h3>استرابون (قرن ۱ ق.م)</h3>
+                    <p>مأرب شهری شگفت: سقف‌های عاج با لوح‌های زراندود و جواهر، و ظروف حیرت‌انگیز</p>
+                </div>
+                <div class="c">
+                    <h3>مسعودی و ابن رُسته</h3>
+                    <p>شرح مفصل رفاه و آبادانی یمن پیش از اسلام</p>
+                </div>
+                <div class="c">
+                    <h3>باستان‌شناسی (قرن ۱۹ و ۲۰)</h3>
+                    <p>ویرانه‌های عدن، صنعا، مأرب و حضرموت؛ رقیب تمدن فنیقیه و بابل</p>
+                </div>
+                <div class="c">
+                    <h3>سد مأرب</h3>
+                    <p>۱۹۲ کیلومتری شرق صنعا؛ محاسبات دقیق هندسی و مایهٔ رونق کشاورزی</p>
+                </div>
+            </div>
+        </section>
+        <div class="pin" style="left:2300px;top:4000px"><span><i>8</i> تجارت</span></div>
+        <section class="s0" style="left:1750px;top:3620px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="160" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-1.5s" cx="138" cy="55" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="705" cy="34" r="2.5" />
+                <circle class="star" style="--d:-0.0s" cx="1075" cy="24" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="1161" cy="17" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="853" cy="14" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="476" cy="56" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="175" cy="8" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="1145" cy="8" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="378" cy="50" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="603" cy="10" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="173" cy="11" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="127" cy="17" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="987" cy="57" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="454" cy="43" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <path d="M0 195Q300 170 520 200V230H0Z" fill="#2c6f86" />
+                <use href="#ship" transform="translate(190 185) scale(0.9)" style="--d:-2.5s" />
+                <g class="march">
+                    <use href="#camel" transform="translate(560 213) scale(0.85)" style="--d:-1.3s" />
+                    <use href="#camel" transform="translate(690 213) scale(0.85)" style="--d:-1.7s" />
+                    <use href="#camel" transform="translate(820 213) scale(0.85)" style="--d:-1.0s" />
+                </g>
+                <use href="#petra" transform="translate(1080 215) scale(0.7)" style="--d:-0.5s" />
+                <circle class="dust" style="--d:-1.5s" cx="526" cy="157" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="1146" cy="187" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="204" cy="207" r="3" />
+                <circle class="dust" style="--d:-2.3s" cx="1186" cy="179" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="907" cy="151" r="3" />
+                <circle class="dust" style="--d:-1.1s" cx="973" cy="175" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="739" cy="180" r="3" />
+                <circle class="dust" style="--d:-2.2s" cx="694" cy="185" r="3" />
+                <circle class="dust" style="--d:-0.8s" cx="1086" cy="179" r="3" />
+                <circle class="dust" style="--d:-1.9s" cx="926" cy="162" r="3" />
+                <circle class="dust" style="--d:-1.1s" cx="729" cy="213" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="911" cy="223" r="3" />
+                <circle class="dust" style="--d:-2.0s" cx="1159" cy="190" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="626" cy="196" r="3" />
+                <circle class="dust" style="--d:-4.0s" cx="912" cy="159" r="3" />
+                <circle class="dust" style="--d:-1.6s" cx="255" cy="200" r="3" />
+                <circle class="dust" style="--d:-1.7s" cx="1152" cy="214" r="3" />
+                <circle class="dust" style="--d:-3.7s" cx="923" cy="208" r="3" />
+            </svg>
+            <h2>بازرگانی: پل شرق و غرب</h2>
+            <p>سبئیان واسطهٔ تجارت بودند و مدت‌ها تجارت خاور دور را در دست داشتند.</p><svg viewBox="0 0 800 390">
+                <path d="M740 330Q650 360 560 320" class="fl" marker-end="url(#a)" />
+                <path d="M460 320Q300 380 130 340" class="fl" marker-end="url(#a)" />
+                <path d="M490 290L440 220" class="fl" marker-end="url(#a)" />
+                <path d="M420 180L360 110" class="fl" marker-end="url(#a)" />
+                <path d="M300 80L150 60" class="fl" marker-end="url(#a)" />
+                <path d="M360 60V35H180" class="fl" marker-end="url(#a)" />
+                <path d="M400 80L560 60" class="fl" marker-end="url(#a)" />
+                <rect x="690.0" y="286" width="100" height="44" rx="22" class="bx" /><text x="740" y="315"
+                    class="d">هند</text>
+                <rect x="420.0" y="286" width="180" height="44" rx="22" class="bx" /><text x="510" y="315" class="d">یمن
+                    و حضرموت</text>
+                <rect x="380.0" y="176" width="100" height="44" rx="22" class="bx" /><text x="430" y="205"
+                    class="d">مکه</text>
+                <rect x="310.0" y="66" width="100" height="44" rx="22" class="bx" /><text x="360" y="95"
+                    class="d">پترا</text>
+                <rect x="50.0" y="36" width="100" height="44" rx="22" class="bx" /><text x="100" y="65"
+                    class="d">مصر</text>
+                <rect x="80.0" y="306" width="100" height="44" rx="22" class="bx" /><text x="130" y="335"
+                    class="d">حبشه</text>
+                <rect x="550.0" y="36" width="140" height="44" rx="22" class="bx" /><text x="620" y="65" class="d">شام و
+                    عراق</text>
+            </svg>
+            <p>بازرگانان یمنی کالای هند را به حبشه، مصر، فنیقیه، فلسطین، مدین، ادوم، عمالقه و مغرب می‌بردند و مردم مکه
+                از راه خشکی. دشواری دریانوردی در دریای سرخ سبب شد راه خشکیِ امتداد ساحل غربی (مکه و پترا) را برگزینند.
+            </p>
+        </section>
+        <div class="pin" style="left:3600px;top:4450px"><span><i>9</i> سد مأرب</span></div>
+        <section class="s0" style="left:3050px;top:4070px">
+            <h2>ویرانی سد مأرب</h2>
+            <div class="two">
+                <div>
+                    <p>انحطاط، فساد، آشوب داخلی ← ناتوانی در تعمیر سد ← <b>سیل عَرِم</b> ← نابودی مزارع ← خشکی ← مهاجرت.
+                    </p>
+                    <h3>تاریخ ویرانی</h3>
+                    <p>حمزه اصفهانی: حدود ۵۰۰ سال پیش از اسلام<br>ابوریحان بیرونی: ۴۰۰ سال پیش از اسلام<br>یاقوت حموی:
+                        دوران تسلط حبشیان (حدس برخی: ۵۴۲ تا ۵۷۰ م)</p>
+                    <p><b>جمع‌بندی:</b> گویا ویرانی تدریجی بوده و پس از چند بار ترمیم، سرانجام سد منهدم شد.</p>
+                </div><svg viewBox="0 0 500 420">
+                    <path d="M0 90H500V420H0Z" class="soil" />
+                    <path d="M280 90H500V300H280Z" class="sea" />
+                    <use href="#house" transform="translate(40 315) scale(0.9)" style="--d:-1.6s" />
+                    <use href="#house" transform="translate(100 315) scale(0.7)" style="--d:-2.8s" />
+                    <use href="#palm" transform="translate(165 315) scale(0.9)" style="--d:-1.7s" />
+                    <use href="#palm" transform="translate(215 315) scale(0.7)" style="--d:-2.4s" />
+                    <rect x="252" y="100" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-85px;--y:310px;--r:94deg" />
+                    <rect x="271" y="100" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-107px;--y:310px;--r:-113deg" />
+                    <rect x="259" y="121" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-52px;--y:289px;--r:149deg" />
+                    <rect x="278" y="121" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-126px;--y:289px;--r:-39deg" />
+                    <rect x="252" y="142" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-204px;--y:268px;--r:-61deg" />
+                    <rect x="271" y="142" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-159px;--y:268px;--r:42deg" />
+                    <rect x="259" y="163" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-78px;--y:247px;--r:179deg" />
+                    <rect x="278" y="163" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-68px;--y:247px;--r:56deg" />
+                    <rect x="252" y="184" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-120px;--y:226px;--r:-52deg" />
+                    <rect x="271" y="184" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-192px;--y:226px;--r:-71deg" />
+                    <rect x="259" y="205" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-208px;--y:205px;--r:135deg" />
+                    <rect x="278" y="205" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-119px;--y:205px;--r:-171deg" />
+                    <rect x="252" y="226" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-173px;--y:184px;--r:-198deg" />
+                    <rect x="271" y="226" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-176px;--y:184px;--r:27deg" />
+                    <rect x="259" y="247" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-210px;--y:163px;--r:-68deg" />
+                    <rect x="278" y="247" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-40px;--y:163px;--r:68deg" />
+                    <rect x="252" y="268" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-132px;--y:142px;--r:-167deg" />
+                    <rect x="271" y="268" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-220px;--y:142px;--r:-67deg" />
+                    <rect x="259" y="289" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-205px;--y:121px;--r:104deg" />
+                    <rect x="278" y="289" width="17" height="18" rx="3" fill="#b99670" class="stone"
+                        style="--x:-55px;--y:121px;--r:175deg" />
+                    <path d="M270 180C200 190 180 300 0 300V420H270Z" class="flood" /><text x="390" y="200" class="">آب
+                        سد</text><text x="260" y="70" class="">سد مأرب</text>
+                </svg>
+            </div>
+        </section>
+        <div class="pin" style="left:5200px;top:4000px"><span><i>10</i> قرآن</span></div>
+        <section class="s0" style="left:4650px;top:3620px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="420" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-1.5s" cx="641" cy="41" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="1157" cy="21" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="573" cy="11" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="151" cy="15" r="2.5" />
+                <circle class="star" style="--d:-0.0s" cx="724" cy="42" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="432" cy="25" r="2.5" />
+                <circle class="star" style="--d:-2.0s" cx="469" cy="22" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="410" cy="27" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="515" cy="19" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="1041" cy="17" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="303" cy="31" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="571" cy="48" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="353" cy="22" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="923" cy="45" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#dam" transform="translate(600 200) scale(1.2)" style="--d:-0.8s" />
+                <use href="#palm" transform="translate(130 215) scale(0.9)" style="--d:-1.2s" />
+                <use href="#palm" transform="translate(240 215) scale(0.9)" style="--d:-1.2s" />
+                <use href="#palm" transform="translate(900 215) scale(0.9)" style="--d:-2.2s" />
+                <use href="#palm" transform="translate(1010 215) scale(0.9)" style="--d:-0.4s" />
+                <use href="#house" transform="translate(340 210) scale(1)" style="--d:-1.5s" />
+                <use href="#house" transform="translate(800 210) scale(1)" style="--d:-0.9s" />
+                <circle class="dust" style="--d:-2.8s" cx="659" cy="214" r="3" />
+                <circle class="dust" style="--d:-3.7s" cx="108" cy="171" r="3" />
+                <circle class="dust" style="--d:-4.7s" cx="856" cy="203" r="3" />
+                <circle class="dust" style="--d:-2.5s" cx="1011" cy="198" r="3" />
+                <circle class="dust" style="--d:-0.5s" cx="1075" cy="206" r="3" />
+                <circle class="dust" style="--d:-3.5s" cx="625" cy="191" r="3" />
+                <circle class="dust" style="--d:-3.6s" cx="1140" cy="224" r="3" />
+                <circle class="dust" style="--d:-3.9s" cx="1167" cy="183" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="730" cy="224" r="3" />
+                <circle class="dust" style="--d:-0.2s" cx="283" cy="156" r="3" />
+                <circle class="dust" style="--d:-4.5s" cx="720" cy="222" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="274" cy="161" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="365" cy="220" r="3" />
+                <circle class="dust" style="--d:-0.3s" cx="101" cy="204" r="3" />
+                <circle class="dust" style="--d:-3.1s" cx="138" cy="213" r="3" />
+                <circle class="dust" style="--d:-2.0s" cx="88" cy="153" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="197" cy="158" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="1193" cy="207" r="3" />
+            </svg>
+            <h2>قوم سبأ و تُبَّع در قرآن</h2>
+            <div class="g">
+                <div class="c">
+                    <h3>نمل ۲۲ و ۲۳</h3>
+                    <p>هدهد برای سلیمان خبر آورد: در سبأ زنی حکومت می‌کند که همه‌چیز و تختی بزرگ دارد.</p>
+                </div>
+                <div class="c">
+                    <h3>سبأ ۱۵ تا ۱۷</h3>
+                    <p>دو باغ پرنعمت و دعوت به شکر؛ رویگردانی؛ سیل ویرانگر؛ باغ‌هایی با میوهٔ تلخ، گز و اندکی سدر: کیفر
+                        کفران.</p>
+                </div>
+                <div class="c">
+                    <h3>سبأ ۱۸ و ۱۹</h3>
+                    <p>آبادی‌های نزدیک و سفر امن؛ ناسپاسان خواستار دوری منزل‌ها شدند؛ پراکنده شدند. عبرتی برای صابران
+                        شاکر.</p>
+                </div>
+                <div class="c">
+                    <h3>دخان ۳۷</h3>
+                    <p>آیا مشرکان مکه بهترند یا قوم تُبَّع و پیشینیان؟ همه به سبب جرمشان هلاک شدند.</p>
+                </div>
+                <div class="c">
+                    <h3>ق ۱۲ تا ۱۴</h3>
+                    <p>قوم نوح، اصحاب رَسّ (در یمامه)، ثمود، عاد، فرعون، قوم لوط، اصحاب ایکه (قوم شعیب) و تُبَّع
+                        پیامبران را تکذیب کردند و وعدهٔ عذاب محقق شد.</p>
+                </div>
+            </div>
+        </section>
+        <div class="pin" style="left:3950px;top:3500px"><span><i>11</i> مهاجرت</span></div>
+        <section class="s0" style="left:3400px;top:3120px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="550" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.6s" cx="123" cy="34" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="349" cy="48" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="1020" cy="31" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="323" cy="53" r="2.5" />
+                <circle class="star" style="--d:-2.0s" cx="51" cy="43" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="1071" cy="10" r="2.5" />
+                <circle class="star" style="--d:-0.2s" cx="687" cy="40" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="622" cy="11" r="2.5" />
+                <circle class="star" style="--d:-0.3s" cx="981" cy="60" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="39" cy="42" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="95" cy="32" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="398" cy="54" r="2.5" />
+                <circle class="star" style="--d:-0.2s" cx="465" cy="48" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="1055" cy="16" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#tent" transform="translate(250 205) scale(1.2)" style="--d:-2.8s" />
+                <use href="#tent" transform="translate(880 205) scale(1)" style="--d:-2.5s" />
+                <use href="#palm" transform="translate(90 215) scale(1.2)" style="--d:-0.9s" />
+                <g class="march">
+                    <use href="#camel" transform="translate(500 208) scale(0.9)" style="--d:-2.8s" />
+                    <use href="#camel" transform="translate(630 212) scale(0.7)" style="--d:-0.5s" />
+                </g>
+                <circle class="dust" style="--d:-3.5s" cx="867" cy="155" r="3" />
+                <circle class="dust" style="--d:-3.0s" cx="1100" cy="187" r="3" />
+                <circle class="dust" style="--d:-5.0s" cx="339" cy="215" r="3" />
+                <circle class="dust" style="--d:-2.3s" cx="352" cy="193" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="163" cy="168" r="3" />
+                <circle class="dust" style="--d:-4.0s" cx="212" cy="164" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="172" cy="193" r="3" />
+                <circle class="dust" style="--d:-4.0s" cx="249" cy="198" r="3" />
+                <circle class="dust" style="--d:-3.2s" cx="157" cy="216" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="786" cy="159" r="3" />
+                <circle class="dust" style="--d:-0.1s" cx="554" cy="178" r="3" />
+                <circle class="dust" style="--d:-3.9s" cx="806" cy="224" r="3" />
+                <circle class="dust" style="--d:-0.6s" cx="812" cy="207" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="249" cy="215" r="3" />
+                <circle class="dust" style="--d:-1.8s" cx="841" cy="222" r="3" />
+                <circle class="dust" style="--d:-4.7s" cx="455" cy="173" r="3" />
+                <circle class="dust" style="--d:-2.1s" cx="477" cy="220" r="3" />
+                <circle class="dust" style="--d:-2.6s" cx="283" cy="173" r="3" />
+            </svg>
+            <h2>پیامد: پراکندگی قبایل</h2>
+            <p>با افول دولت‌های جنوب، رونق و رفاه از دست رفت و قبایل (از جمله ازدِ یمنی) کوچ کردند؛ هرکدام منشأ
+                رویدادهایی شدند.</p><svg viewBox="0 0 800 440">
+                <path d="M400 330Q600 250 650 90" class="fl" marker-end="url(#a)" />
+                <path d="M380 320Q260 200 220 90" class="fl" marker-end="url(#a)" />
+                <path d="M360 330Q300 240 280 200" class="fl" marker-end="url(#a)" />
+                <path d="M340 350L190 300" class="fl" marker-end="url(#a)" />
+                <path d="M370 380L220 400" class="fl" marker-end="url(#a)" />
+                <rect x="370.0" y="326" width="100" height="44" rx="22" class="bx hot" /><text x="420" y="355"
+                    class="d">مأرب</text>
+                <rect x="540.0" y="36" width="220" height="44" rx="22" class="bx" /><text x="650" y="65" class="d">تنوخ
+                    ← حیره: لخمیان</text>
+                <rect x="70.0" y="36" width="240" height="44" rx="22" class="bx" /><text x="190" y="65" class="d">آل
+                    جَفنه ← شام: غَسّانیان</text>
+                <rect x="180.0" y="156" width="200" height="44" rx="22" class="bx" /><text x="280" y="185" class="d">اوس
+                    و خزرج ← یثرب</text>
+                <rect x="35.0" y="266" width="190" height="44" rx="22" class="bx" /><text x="130" y="295"
+                    class="d">خزاعه ← اطراف مکه</text>
+                <rect x="30.0" y="381" width="240" height="44" rx="22" class="bx" /><text x="150" y="410"
+                    class="d">بَجیله، خَثعَم و… ← سَروات</text>
+            </svg>
+        </section>
+        <div class="pin" style="left:2300px;top:1800px"><span><i>12</i> حجاز</span></div>
+        <section class="s0" style="left:1750px;top:1420px">
+            <h2>شمال: حجاز</h2>
+            <div class="two">
+                <div>
+                    <p>خشک، بدون باران منظم و (جز کوهستان و نوارهای ساحلی) سوزان.</p>
+                    <p>گیاه و چراگاه کم ← فقط رمه‌های کوچک و <b>شتر</b> قانع ← کوچ دائمی ← <b>بدون سازمان سیاسی ثابت</b>
+                        و تمدن.</p>
+                    <p>بیشتر مردم چادرنشین بودند؛ شهرها جز <b>مکه</b> اهمیت چندانی نداشتند.</p>
+                    <p>طبیعت سخت و راه بد، آنان را از متمدنان دور و از طمع جهانگشایان دور نگه داشت: رامسس دوم (قرن ۱۴
+                        ق.م)، اسکندر (قرن ۴ ق.م)، آیلیوس گالوس (قرن ۱ م) و شاهان ایران در پی تسخیرش نرفتند.</p>
+                </div><svg viewBox="0 0 500 420">
+                    <circle cx="400" cy="80" r="45" class="sun" />
+                    <path d="M0 300Q130 220 260 300T500 280V420H0Z" class="land" />
+                    <use href="#tent" transform="translate(370 350) scale(1)" style="--d:-0.2s" />
+                    <use href="#palm" transform="translate(60 390) scale(1.2)" style="--d:-1.2s" />
+                    <use href="#palm" transform="translate(105 400) scale(0.8)" style="--d:-1.5s" />
+                    <g class="walk">
+                        <use href="#camel" transform="translate(40 300) scale(1)" style="--d:-1.7s" />
+                        <use href="#camel" transform="translate(150 305) scale(0.8)" style="--d:-2.5s" />
+                    </g>
+                </svg>
+            </div>
+        </section>
+        <div class="pin" style="left:3000px;top:900px"><span><i>13</i> دمتریوس</span></div>
+        <section class="s0" style="left:2450px;top:520px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="810" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.4s" cx="74" cy="44" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="236" cy="11" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="1148" cy="21" r="2.5" />
+                <circle class="star" style="--d:-0.9s" cx="621" cy="23" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="559" cy="58" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="961" cy="31" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="767" cy="53" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="23" cy="10" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="914" cy="15" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="978" cy="47" r="2.5" />
+                <circle class="star" style="--d:-1.8s" cx="939" cy="31" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="801" cy="25" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="644" cy="17" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="1006" cy="20" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#tent" transform="translate(250 205) scale(1.2)" style="--d:-1.3s" />
+                <use href="#tent" transform="translate(880 205) scale(1)" style="--d:-0.4s" />
+                <use href="#palm" transform="translate(90 215) scale(1.2)" style="--d:-2.0s" />
+                <g class="march">
+                    <use href="#camel" transform="translate(500 208) scale(0.9)" style="--d:-0.1s" />
+                    <use href="#camel" transform="translate(630 212) scale(0.7)" style="--d:-1.9s" />
+                </g>
+                <circle class="dust" style="--d:-0.1s" cx="500" cy="225" r="3" />
+                <circle class="dust" style="--d:-2.5s" cx="718" cy="195" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="1077" cy="172" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="103" cy="173" r="3" />
+                <circle class="dust" style="--d:-4.8s" cx="241" cy="178" r="3" />
+                <circle class="dust" style="--d:-3.9s" cx="888" cy="214" r="3" />
+                <circle class="dust" style="--d:-4.5s" cx="880" cy="177" r="3" />
+                <circle class="dust" style="--d:-0.6s" cx="6" cy="205" r="3" />
+                <circle class="dust" style="--d:-3.5s" cx="159" cy="205" r="3" />
+                <circle class="dust" style="--d:-5.0s" cx="561" cy="151" r="3" />
+                <circle class="dust" style="--d:-0.2s" cx="553" cy="161" r="3" />
+                <circle class="dust" style="--d:-0.6s" cx="434" cy="164" r="3" />
+                <circle class="dust" style="--d:-2.3s" cx="301" cy="220" r="3" />
+                <circle class="dust" style="--d:-2.0s" cx="460" cy="200" r="3" />
+                <circle class="dust" style="--d:-0.8s" cx="715" cy="177" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="319" cy="154" r="3" />
+                <circle class="dust" style="--d:-1.4s" cx="193" cy="157" r="3" />
+                <circle class="dust" style="--d:-0.4s" cx="91" cy="221" r="3" />
+            </svg>
+            <h2>دمتریوس و عرب‌های بیابان</h2>
+            <p>سردار یونانی پس از اسکندر، برای تسخیر عربستان به پترا رسید.</p>
+            <div class="talk">
+                <p><b>عرب‌ها:</b> چرا به جنگ ما آمده‌ای؟ در ریگزاری بی‌امکانات زندگی می‌کنیم تا بندهٔ کسی نباشیم. هدیهٔ
+                    ما را بپذیر و برگرد؛ دوست وفادارت خواهیم بود.</p>
+                <p><b>هشدار:</b> اگر محاصره کنی، خودت سختی می‌کشی؛ شیوهٔ زندگی ما عوض نمی‌شود و اسیرانمان هم به کارت
+                    نمی‌آیند.</p>
+                <p class="me"><b>دمتریوس:</b> هدیه را پذیرفت و از جنگی که جز دردسر نداشت، بازگشت.</p>
+            </div>
+            <p>به گفتهٔ یک دانشمند، عربستان نمونهٔ کامل پیوند ناگسستنی انسان و زمین است: برخلاف هند، یونان، ایتالیا،
+                انگلیس و آمریکا، هیچ جهانگشایی در ریگزارش اقامت دائم نگزید و مردمش در طول تاریخ ثبت‌شده کم‌تغییر ماندند.
+            </p>
+        </section>
+        <div class="pin" style="left:4200px;top:1600px"><span><i>14</i> صحرانشینان</span></div>
+        <section class="s0" style="left:3650px;top:1220px">
+            <h2>صحرانشینان</h2>
+            <div class="two">
+                <div>
+                    <p>بیشتر قبایل حجاز <b>بادیه‌نشین</b> بودند و با دامداری محدود و کهن زندگی می‌کردند.</p>
+                    <p>خیمه از موی بز و پشم شتر؛ کوچ به هر جا که آب و گیاه بود.</p>
+                    <p>کم‌آبی، گرما، راه سخت و نایابی غذا دشمن انسان‌اند، اما هنگام خطر هم‌دست او می‌شوند؛ پس عرب صحرا
+                        زیر سلطهٔ بیگانه نرفت.</p>
+                    <p>یکنواختی و خشکی صحرا در جسم و عقلش اثر گذاشت. زراعت، حرفه و صنعت را دون شأن خود می‌دانست و زندگی
+                        شهری و دولت منظم را به دیدهٔ حقارت می‌نگریست.</p>
+                </div><svg viewBox="0 0 500 420">
+                    <circle cx="250" cy="210" r="140" class="ln dash spin" />
+                    <g transform="rotate(0 250 210)">
+                        <circle cx="250" cy="70" r="50" class="bx" />
+                    </g>
+                    <g transform="rotate(90 250 210)">
+                        <circle cx="250" cy="70" r="50" class="bx" />
+                    </g>
+                    <g transform="rotate(180 250 210)">
+                        <circle cx="250" cy="70" r="50" class="bx" />
+                    </g>
+                    <g transform="rotate(270 250 210)">
+                        <circle cx="250" cy="70" r="50" class="bx" />
+                    </g><text x="250" y="75" class="d">شتر 🐪</text><text x="390" y="215" class="d">نخل 🌴</text><text
+                        x="250" y="355" class="d">ریگ 🏜</text><text x="110" y="215" class="d">بدوی 👤</text><text
+                        x="250" y="215" class="h">بازیگران صحرا</text>
+                </svg>
+            </div>
+        </section>
+        <div class="pin" style="left:5500px;top:2100px"><span><i>15</i> آزادی</span></div>
+        <section class="s0" style="left:4950px;top:1720px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="170" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.5s" cx="358" cy="52" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="923" cy="18" r="2.5" />
+                <circle class="star" style="--d:-1.5s" cx="1089" cy="59" r="2.5" />
+                <circle class="star" style="--d:-0.2s" cx="1155" cy="32" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="703" cy="8" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="99" cy="16" r="2.5" />
+                <circle class="star" style="--d:-1.1s" cx="650" cy="47" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="952" cy="29" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="917" cy="54" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="315" cy="57" r="2.5" />
+                <circle class="star" style="--d:-1.6s" cx="883" cy="35" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="303" cy="37" r="2.5" />
+                <circle class="star" style="--d:-0.5s" cx="990" cy="47" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="649" cy="41" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#tent" transform="translate(250 205) scale(1.2)" style="--d:-1.0s" />
+                <use href="#tent" transform="translate(880 205) scale(1)" style="--d:-1.9s" />
+                <use href="#palm" transform="translate(90 215) scale(1.2)" style="--d:-1.6s" />
+                <g class="march">
+                    <use href="#camel" transform="translate(500 208) scale(0.9)" style="--d:-0.4s" />
+                    <use href="#camel" transform="translate(630 212) scale(0.7)" style="--d:-1.5s" />
+                </g>
+                <circle class="dust" style="--d:-1.6s" cx="477" cy="189" r="3" />
+                <circle class="dust" style="--d:-2.1s" cx="93" cy="156" r="3" />
+                <circle class="dust" style="--d:-0.5s" cx="1058" cy="201" r="3" />
+                <circle class="dust" style="--d:-3.7s" cx="645" cy="178" r="3" />
+                <circle class="dust" style="--d:-5.0s" cx="712" cy="162" r="3" />
+                <circle class="dust" style="--d:-2.4s" cx="458" cy="178" r="3" />
+                <circle class="dust" style="--d:-2.2s" cx="202" cy="178" r="3" />
+                <circle class="dust" style="--d:-1.7s" cx="535" cy="178" r="3" />
+                <circle class="dust" style="--d:-0.5s" cx="1123" cy="211" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="415" cy="219" r="3" />
+                <circle class="dust" style="--d:-3.9s" cx="226" cy="178" r="3" />
+                <circle class="dust" style="--d:-4.2s" cx="400" cy="161" r="3" />
+                <circle class="dust" style="--d:-1.1s" cx="285" cy="201" r="3" />
+                <circle class="dust" style="--d:-2.1s" cx="421" cy="207" r="3" />
+                <circle class="dust" style="--d:-1.5s" cx="1056" cy="203" r="3" />
+                <circle class="dust" style="--d:-4.3s" cx="1065" cy="152" r="3" />
+                <circle class="dust" style="--d:-4.3s" cx="979" cy="158" r="3" />
+                <circle class="dust" style="--d:-0.5s" cx="955" cy="205" r="3" />
+            </svg>
+            <h2>آزادی بی‌حد و دو قید</h2>
+            <p>فرزند صحرای بیکران: نه ساختمانی مانع هوا، نه سدی مانع باران. آزادی را دوست داشت، خود را پایبند قانون
+                نمی‌دانست و با هرکه می‌خواست بر او مسلط شود می‌جنگید.</p>
+            <div class="g">
+                <div class="c">
+                    <h3>قید اول</h3>
+                    <p>بندهای کیش بت‌پرستی و مراسم آن</p>
+                </div>
+                <div class="c">
+                    <h3>قید دوم</h3>
+                    <p>سنت‌ها و وظایف قبیله‌ای، با پایبندی و اخلاصی ریشه‌دارتر</p>
+                </div>
+            </div>
+            <p><b>لامنس (خاورشناس بلژیکی):</b> عرب نمونهٔ دموکراسی افراطی و بی‌حد بود؛ شورش در برابر هر محدودکنندهٔ
+                آزادی (حتی به سود خودش) ریشهٔ بسیاری از جنایات تاریخ عرب است.</p>
+            <p><b>نعمان بن منذر در پاسخ کسری:</b> ملت‌های دیگر از ضعف و ترس دشمن، کار را به یک خاندان می‌سپارند؛ اما
+                عرب‌ها همه می‌خواهند پادشاه باشند و از مالیات و خراج بیزارند.</p>
+        </section>
+        <div class="pin" style="left:6700px;top:900px"><span><i>16</i> جمع‌بندی</span></div>
+        <section class="s0" style="left:6150px;top:520px"><svg class="banner" preserveAspectRatio="xMidYMax slice"
+                viewBox="0 0 1200 230">
+                <rect width="1200" height="230" fill="url(#sky)" />
+                <circle class="sun" cx="300" cy="80" r="75" fill="url(#glow)" />
+                <circle class="star" style="--d:-0.8s" cx="1179" cy="30" r="2.5" />
+                <circle class="star" style="--d:-0.9s" cx="25" cy="52" r="2.5" />
+                <circle class="star" style="--d:-0.6s" cx="283" cy="58" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="677" cy="24" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="629" cy="11" r="2.5" />
+                <circle class="star" style="--d:-0.1s" cx="798" cy="10" r="2.5" />
+                <circle class="star" style="--d:-0.7s" cx="678" cy="42" r="2.5" />
+                <circle class="star" style="--d:-0.4s" cx="662" cy="17" r="2.5" />
+                <circle class="star" style="--d:-1.7s" cx="911" cy="41" r="2.5" />
+                <circle class="star" style="--d:-0.8s" cx="1078" cy="23" r="2.5" />
+                <circle class="star" style="--d:-1.3s" cx="833" cy="9" r="2.5" />
+                <circle class="star" style="--d:-1.9s" cx="244" cy="41" r="2.5" />
+                <circle class="star" style="--d:-1.4s" cx="415" cy="60" r="2.5" />
+                <circle class="star" style="--d:-1.2s" cx="258" cy="14" r="2.5" />
+                <path d="M0 170Q200 90 420 165T850 150T1200 140V230H0Z" fill="#b9733b" opacity=".8" />
+                <path d="M0 200Q260 160 520 205T1200 185V230H0Z" fill="url(#sand)" />
+                <use href="#kaaba" transform="translate(600 205) scale(1)" style="--d:-0.6s" />
+                <use href="#tent" transform="translate(250 208) scale(1)" style="--d:-2.4s" />
+                <use href="#tent" transform="translate(950 208) scale(1)" style="--d:-2.6s" />
+                <use href="#palm" transform="translate(420 212) scale(1)" style="--d:-0.4s" />
+                <use href="#palm" transform="translate(780 212) scale(1)" style="--d:-2.4s" />
+                <circle class="dust" style="--d:-4.7s" cx="807" cy="209" r="3" />
+                <circle class="dust" style="--d:-1.3s" cx="595" cy="161" r="3" />
+                <circle class="dust" style="--d:-2.7s" cx="929" cy="203" r="3" />
+                <circle class="dust" style="--d:-0.4s" cx="965" cy="224" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="972" cy="203" r="3" />
+                <circle class="dust" style="--d:-5.0s" cx="995" cy="191" r="3" />
+                <circle class="dust" style="--d:-4.7s" cx="966" cy="190" r="3" />
+                <circle class="dust" style="--d:-2.7s" cx="376" cy="152" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="307" cy="169" r="3" />
+                <circle class="dust" style="--d:-5.0s" cx="536" cy="211" r="3" />
+                <circle class="dust" style="--d:-3.6s" cx="1157" cy="178" r="3" />
+                <circle class="dust" style="--d:-3.3s" cx="14" cy="193" r="3" />
+                <circle class="dust" style="--d:-0.0s" cx="838" cy="158" r="3" />
+                <circle class="dust" style="--d:-4.1s" cx="79" cy="193" r="3" />
+                <circle class="dust" style="--d:-4.4s" cx="412" cy="218" r="3" />
+                <circle class="dust" style="--d:-2.2s" cx="178" cy="168" r="3" />
+                <circle class="dust" style="--d:-0.9s" cx="636" cy="174" r="3" />
+                <circle class="dust" style="--d:-1.8s" cx="650" cy="158" r="3" />
+            </svg>
+            <h2>جمع‌بندی: جنوب در برابر شمال</h2>
+            <table>
+                <tr>
+                    <th></th>
+                    <th>جنوب (یمن)</th>
+                    <th>شمال (حجاز)</th>
+                </tr>
+                <tr>
+                    <th>آب</th>
+                    <td>باران منظم و سد</td>
+                    <td>خشک</td>
+                </tr>
+                <tr>
+                    <th>معیشت</th>
+                    <td>کشاورزی و تجارت</td>
+                    <td>دامداری محدود</td>
+                </tr>
+                <tr>
+                    <th>سکونت</th>
+                    <td>شهر و روستا</td>
+                    <td>چادر و کوچ</td>
+                </tr>
+                <tr>
+                    <th>سیاست</th>
+                    <td>دولت و قانون</td>
+                    <td>قبیله و سنت</td>
+                </tr>
+                <tr>
+                    <th>سرنوشت</th>
+                    <td>افول و مهاجرت</td>
+                    <td>دور از سلطهٔ بیگانه</td>
+                </tr>
+            </table>
+            <p class="big">آب ← شیوهٔ زندگی ← ساختار اجتماعی</p>
+        </section>
+    </div>
+    <nav><button onclick="go(i-1)">قبلی</button><span id="num"></span><button onclick="go(i+1)">بعدی</button><button
+            onclick="go(1e9)">نمای کلی</button></nav>
+    <script>const pins = [...document.querySelectorAll('.pin')], e = [...document.querySelectorAll('.s0')], w = document.getElementById('w'); let i = 0, c = { x: 550, y: 380, s: .3 }, id;
+        const steps = []; e.forEach((s, k) => { steps.push({ k }); s.querySelectorAll('.c,.talk p').forEach(el => steps.push({ k, el })) }); steps.push({ k: e.length });
+        function target() {
+            const t = steps[i], vw = innerWidth, vh = innerHeight - 70; if (t.k == e.length) return { x: 3900, y: 3200, s: Math.min(vw / 7600, vh / 6600) }; const a = e[t.k]; let x = a.offsetLeft + a.offsetWidth / 2, y = a.offsetTop + a.offsetHeight / 2;
+            if (t.el) { const el = t.el; let dx = 0, dy = 0; for (let n = el; n && n !== a; n = n.offsetParent) { dx += n.offsetLeft; dy += n.offsetTop } return { x: a.offsetLeft + dx + el.offsetWidth / 2, y: a.offsetTop + dy + el.offsetHeight / 2, s: Math.min(vw / (el.offsetWidth * 1.25), vh / (el.offsetHeight * 1.5), 2.4) } }
+            return { x, y, s: Math.min(vw / (a.offsetWidth + 60), vh / (a.offsetHeight + 30)) }
+        }
+        function draw() { w.style.transform = `translate(${innerWidth / 2 - c.x * c.s}px,${(innerHeight - 60) / 2 - c.y * c.s}px) scale(${c.s})`; w.style.setProperty('--k', 1 / c.s) }
+        function go(n) {
+            i = Math.max(0, Math.min(steps.length - 1, n)); cancelAnimationFrame(id); const t = steps[i]; e.forEach((x, k) => x.classList.toggle('on', k == t.k)); pins.forEach((p, k) => p.classList.toggle('off', t.k < e.length)); const still = t.k < e.length; map.classList.toggle('still', still); still ? map.pauseAnimations() : map.unpauseAnimations(); document.querySelectorAll('.focus').forEach(x => x.classList.remove('focus')); if (t.el) t.el.classList.add('focus'); num.textContent = t.k < e.length ? `${(t.k + 1).toLocaleString('fa')} از ${e.length.toLocaleString('fa')}` : 'نمای کلی';
+            const a = { ...c }, b = target(), far = Math.hypot(b.x - a.x, b.y - a.y), dip = Math.min(.72, far / 2200), T = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 2200, t0 = performance.now();
+            (function f(now) { let p = Math.max(0, Math.min(1, (now - t0) / T)), q = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; c = { x: a.x + (b.x - a.x) * q, y: a.y + (b.y - a.y) * q, s: a.s * Math.pow(b.s / a.s, q) * (1 - dip * Math.sin(Math.PI * q)) }; draw(); if (p < 1) id = requestAnimationFrame(f) })(t0)
+        }
+        addEventListener('keydown', k => { const K = k.key; if (['ArrowLeft', 'ArrowDown', 'PageDown', ' '].includes(K)) go(i + 1); else if (['ArrowRight', 'ArrowUp', 'PageUp'].includes(K)) go(i - 1); else if (K == 'Escape' || K == '0') go(steps.length - 1); else if (K == 'Home') go(0); else if (K == 'f') document.documentElement.requestFullscreen(); else return; k.preventDefault() });
+        pins.forEach((x, k) => x.onclick = () => go(steps.findIndex(t => t.k == k))); let X0; addEventListener('touchstart', v => X0 = v.touches[0].clientX); addEventListener('touchend', v => { const d = v.changedTouches[0].clientX - X0; if (Math.abs(d) > 50) go(i + (d > 0 ? 1 : -1)) });
+        addEventListener('resize', () => go(i)); go(0);</script>
+</body>
+
+</html>
